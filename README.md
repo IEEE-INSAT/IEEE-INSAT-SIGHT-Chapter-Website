@@ -7,12 +7,19 @@ Welcome to the new repository for the IEEE INSAT Student Branch Website! This re
 1. **Avoid Uploading Large Assets:** Please refrain from uploading large video and photo assets directly to this repository. Large assets bloat the repository size and make it harder to manage. Instead, consider using external services such as Cloudinary for image hosting and YouTube for video hosting.
 
 2. **Alternative Solutions:**
+
    - **Cloudinary:** Utilize Cloudinary for image hosting. It provides efficient image management and delivery solutions.
    - **YouTube:** Upload videos to YouTube and embed them into the website. This reduces the repository size and ensures smooth playback for visitors.
 
 3. **Documentation:**
-   - **Framework:** The website is built using [insert framework here].
-   - **Technologies:** Key technologies used include [insert technologies here].
+   - **Framework:** The website is built using React.
+   - **Technologies:** Key technologies used include:
+     - Vite for the build tool.
+     - React Router for routing.
+     - Tailwind CSS for styling.
+     - React Query for data fetching.
+     - Contentful for content management.
+     - Cloudinary for image hosting.
    - **Secrets Management:** Ensure sensitive information such as API keys and access tokens are stored securely. Utilize environment variables or a secrets management solution to protect this information.
 
 ## Contributing
