@@ -1,2 +1,34 @@
-# SB-Website
-This is the new repo for the website, the history of the old has become cluttered
+# IEEE INSAT Student Branch Website
+
+Welcome to the new repository for the IEEE INSAT Student Branch Website! This repository has been created to address the issue of clutter in the previous repository, particularly caused by large video and photo assets. As such, we kindly ask all developers to refrain from uploading large assets directly to this GitHub repository.
+
+## Guidelines for Developers
+
+1. **Avoid Uploading Large Assets:** Please refrain from uploading large video and photo assets directly to this repository. Large assets bloat the repository size and make it harder to manage. Instead, consider using external services such as Cloudinary for image hosting and YouTube for video hosting.
+
+2. **Alternative Solutions:**
+   - **Cloudinary:** Utilize Cloudinary for image hosting. It provides efficient image management and delivery solutions.
+   - **YouTube:** Upload videos to YouTube and embed them into the website. This reduces the repository size and ensures smooth playback for visitors.
+
+3. **Documentation:**
+   - **Framework:** The website is built using [insert framework here].
+   - **Technologies:** Key technologies used include [insert technologies here].
+   - **Secrets Management:** Ensure sensitive information such as API keys and access tokens are stored securely. Utilize environment variables or a secrets management solution to protect this information.
+
+## Contributing
+
+We welcome contributions from all developers! If you'd like to contribute to the IEEE INSAT Student Branch Website, please follow these steps:
+
+1. Fork the repository.
+2. Create a new branch for your feature or bug fix.
+3. Make your changes.
+4. Test your changes thoroughly.
+5. Commit your changes with clear and descriptive messages.
+6. Push your changes to your fork.
+7. Submit a pull request to the main repository.
+
+## Issues and Support
+
+If you encounter any issues with the website or have any questions, please don't hesitate to open an issue in this repository. We'll do our best to address it promptly.
+
+Thank you for your contributions and for helping to maintain the IEEE INSAT Student Branch Website! 🚀
