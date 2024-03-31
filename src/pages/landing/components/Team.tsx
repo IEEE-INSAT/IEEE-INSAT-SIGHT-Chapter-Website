@@ -1,25 +1,28 @@
-import React, { useRef } from "react";
 import { AdvancedImage } from "@cloudinary/react";
-import { cld } from "../cloudinary";
+import { cld } from "@/utils/cloudinary";
 import { fit } from "@cloudinary/url-gen/actions/resize";
 
 const team: [string, string, string][] = [
+  ["Afef Ben Abdelghani", "Councilor", "Board/p6kjvzh46uuvay7zlra1"],
   ["Mahdi Chaari", "Chairman", "xykmv80ccatoi8829hh6"],
   ["Adam Dey", "Vice Chair Technical Activities", "nzthnxyehndaic0xaaiu"],
   ["Faten Ben Rejeb", "Vice Chair Membership", "Board/yc2tsslim49i2fqftard"],
   ["Wissal Khaled", "General Secretary", "nnxev0gvbylinyaf3e1f"],
   ["Ghada Daghmoura", "Treasurer", "kzkwcyftdtjxg4s2uiyk"],
   ["Mohammed Hassan Amara", "Webmaster", "ibmo5mmxplv99nc2q5xj"],
-  ["Nermine Moumen", "Community Manager", "uenoslkcacufuz0u62mk"],
-  ["Omar Idoudi", "Graphic Designer", "vbt8ja5u1yil2afnmsdl"],
-  ["Rayen Hamza", "Photographer", "mubrnlodbkvbsdkkwzrj"],
+  // ["Nermine Moumen", "Community Manager", "uenoslkcacufuz0u62mk"],
+  // ["Omar Idoudi", "Graphic Designer", "vbt8ja5u1yil2afnmsdl"],
+  // ["Rayen Hamza", "Photographer", "mubrnlodbkvbsdkkwzrj"],
 ];
 
 function TeamMember(props: { src: string; name: string; role: string }) {
   return (
     <div className="text-center">
       <AdvancedImage
-        cldImg={cld.image(props.src).resize(fit().width(200).height(200))}
+        cldImg={cld
+          .image(props.src)
+          .format("webp")
+          .resize(fit().width(200).height(200))}
         className="object-cover rounded-full overflow-hidden w-24 h-24 mx-auto"
       />
       <div className="mt-2 sm:mt-4">

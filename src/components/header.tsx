@@ -1,6 +1,6 @@
 import { NavLink } from "react-router-dom";
-import { routes } from "../routes";
 import MainLogo from "../assets/LOGO.png";
+import { routes } from "@/routes";
 
 export const Logo = () => {
   return (
@@ -47,13 +47,21 @@ const Header = () => {
           className="hs-collapse hidden overflow-hidden transition-all duration-300 basis-full grow md:block"
         >
           <div className="flex flex-col gap-y-4 gap-x-0 mt-5 md:flex-row md:items-center md:justify-end md:gap-y-0 md:gap-x-7 md:mt-0 md:ps-7">
-            {routes.children?.map((route) => (
-              <NavItem
-                href={route.path ?? "./"}
-                text={route.id ?? ""}
-                key={route.path}
-              />
-            ))}
+            {routes.children
+              ?.filter(
+                (route) =>
+                  route.id &&
+                  route.id.charCodeAt(0) > 64 &&
+                  route.id.charCodeAt(0) < 91
+              )
+              .map((route) => (
+                <NavItem
+                  href={route.path ?? "./"}
+                  text={route.id ?? ""}
+                  key={route.path}
+                />
+              ))}
+            <IEEEButton />
           </div>
         </div>
       </nav>
@@ -62,6 +70,36 @@ const Header = () => {
 };
 
 export default Header;
+
+const IEEEButton = () => (
+  <a
+    href="https://ieee.org/join"
+    className="bg-gray-800 no-underline group cursor-pointer relative shadow-2xl shadow-blue-900 rounded-full p-px text-xs font-semibold leading-6  text-white inline-block"
+  >
+    <span className="absolute inset-0 overflow-hidden rounded-full">
+      <span className="absolute inset-0 rounded-full bg-[image:radial-gradient(75%_100%_at_50%_0%,rgba(56,189,248,0.6)_0%,rgba(56,189,248,0)_75%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+    </span>
+    <div className="relative flex space-x-2 items-center z-10 rounded-full bg-zinc-950 py-0.5 px-4 ring-1 ring-white/10 ">
+      <span>Join IEEE</span>
+      <svg
+        fill="none"
+        height="16"
+        viewBox="0 0 24 24"
+        width="16"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M10.75 8.75L14.25 12L10.75 15.25"
+          stroke="currentColor"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="1.5"
+        />
+      </svg>
+    </div>
+    <span className="absolute -bottom-0 left-[1.125rem] h-px w-[calc(100%-2.25rem)] bg-gradient-to-r from-emerald-400/0 via-emerald-400/90 to-emerald-400/0 transition-opacity duration-500 group-hover:opacity-40" />
+  </a>
+);
 
 function MobileMenuButton() {
   return (

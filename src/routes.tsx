@@ -1,13 +1,16 @@
 import { Outlet, RouteObject } from "react-router-dom";
 import PageLayout from "./components/layout/pageLayout";
 import { LandingPage } from "./pages/landing";
+import { Providers } from "./providers";
 
 export const routes: RouteObject = {
   path: "/",
   element: (
-    <PageLayout>
-      <Outlet />
-    </PageLayout>
+    <Providers>
+      <PageLayout>
+        <Outlet />
+      </PageLayout>
+    </Providers>
   ),
   children: [
     {

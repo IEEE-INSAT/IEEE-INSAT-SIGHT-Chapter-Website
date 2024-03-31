@@ -97,6 +97,7 @@ const MarqueeImages = (props: { images: CloudinaryImage[] }) => {
           className={
             "max-w-[400px] max-h-[200px] overflow-hidden rounded-xl hover:filter-none transition-all"
           }
+          key={image.toURL()}
         >
           <AdvancedImage cldImg={image} key={image.toString()} plugins={[]} />
         </div>

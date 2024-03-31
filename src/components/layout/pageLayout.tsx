@@ -5,10 +5,10 @@ import "./Stars.css";
 
 export default function PageLayout(props: PropsWithChildren) {
   return (
-    <>
+    <div className={"absolute w-full h-fit min-h-screen"}>
       <div
         className={
-          "h-full absolute top-0 w-full opacity-50 mix-blend-luminosity"
+          "h-full absolute top-0 w-full opacity-50 mix-blend-luminosity "
         }
       >
         <div id="stars"></div>
@@ -27,6 +27,6 @@ export default function PageLayout(props: PropsWithChildren) {
         </div>
       </main>
       <Footer />
-    </>
+    </div>
   );
 }
