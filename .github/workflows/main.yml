@@ -14,7 +14,7 @@ jobs:
       - name: 🚚 Get latest code
         uses: actions/checkout@v2
 
-      - name: Use Node.js 14
+      - name: Use Node.js 20.x
         uses: actions/setup-node@v2-beta
         with:
           node-version: "20.x"
