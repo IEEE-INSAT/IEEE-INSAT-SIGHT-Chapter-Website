@@ -31,4 +31,4 @@ jobs:
           username: ${{ secrets.ftp_username }}
           password: ${{ secrets.ftp_password }}
           local-dir: ./dist/
-          server-dir: /pes-pels-insat.ieee.tn/
+          server-dir: /nrtf.ieee.tn/
