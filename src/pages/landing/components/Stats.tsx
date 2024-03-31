@@ -12,9 +12,9 @@ const Numbers = () => {
         <div className="grid gap-6 grid-cols-2 sm:gap-12 lg:grid-cols-3 lg:gap-8">
           {/* Stats */}
           <div>
-            <h4 className="text-lg sm:text-xl font-semibold text-gray-800 dark:text-gray-200">
+            <h2 className="text-lg sm:text-xl font-semibold text-gray-800 dark:text-gray-200">
               Members
-            </h4>
+            </h2>
             <p className="mt-2 sm:mt-3 text-4xl sm:text-6xl font-bold text-blue-600">
               530+
             </p>
@@ -23,9 +23,9 @@ const Numbers = () => {
           {/* End Stats */}
           {/* Stats */}
           <div>
-            <h4 className="text-lg sm:text-xl font-semibold text-gray-800 dark:text-gray-200">
+            <h2 className="text-lg sm:text-xl font-semibold text-gray-800 dark:text-gray-200">
               Technical Events
-            </h4>
+            </h2>
             <p className="mt-2 sm:mt-3 text-4xl sm:text-6xl font-bold text-blue-600">
               100+
             </p>
@@ -34,9 +34,9 @@ const Numbers = () => {
           {/* End Stats */}
           {/* Stats */}
           <div>
-            <h4 className="text-lg sm:text-xl font-semibold text-gray-800 dark:text-gray-200">
+            <h2 className="text-lg sm:text-xl font-semibold text-gray-800 dark:text-gray-200">
               Non-Technical Events
-            </h4>
+            </h2>
             <p className="mt-2 sm:mt-3 text-4xl sm:text-6xl font-bold text-blue-600">
               10+
             </p>

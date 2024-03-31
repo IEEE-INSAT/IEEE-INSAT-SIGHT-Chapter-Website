@@ -45,7 +45,7 @@ const CompanyPartners = () => {
         </div>
         {/* End Title */}
         <div className="flex justify-center gap-x-6 sm:gap-x-12 lg:gap-x-24 flex-wrap gap-y-10 ">
-          {NEW_LOGOs.map((image) => (
+          {NEW_LOGOs.map((image, index) => (
             <AdvancedImage
               cldImg={cld
                 .image(image)
@@ -53,6 +53,7 @@ const CompanyPartners = () => {
                 .resize(fit().width(200).height(200))}
               className={`max-w-[8rem] max-h-[4rem] object-contain  dark:hover:filter-none hover:filter-none overflow-hidden transition-all sepia-[10%]  contrast-50 brightness-200 saturate-0  drop-shadow`}
               key={image}
+              alt={`Company Logo ${index}`}
             />
           ))}
         </div>

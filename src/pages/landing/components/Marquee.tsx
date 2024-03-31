@@ -92,14 +92,19 @@ export const Marquee = () => {
 const MarqueeImages = (props: { images: CloudinaryImage[] }) => {
   return (
     <>
-      {props.images.map((image) => (
+      {props.images.map((image, index) => (
         <div
           className={
             "max-w-[400px] max-h-[200px] overflow-hidden rounded-xl hover:filter-none transition-all"
           }
           key={image.toURL()}
         >
-          <AdvancedImage cldImg={image} key={image.toString()} plugins={[]} />
+          <AdvancedImage
+            cldImg={image}
+            key={image.toString()}
+            plugins={[]}
+            alt={`Group Photo ${index}`}
+          />
         </div>
       ))}
     </>

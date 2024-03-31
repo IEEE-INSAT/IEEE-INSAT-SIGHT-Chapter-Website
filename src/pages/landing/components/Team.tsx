@@ -24,6 +24,7 @@ function TeamMember(props: { src: string; name: string; role: string }) {
           .format("webp")
           .resize(fit().width(200).height(200))}
         className="object-cover rounded-full overflow-hidden w-24 h-24 mx-auto"
+        alt={props.name}
       />
       <div className="mt-2 sm:mt-4">
         <h3 className="font-medium text-gray-800 dark:text-gray-200">
