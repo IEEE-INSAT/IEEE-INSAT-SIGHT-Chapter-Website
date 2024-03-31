@@ -5,28 +5,21 @@ import "./Stars.css";
 
 export default function PageLayout(props: PropsWithChildren) {
   return (
-    <div className={"absolute w-full h-fit min-h-screen"}>
+    <div className="flex relative flex-col w-full min-h-screen justify-between">
+      <Header />
+      <main id="content" role="main" className={"w-full"}>
+        {props.children}
+      </main>
+      <Footer />
       <div
         className={
-          "h-full absolute top-0 w-full opacity-50 mix-blend-luminosity "
+          "h-full absolute top-0 w-full opacity-50 mix-blend-luminosity  overflow-hidden -z-50"
         }
       >
         <div id="stars"></div>
         <div id="stars2"></div>
         <div id="stars3"></div>
       </div>
-      <main
-        id="content"
-        role="main"
-        className={"w-full"}
-        style={{ contain: "paint" }}
-      >
-        <div className="">
-          <Header />
-          {props.children}
-        </div>
-      </main>
-      <Footer />
     </div>
   );
 }

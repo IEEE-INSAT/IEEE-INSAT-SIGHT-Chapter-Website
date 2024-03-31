@@ -31,7 +31,7 @@ function NavItem({ href, text }: { href: string; text: string }) {
 
 const Header = () => {
   return (
-    <header className="flex flex-wrap justify-center md:flex-nowrap z-50 w-full text-sm sticky top-0 mb-3">
+    <header className="flex self-start flex-wrap justify-center h-fit md:flex-nowrap z-50 w-full text-sm sticky top-0 mb-3 drop-shadow-lg">
       <nav
         className="mt-6 relative max-w-[85rem] w-11/12 bg-white border border-gray-300 rounded-[36px] mx-2 py-3 px-4 md:flex md:items-center md:justify-between md:py-0 md:px-6 lg:px-8 xl:mx-auto dark:bg-gray-800 dark:border-gray-700"
         aria-label="Global"
@@ -54,13 +54,14 @@ const Header = () => {
                   route.id.charCodeAt(0) > 64 &&
                   route.id.charCodeAt(0) < 91
               )
-              .map((route) => (
+              .map((route, index) => (
                 <NavItem
                   href={route.path ?? "./"}
                   text={route.id ?? ""}
-                  key={route.path}
+                  key={`${route.path}+${index}`}
                 />
               ))}
+
             <IEEEButton />
           </div>
         </div>

@@ -1,8 +1,8 @@
 import { createClient } from "contentful";
 
 const client = createClient({
-  space: "51zamunni8he",
-  accessToken: "_tCqryzAtmr5DTyz66_8mdhqBELWakJk0n5wcm9IGzc",
+  space: "u10jc6ogsrlh",
+  accessToken: "hYEbiEjz0iPGCITl5I9W8EDBPmazRrTiQrauYvSwOxI",
 });
 
 export { client };

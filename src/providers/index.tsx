@@ -1,14 +1,10 @@
-import { PropsWithChildren, useEffect } from "react";
-import { useLocation } from "react-router-dom";
-import { HSStaticMethods } from "preline/preline";
+import { PropsWithChildren } from "react";
 import QueryProvider from "./query";
+import { useScrollUp } from "./useScrollUp";
+import { usePreline } from "./usePreline";
 
 export const Providers = (props: PropsWithChildren) => {
-  const location = useLocation();
-
-  useEffect(() => {
-    // @ts-ignore
-    HSStaticMethods.autoInit();
-  }, [location.pathname]);
+  useScrollUp();
+  usePreline();
   return <QueryProvider>{props.children}</QueryProvider>;
 };
