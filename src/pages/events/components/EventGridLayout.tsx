@@ -1,10 +1,14 @@
+import { AuroraBackground } from "@/components/AuroraBackground";
 import { PropsWithChildren } from "react";
 
 export const EventGridLayout = (props: PropsWithChildren) => (
-  <div className="max-w-[75rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-14 mx-auto">
-    <div className="max-w-2xl mx-auto text-center mb-10 lg:mb-32 ">
-      <Spotlight fill="#581c87" />
-      <h2 className="text-2xl font-bold md:text-4xl md:leading-tight dark:text-white">
+  <div className="max-w-[75rem] px-10 py-10 sm:px-6 lg:px-8 lg:py-14 mx-auto">
+    <div className="max-w-2xl mx-auto text-center mb-14 lg:mb-32 mt-4 lg:mt-12">
+      {/* <Spotlight fill="#581c87" /> */}
+      <AuroraBackground className="absolute top-0 left-0 w-full -z-10">
+        <div />
+      </AuroraBackground>
+      <h2 className=" font-bold md:leading-tight dark:text-white text-3xl md:text-6xl text-white text-center">
         Our Main Events
       </h2>
       <p className="mt-1 text-gray-600 dark:text-gray-400">
@@ -27,7 +31,6 @@ export const Spotlight = ({ className, fill, flip }: SpotlightProps) => {
       className={`animate-spotlight pointer-events-none absolute -z-10  w-[138%] lg:w-[84%] opacity-0 h-screen overflow-hidden"   ${className}`}
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 3787 2842"
-      transform="transform: scale (-1, 1)"
       fill="none"
     >
       <g filter="url(#filter)">

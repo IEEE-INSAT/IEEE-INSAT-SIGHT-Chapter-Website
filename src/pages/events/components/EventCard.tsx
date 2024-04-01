@@ -8,7 +8,7 @@ import { Link } from "react-router-dom";
 export const EventCard = (props: { event: EventFields; id: string }) => {
   return (
     <Link
-      className="group flex items-center rounded-xl dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600 bg-slate-800 hover:bg-opacity-75 bg-opacity-65 backdrop-blur-sm drop-shadow-xl transition-all"
+      className="group flex items-center rounded-xl dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600 bg-slate-800 bg-opacity-65 backdrop-blur-sm drop-shadow-xl transition-all"
       to={props.id}
     >
       <style>
@@ -32,12 +32,15 @@ export const EventCard = (props: { event: EventFields; id: string }) => {
         <div className="p-4 flex flex-col h-full sm:p-6">
           <div className="mb-3 flex gap-2">
             {props.event.tags.map((tag) => (
-              <p className="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-md text-xs font-medium bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-200">
+              <p
+                key={tag}
+                className="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-md text-xs font-medium bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-200"
+              >
                 {tag}
               </p>
             ))}
           </div>
-          <h3 className="text-lg sm:text-2xl font-semibold text-gray-800 group-hover:text-blue-600 dark:text-gray-300 dark:group-hover:text-white">
+          <h3 className="text-lg sm:text-2xl font-semibold text-white opacity-75 group-hover:opacity-100 transition-all">
             {props.event.title}
           </h3>
           <p className="font-extralight text-gray-400">

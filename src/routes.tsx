@@ -1,8 +1,7 @@
-import { Outlet, RouteObject } from "react-router-dom";
-import PageLayout from "./components/layout/pageLayout";
-import { Providers } from "./providers";
+import { RouteObject } from "react-router-dom";
 import { landingRoute } from "./pages/landing/index";
 import { eventsRoutes } from "./pages/events";
+import { App } from "./App";
 // import storiesRoutes from "./pages/stories";
 // import awardsRoute from "./pages/awards";
 // import activitiesRoute from "./pages/activities";
@@ -11,13 +10,7 @@ import { eventsRoutes } from "./pages/events";
 
 export const routes: RouteObject = {
   path: "/",
-  element: (
-    <Providers>
-      <PageLayout>
-        <Outlet />
-      </PageLayout>
-    </Providers>
-  ),
+  element: <App />,
   children: [
     landingRoute,
     eventsRoutes,
