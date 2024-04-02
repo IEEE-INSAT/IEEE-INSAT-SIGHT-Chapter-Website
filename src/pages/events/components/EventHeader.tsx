@@ -6,7 +6,7 @@ import { getContentfulImageUrl } from "@/utils/contentful";
 export const EventHeader = (props: { event: EventFields }) => {
   return (
     <>
-      <div className="absolute w-full top-0 left-0 -z-20 brightness-[30%]">
+      <div className="absolute w-full min-h-[50vh] top-0 left-0 -z-20 brightness-[30%]">
         <style>
           {`.bg{
           -webkit-mask-image:-webkit-gradient(linear, left top, left bottom,
@@ -19,7 +19,7 @@ export const EventHeader = (props: { event: EventFields }) => {
             "webp"
           )}
           alt={props.event.backgroundImage.fields.title as string}
-          className="bg object-cover w-full"
+          className="bg h-[60vh] object-cover w-full"
         />
       </div>
       <div className="py-8 lg:pe-8 space-y-5 lg:space-y-8 mb-8">

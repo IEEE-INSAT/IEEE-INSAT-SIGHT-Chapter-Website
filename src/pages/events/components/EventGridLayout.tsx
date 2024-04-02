@@ -15,7 +15,7 @@ export const EventGridLayout = (props: PropsWithChildren) => (
         Tradition with IEEE INSAT Student Branch
       </p>
     </div>
-    <div className="grid sm:grid-cols-2 gap-12"> {props.children} </div>
+    <div className="grid lg:grid-cols-2 gap-12"> {props.children} </div>
   </div>
 );
 type SpotlightProps = {

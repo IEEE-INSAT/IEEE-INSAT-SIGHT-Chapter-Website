@@ -41,10 +41,10 @@ export const EventCard = (props: { event: EventFields; id: string }) => {
               </p>
             ))}
           </div>
-          <h3 className="text-lg sm:text-2xl font-semibold text-white opacity-75 group-hover:opacity-100 transition-all">
+          <h3 className="text-lg sm:text-2xl font-semibold text-white opacity-75 group-hover:opacity-100 transition-all line-clamp-3">
             {props.event.title}
           </h3>
-          <p className="font-extralight text-gray-400">
+          <p className="font-extralight text-gray-400 line-clamp-1">
             {props.event.subtitle}
           </p>
           <p className="mt-2 text-gray-600 dark:text-gray-400 line-clamp-3 sm:line-clamp-4 text-ellipsis">

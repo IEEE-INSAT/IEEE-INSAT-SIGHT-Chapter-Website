@@ -49,7 +49,7 @@ export const EventPage = () => {
       {showData && (
         <>
           <EventHeader event={event?.fields} />
-          <TracingBeam className="px-11 ">
+          <TracingBeam className="pl-11 ">
             <EventBody event={event?.fields} />
           </TracingBeam>
         </>
