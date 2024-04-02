@@ -17,7 +17,7 @@ export const EventBody = ({ event }: { event: EventFields }) => {
                 />
               </div>
               <figcaption className="mt-3 text-sm text-center text-gray-500">
-                {node.data.target.fields.description}
+                {node.data.target.fields.title}
               </figcaption>
             </figure>
           ),
