@@ -19,7 +19,7 @@ export const EventHeader = (props: { event: EventFields }) => {
             "webp"
           )}
           alt={props.event.backgroundImage.fields.title as string}
-          className="bg object-cover"
+          className="bg object-cover w-full"
         />
       </div>
       <div className="py-8 lg:pe-8 space-y-5 lg:space-y-8 mb-8">

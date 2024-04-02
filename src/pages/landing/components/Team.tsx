@@ -3,7 +3,7 @@ import { cld } from "@/utils/cloudinary";
 import { fit } from "@cloudinary/url-gen/actions/resize";
 
 const team: [string, string, string][] = [
-  ["Afef Ben Abdelghani", "Councilor", "Board/p6kjvzh46uuvay7zlra1"],
+  ["Afef Ben Abdelghani", "Counselor", "Board/p6kjvzh46uuvay7zlra1"],
   ["Mahdi Chaari", "Chairman", "xykmv80ccatoi8829hh6"],
   ["Adam Dey", "Vice Chair Technical Activities", "nzthnxyehndaic0xaaiu"],
   ["Faten Ben Rejeb", "Vice Chair Membership", "Board/yc2tsslim49i2fqftard"],

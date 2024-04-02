@@ -9,11 +9,13 @@ export const EventBody = ({ event }: { event: EventFields }) => {
         renderNode: {
           [BLOCKS.EMBEDDED_ASSET]: (node) => (
             <figure>
-              <div className="h-[24rem] w-full overflow-hidden flex items-center justify-center">
+              <div className="h-[12rem] md:h-[24rem]  w-full overflow-hidden flex items-center justify-center">
                 <img
-                  className="h-full  rounded-xl"
+                  className="object-contain w-fit h-fit max-w-full max-h-full rounded-xl"
                   src={node.data.target.fields.file.url}
                   alt="Image Description"
+                  width={node.data.target.fields.file.details.image.width}
+                  height={node.data.target.fields.file.details.image.height}
                 />
               </div>
               <figcaption className="mt-3 text-sm text-center text-gray-500">
