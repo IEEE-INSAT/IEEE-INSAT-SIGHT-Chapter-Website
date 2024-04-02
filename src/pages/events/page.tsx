@@ -12,6 +12,10 @@ export const fetchEvents = async () => {
   });
 };
 
+export const fetchAsset = async () => {
+  const asset = await contentfulClient.getAsset("");
+  asset.fields.file?.url;
+};
 export const EventsPage = () => {
   const {
     error,
@@ -24,6 +28,7 @@ export const EventsPage = () => {
   const fakeLoading = useFakeLoading("events");
   const isLoading = (queryLoading || fakeLoading) && !error;
   const renderData = data && !error && !isLoading;
+  console.log(data);
   return (
     <div>
       <EventGridLayout>

@@ -1,9 +1,8 @@
-import { AdvancedImage } from "@cloudinary/react";
 import { EventFields } from "../types";
-import { cld } from "@/utils/cloudinary";
-import { fit } from "@cloudinary/url-gen/actions/resize";
+
 import { documentToPlainTextString } from "@contentful/rich-text-plain-text-renderer";
 import { Link } from "react-router-dom";
+import { getContentfulImageUrl } from "@/utils/contentful";
 
 export const EventCard = (props: { event: EventFields; id: string }) => {
   return (
@@ -19,12 +18,14 @@ export const EventCard = (props: { event: EventFields; id: string }) => {
         `}
       </style>
       <div className="eventCover flex-shrink-0 relative rounded-xl overflow-hidden  drop-shadow-xl h-[200px] sm:h-[300px] aspect-[1/1.4] scale-105 group-hover:scale-110 transition-transform duration-500">
-        <AdvancedImage
-          cldImg={cld
-            .image(props.event.coverImageId)
-            .format("webp")
-            .resize(fit().width(1000).height(700))}
-          alt="Image Description"
+        <img
+          src={getContentfulImageUrl(
+            props.event.coverImage.fields.file?.url as string,
+            "webp",
+            1000,
+            700
+          )}
+          alt={props.event.coverImage.fields.title as string}
           className="size-full absolute top-0 start-0 object-cover"
         />
       </div>

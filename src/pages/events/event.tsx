@@ -4,9 +4,8 @@ import { EventBody } from "./components/EventBody";
 import { fetchEvents } from "./page";
 import { EventPageLayout } from "./components/EventPageLayout";
 import { EventHeader } from "./components/EventHeader";
-import { AdvancedImage } from "@cloudinary/react";
-import { cld } from "@/utils/cloudinary";
-import { fit } from "@cloudinary/url-gen/actions/resize";
+
+import { TracingBeam } from "@/components/TracingBeam";
 
 // const fetchEvent = async (id: string) => {
 //   return contentfulClient.getEntry<EventSkeleton>(id);
@@ -23,14 +22,36 @@ export const EventPage = () => {
   });
 
   const event = data?.items.find((item) => item.sys.id === id);
+  const showData = event && !error && !isLoading;
+
   return (
     <EventPageLayout>
-      {event && (
+      {isLoading && (
+        <div
+          className=" mx-auto text-center animate-spin size-8 border-[3px] border-current border-t-transparent  rounded-full text-white"
+          role="status"
+          aria-label="loading"
+        >
+          <span className="sr-only">Loading...</span>
+        </div>
+      )}
+
+      {error && (
+        <div
+          className="bg-red-500 text-sm text-white rounded-lg p-4 col-span-2"
+          role="alert"
+        >
+          <span className="font-bold">Error</span> We're sorry, an internal
+          error has occured
+        </div>
+      )}
+
+      {showData && (
         <>
           <EventHeader event={event?.fields} />
-          <EventBody event={event?.fields} />
-          <EventBody event={event?.fields} />
-          <EventBody event={event?.fields} />
+          <TracingBeam className="px-11 ">
+            <EventBody event={event?.fields} />
+          </TracingBeam>
         </>
       )}
     </EventPageLayout>

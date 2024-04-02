@@ -1,4 +1,4 @@
-import { EntryFields } from "contentful";
+import { Asset, EntryFields } from "contentful";
 
 export const EVENT_CONTENT_TYPE_ID = "events";
 
@@ -15,6 +15,7 @@ export interface EventFields {
   website: string;
   instagram: string;
   tags: string[];
-  coverImageId: string;
-  logoid: string;
+  coverImage: Asset;
+  backgroundImage: Asset;
+  logo: Asset;
 }

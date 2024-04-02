@@ -4,7 +4,6 @@ import { PropsWithChildren } from "react";
 export const EventGridLayout = (props: PropsWithChildren) => (
   <div className="max-w-[75rem] px-10 py-10 sm:px-6 lg:px-8 lg:py-14 mx-auto">
     <div className="max-w-2xl mx-auto text-center mb-14 lg:mb-32 mt-4 lg:mt-12">
-      {/* <Spotlight fill="#581c87" /> */}
       <AuroraBackground className="absolute top-0 left-0 w-full -z-10">
         <div />
       </AuroraBackground>
@@ -25,7 +24,7 @@ type SpotlightProps = {
   flip?: boolean;
 };
 
-export const Spotlight = ({ className, fill, flip }: SpotlightProps) => {
+export const Spotlight = ({ className, fill }: SpotlightProps) => {
   return (
     <svg
       className={`animate-spotlight pointer-events-none absolute -z-10  w-[138%] lg:w-[84%] opacity-0 h-screen overflow-hidden"   ${className}`}
