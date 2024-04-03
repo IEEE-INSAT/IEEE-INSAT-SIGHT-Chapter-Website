@@ -22,7 +22,7 @@ export const EventHeader = (props: { event: EventFields }) => {
           className="bg h-[60vh] object-cover w-full"
         />
       </div>
-      <div className="py-8 lg:pe-8 space-y-5 lg:space-y-8 mb-8">
+      <div className="py-8 lg:pe-8 space-y-5 lg:space-y-8 mb-8 max-md:text-center">
         <BackButton />
         <div className="flex flex-col items-center md:flex-row gap-5">
           <img
@@ -79,7 +79,7 @@ export const EventHeader = (props: { event: EventFields }) => {
 
 const BackButton = () => (
   <Link
-    className="max-md:text-center gap-x-1.5 text-sm text-gray-600 decoration-2 hover:underline dark:text-blue-400 dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
+    className="max-md:text-center  gap-x-1.5 text-sm text-gray-600 decoration-2 hover:underline dark:text-blue-400 dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
     to="../"
   >
     <svg

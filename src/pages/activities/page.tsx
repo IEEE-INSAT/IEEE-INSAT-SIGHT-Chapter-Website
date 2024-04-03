@@ -41,9 +41,15 @@ const ActivitiesPage = () => {
         </div>
       )}
       {renderData &&
-        data.items.map((item) => (
-          <ActivityCard key={item.sys.id} activity={item.fields} />
-        ))}
+        data.items
+          .sort((a, b) => {
+            const dateA = new Date(a.fields.date);
+            const dateB = new Date(b.fields.date);
+            return dateA > dateB ? -1 : 1;
+          })
+          .map((item) => (
+            <ActivityCard key={item.sys.id} activity={item.fields} />
+          ))}
     </ActivitiesPageLayout>
   );
 };
