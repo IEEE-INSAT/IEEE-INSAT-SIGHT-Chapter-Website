@@ -7,7 +7,7 @@ import { getContentfulImageUrl } from "@/utils/contentful";
 export const EventCard = (props: { event: EventFields; id: string }) => {
   return (
     <Link
-      className="group flex items-center rounded-xl dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600 bg-slate-800 bg-opacity-65 backdrop-blur-sm drop-shadow-xl transition-all"
+      className="group flex items-center rounded-xl dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600 bg-slate-800 shadow-xl transition-all"
       to={props.id}
     >
       <style>
@@ -22,8 +22,8 @@ export const EventCard = (props: { event: EventFields; id: string }) => {
           src={getContentfulImageUrl(
             props.event.coverImage.fields.file?.url as string,
             "webp",
-            1000,
-            700
+            400,
+            400
           )}
           alt={props.event.coverImage.fields.title as string}
           className="size-full absolute top-0 start-0 object-cover"
