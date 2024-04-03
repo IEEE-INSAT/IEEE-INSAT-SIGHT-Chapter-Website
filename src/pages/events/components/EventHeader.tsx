@@ -37,7 +37,7 @@ export const EventHeader = (props: { event: EventFields }) => {
           />
           <div className="space-y-3">
             <div className="space-y-1">
-              <p className="font-medium text-slate-400">
+              <p className="font-medium text-slate-400 max-md:text-center">
                 {props.event.chapter} presents
               </p>
               <h1 className="text-3xl max-md:text-center font-bold lg:text-5xl dark:text-white">
