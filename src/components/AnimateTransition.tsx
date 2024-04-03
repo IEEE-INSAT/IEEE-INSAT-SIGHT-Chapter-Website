@@ -2,9 +2,7 @@ import { m } from "framer-motion";
 import { PropsWithChildren } from "react";
 import { useLocation } from "react-router-dom";
 
-export const AnimateTransitionAtTheCurrentLevel = (
-  props: PropsWithChildren<{ level: number }>
-) => {
+export const AnimateTransition = (props: PropsWithChildren) => {
   const { pathname } = useLocation();
   return (
     <m.div

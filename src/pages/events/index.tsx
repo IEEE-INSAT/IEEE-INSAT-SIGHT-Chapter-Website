@@ -1,16 +1,11 @@
 import { Outlet, RouteObject } from "react-router-dom";
 import { EventPage } from "./event";
 import { EventsPage } from "./page";
-import { AnimateTransitionAtTheCurrentLevel } from "@/components/AnimateTransitionAtTheCurrentLevel";
 
 export const eventsRoutes: RouteObject = {
   path: "events",
   id: "Events",
-  element: (
-    <AnimateTransitionAtTheCurrentLevel level={3}>
-      <Outlet />
-    </AnimateTransitionAtTheCurrentLevel>
-  ),
+  element: <Outlet />,
   children: [
     {
       id: "EventsIndex",
