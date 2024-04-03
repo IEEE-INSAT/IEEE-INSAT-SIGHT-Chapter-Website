@@ -43,7 +43,7 @@ export const AuroraBackground = ({
 
               showRadialGradient &&
                 `[mask-image:radial-gradient(ellipse_at_100%_0%,black_10%,var(--transparent)_70%)]`,
-              "max-sm:after:animate-none motion-reduce:after:animate-none"
+              "max-sm:after:animate-none motion-reduce:after:animate-none will-change-auto"
             )}
           ></div>
         </div>
