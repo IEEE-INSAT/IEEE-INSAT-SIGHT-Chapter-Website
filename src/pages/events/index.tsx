@@ -1,6 +1,4 @@
 import { Outlet, RouteObject } from "react-router-dom";
-import { EventPage } from "./event";
-import { EventsPage } from "./page";
 
 export const eventsRoutes: RouteObject = {
   path: "events",
@@ -10,13 +8,13 @@ export const eventsRoutes: RouteObject = {
     {
       id: "EventsIndex",
       index: true,
-      element: <EventsPage />,
+      lazy: () => import("./page"),
     },
 
     {
       id: "Event",
       path: ":id",
-      element: <EventPage />,
+      lazy: () => import("./event"),
     },
   ],
 };
