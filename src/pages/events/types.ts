@@ -18,4 +18,5 @@ export interface EventFields {
   coverImage: Asset;
   backgroundImage: Asset;
   logo: Asset;
+  chapter: string;
 }

@@ -36,11 +36,12 @@ export const EventHeader = (props: { event: EventFields }) => {
             className="aspect-square w-48 object-cover"
           />
           <div className="space-y-3">
-            <h1 className="text-3xl font-bold lg:text-5xl dark:text-white">
+            <h1 className="text-3xl max-md:text-center font-bold lg:text-5xl dark:text-white">
               {props.event.title}
             </h1>
-            <p className="text-slate-500 font-medium text-xl">
+            <p className="text-slate-400 max-md:text-center font-medium text-xl">
               {props.event.subtitle}
+              <br /> by {props.event.chapter}
             </p>
             <div className="flex items-center justify-between gap-x-1">
               <div className="space-x-2">
