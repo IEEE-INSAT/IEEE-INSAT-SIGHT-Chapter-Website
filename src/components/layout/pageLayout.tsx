@@ -17,7 +17,7 @@ export default function PageLayout(props: PropsWithChildren) {
         }
       >
         <div id="stars"></div>
-        <div id="stars2"></div>
+        <div id="stars2" className="max-sm:hidden"></div>
         {/* <div id="stars3"></div> */}
       </div>
     </div>
