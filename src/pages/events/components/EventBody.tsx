@@ -2,7 +2,6 @@ import { documentToReactComponents } from "@contentful/rich-text-react-renderer"
 import { BLOCKS } from "@contentful/rich-text-types";
 import { EventFields } from "../types";
 export const EventBody = ({ event }: { event: EventFields }) => {
-  console.log(event);
   return (
     <article className="prose prose-invert max-w-full">
       {documentToReactComponents(event.body, {

@@ -1,4 +1,8 @@
-import { useParams } from "react-router-dom";
+import {
+  isRouteErrorResponse,
+  useParams,
+  useRouteError,
+} from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { EventBody } from "./components/EventBody";
 import { fetchEvents } from "./page";
@@ -57,3 +61,16 @@ export const EventPage = () => {
     </EventPageLayout>
   );
 };
+
+export { EventPage as Component };
+
+export function ErrorBoundary() {
+  let error = useRouteError();
+  return isRouteErrorResponse(error) ? (
+    <h1>
+      {error.status} {error.statusText}
+    </h1>
+  ) : (
+    <h1>{JSON.stringify(error)}</h1>
+  );
+}
