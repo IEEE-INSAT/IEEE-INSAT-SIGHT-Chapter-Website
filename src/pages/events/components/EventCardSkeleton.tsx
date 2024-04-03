@@ -1,6 +1,6 @@
 export const EventCardSkeleton = () => {
   return (
-    <div className="group flex items-center rounded-xl bg-slate-800 bg-opacity-65 backdrop-blur-sm drop-shadow-xl">
+    <div className="group flex items-center rounded-xl bg-slate-800 shadow-xl">
       <div className="flex-shrink-0 relative rounded-xl overflow-hidden animate-pulse drop-shadow-xl h-[200px] sm:h-[300px] aspect-[1/1.4] scale-105 bg-slate-700"></div>
       <div className="grow">
         <div className="p-4 flex flex-col h-full sm:p-6">
