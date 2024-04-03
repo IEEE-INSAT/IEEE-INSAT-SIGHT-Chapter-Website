@@ -52,7 +52,7 @@
     box-shadow: 1070px 1657px #FFF, 698px 303px #FFF, 1324px 1802px #FFF, 80px 188px #FFF, 1241px 1196px #FFF, 129px 763px #FFF, 1335px 1189px #FFF, 826px 191px #FFF, 26px 1629px #FFF, 1688px 1038px #FFF, 1873px 328px #FFF, 1113px 714px #FFF, 1234px 1586px #FFF, 1042px 905px #FFF, 1339px 1614px #FFF, 543px 1050px #FFF, 674px 444px #FFF, 313px 313px #FFF, 159px 1595px #FFF, 1470px 573px #FFF, 106px 1008px #FFF, 885px 1739px #FFF, 127px 584px #FFF, 120px 1207px #FFF, 259px 1159px #FFF, 724px 1451px #FFF, 991px 1905px #FFF, 1833px 1985px #FFF, 1294px 880px #FFF, 1678px 1430px #FFF, 1753px 1706px #FFF, 1566px 1773px #FFF, 1753px 491px #FFF, 1583px 1213px #FFF, 1781px 1873px #FFF, 306px 675px #FFF, 1371px 1040px #FFF, 17px 877px #FFF, 442px 884px #FFF, 701px 436px #FFF, 409px 232px #FFF, 722px 157px #FFF, 427px 934px #FFF, 832px 1244px #FFF, 1647px 1132px #FFF, 471px 1142px #FFF, 582px 1364px #FFF, 958px 746px #FFF, 1309px 1908px #FFF, 1802px 1324px #FFF, 1806px 1263px #FFF, 685px 624px #FFF, 538px 1040px #FFF, 54px 279px #FFF, 1059px 90px #FFF, 155px 335px #FFF, 1528px 1299px #FFF, 395px 1954px #FFF, 30px 741px #FFF, 569px 90px #FFF, 548px 1999px #FFF, 1877px 135px #FFF, 852px 890px #FFF, 770px 428px #FFF, 383px 142px #FFF, 1913px 1086px #FFF, 1765px 915px #FFF, 1501px 361px #FFF, 865px 1539px #FFF, 143px 871px #FFF, 1813px 1683px #FFF, 33px 1635px #FFF, 609px 262px #FFF, 1066px 565px #FFF, 825px 1691px #FFF, 1524px 1353px #FFF, 738px 622px #FFF, 859px 1532px #FFF, 28px 1898px #FFF, 591px 1653px #FFF, 1994px 1192px #FFF, 606px 1593px #FFF, 1637px 1845px #FFF, 898px 1510px #FFF, 206px 735px #FFF, 1224px 1111px #FFF, 1647px 1520px #FFF, 658px 1645px #FFF, 1529px 206px #FFF, 1669px 586px #FFF, 774px 25px #FFF, 1729px 1968px #FFF, 333px 1096px #FFF, 1588px 1449px #FFF, 1605px 422px #FFF, 99px 1543px #FFF, 26px 633px #FFF, 1496px 1952px #FFF, 1759px 1440px #FFF, 423px 1970px #FFF;
 }
 
-/* @media not all and (max-width: 640px){ */
+@media not all and (max-width: 640px){
 @keyframes animStar {
     from {
         transform: translateY(0px);
@@ -61,4 +61,4 @@
         transform: translateY(-2000px);
     }
 }
-/* } */
+}

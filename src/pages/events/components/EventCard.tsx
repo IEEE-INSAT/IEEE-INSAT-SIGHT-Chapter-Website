@@ -31,7 +31,7 @@ export const EventCard = (props: { event: EventFields; id: string }) => {
       </div>
       <div className="grow">
         <div className="p-4 flex flex-col h-full sm:p-6">
-          <div className="mb-3 flex gap-2">
+          <div className="mb-3 hidden sm:flex gap-2">
             {props.event.tags.map((tag) => (
               <p
                 key={tag}
@@ -41,13 +41,13 @@ export const EventCard = (props: { event: EventFields; id: string }) => {
               </p>
             ))}
           </div>
-          <h3 className="text-lg sm:text-2xl font-semibold text-white opacity-75 group-hover:opacity-100 transition-all line-clamp-3">
+          <h3 className="text-md sm:text-2xl font-semibold text-white opacity-75 group-hover:opacity-100 transition-all line-clamp-3">
             {props.event.title}
           </h3>
-          <p className="font-extralight text-gray-400 line-clamp-1">
+          <p className="text-xs sm:text-base font-extralight text-gray-400 line-clamp-1">
             {props.event.subtitle}
           </p>
-          <p className="mt-2 text-gray-600 dark:text-gray-400 line-clamp-3 sm:line-clamp-4 text-ellipsis">
+          <p className="mt-2 text-xs sm:text-base text-gray-600 dark:text-gray-400 line-clamp-3 sm:line-clamp-4 text-ellipsis">
             {documentToPlainTextString(props.event.body)}
           </p>
         </div>
