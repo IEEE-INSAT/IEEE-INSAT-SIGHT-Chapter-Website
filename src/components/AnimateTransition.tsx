@@ -10,7 +10,11 @@ export const AnimateTransition = (props: PropsWithChildren) => {
       initial="initial"
       animate="in"
       variants={pageVariants}
-      transition={pageTransition}
+      transition={{
+        type: "tween",
+        ease: "linear",
+        duration: 0.5,
+      }}
     >
       {props.children}
     </m.div>
@@ -27,10 +31,4 @@ const pageVariants = {
   out: {
     opacity: 0,
   },
-};
-
-const pageTransition = {
-  type: "tween",
-  ease: "linear",
-  duration: 0.2,
 };
