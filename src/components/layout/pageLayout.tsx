@@ -18,7 +18,7 @@ export default function PageLayout(props: PropsWithChildren) {
       >
         <div id="stars" className="will-change-transform"></div>
         <div id="stars2" className="will-change-transform"></div>
-        {/* <div id="stars3"></div> */}
+        <div id="stars3" className="will-change-transform"></div>
       </div>
     </div>
   );

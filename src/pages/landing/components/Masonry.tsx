@@ -51,25 +51,37 @@ export default function Masonry() {
         <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-6">
           {[
             [
-              "Our Story",
+              "Our Stories",
               "Learn how this student branch evolved over the years",
-              "/our-story",
+              "/stories",
             ],
-            [
-              "Student Branch Map",
-              "Explore where the SB is located in the IEEE hierarchy",
-              "/map",
-            ],
+
             [
               "Events",
-              "Check out events organised by our various subunits",
+              "Check out yearly events organised by our various subunits",
               "/events",
             ],
             [
-              "Gallery",
-              "A digital gallery of historical moments in our history",
-              "/gallery",
+              "Membership",
+              "Learn more about our membership benefits and how to join us!",
+              "/memberships",
             ],
+            [
+              "Activities",
+              "Check out our activities and events. Stay tuned for more updates!",
+              "/activities",
+            ],
+            [
+              "Partnersips",
+              "Interested in partering with us? Check out our partners!",
+              "/partnerships",
+            ],
+            [
+              "Documentation",
+              "Check out the various documents and manual to excell in your journey with us!",
+              "/docs",
+            ],
+
             ["Awards", "A list of awards received since 2013", "/awards"],
           ].map((item, index) => (
             <Item key={index} to={item[2]} title={item[0]} subtitle={item[1]} />

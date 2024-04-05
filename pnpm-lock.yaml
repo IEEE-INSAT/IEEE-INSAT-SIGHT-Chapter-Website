@@ -20,6 +20,9 @@ dependencies:
   '@contentful/rich-text-types':
     specifier: ^16.3.5
     version: 16.3.5
+  '@preline/dropdown':
+    specifier: ^2.1.0
+    version: 2.1.0
   '@tailwindcss/forms':
     specifier: ^0.5.7
     version: 0.5.7(tailwindcss@3.4.3)
@@ -505,6 +508,10 @@ packages:
 
   /@popperjs/core@2.11.8:
     resolution: {integrity: sha512-P1st0aksCrn9sGZhp8GMYwBnQsbvAWsZAX44oXNNvLHGqAOcoVxmjZiohstwQ7SqKnbR47akdNi+uleWD8+g6A==}
+    dev: false
+
+  /@preline/dropdown@2.1.0:
+    resolution: {integrity: sha512-Lp4W0PnF3dM4ysWGsF8WYIK7JU6F4NzyQHMqVYHcgbxXlaKhIzyYtERDBWVQqoDE3j3p6NahHVDoepArd1Y88w==}
     dev: false
 
   /@remix-run/router@1.15.3:

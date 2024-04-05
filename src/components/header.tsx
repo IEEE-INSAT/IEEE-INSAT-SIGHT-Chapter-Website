@@ -30,41 +30,45 @@ function NavItem({ href, text }: { href: string; text: string }) {
 }
 
 const Header = () => {
+  const Routes = (
+    <div className="flex flex-col gap-y-4 gap-x-0 mt-5 md:flex-row md:items-center md:justify-end md:gap-y-0 md:gap-x-7 md:mt-0 md:ps-7">
+      {routes.children
+        ?.filter(
+          (route) =>
+            route.id &&
+            route.id.charCodeAt(0) > 64 &&
+            route.id.charCodeAt(0) < 91
+        )
+        .map((route, index) => (
+          <NavItem
+            href={route.path ?? "./"}
+            text={route.id ?? ""}
+            key={`${route.path}+${index}`}
+          />
+        ))}
+
+      <IEEEButton />
+    </div>
+  );
   return (
     <header className="flex self-start flex-wrap justify-center h-fit md:flex-nowrap z-50 w-full text-sm sticky top-0 mb-3 drop-shadow-lg">
       <nav
-        className="mt-6 relative max-w-[85rem] w-11/12 bg-white border border-gray-300 rounded-[36px] mx-2 py-3 px-4 md:flex md:items-center md:justify-between md:py-0 md:px-6 lg:px-8 xl:mx-auto dark:bg-gray-800 dark:border-gray-700"
+        className="mt-6 relative max-w-[85rem] w-11/12 bg-white border border-gray-300 rounded-[36px] mx-2 py-3 px-4 flex items-center justify-between md:py-0 md:px-6 lg:px-8 xl:mx-auto dark:bg-gray-800 dark:border-gray-700"
         aria-label="Global"
       >
         <div className="flex items-center justify-between">
           <Logo />
-          <div className="md:hidden">
-            <MobileMenuButton />
+        </div>
+        <div className="hs-dropdown relative inline-flex md:hidden">
+          <MobileMenuButton />
+          <div
+            className="hs-dropdown-menu transition-[opacity,margin] duration hs-dropdown-open:opacity-100 opacity-0 hidden min-w-40 bg-white shadow-md rounded-xl p-4 mt-10 dark:bg-gray-800 dark:border dark:border-gray-700 dark:divide-gray-700 after:h-4 after:absolute after:-bottom-4 after:start-0 after:w-full before:h-4 before:absolute before:-top-4 before:start-0 before:w-full"
+            aria-labelledby="hs-dropdown-default"
+          >
+            {Routes}
           </div>
         </div>
-        <div
-          id="navbar-collapse-with-animation"
-          className="hs-collapse hidden overflow-hidden transition-all duration-300 basis-full grow md:block"
-        >
-          <div className="flex flex-col gap-y-4 gap-x-0 mt-5 md:flex-row md:items-center md:justify-end md:gap-y-0 md:gap-x-7 md:mt-0 md:ps-7">
-            {routes.children
-              ?.filter(
-                (route) =>
-                  route.id &&
-                  route.id.charCodeAt(0) > 64 &&
-                  route.id.charCodeAt(0) < 91
-              )
-              .map((route, index) => (
-                <NavItem
-                  href={route.path ?? "./"}
-                  text={route.id ?? ""}
-                  key={`${route.path}+${index}`}
-                />
-              ))}
-
-            <IEEEButton />
-          </div>
-        </div>
+        <div className="max-md:hidden">{Routes}</div>
       </nav>
     </header>
   );
@@ -75,7 +79,7 @@ export default Header;
 const IEEEButton = () => (
   <a
     href="https://ieee.org/join"
-    className="bg-gray-800 no-underline group cursor-pointer relative shadow-2xl shadow-blue-900 rounded-full p-px text-xs font-semibold leading-6  text-white inline-block"
+    className=" bg-gray-800 no-underline group cursor-pointer relative shadow-2xl shadow-blue-900 rounded-full p-px text-xs font-semibold leading-6  text-white inline-block"
   >
     <span className="absolute inset-0 overflow-hidden rounded-full">
       <span className="absolute inset-0 rounded-full bg-[image:radial-gradient(75%_100%_at_50%_0%,rgba(56,189,248,0.6)_0%,rgba(56,189,248,0)_75%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
@@ -105,11 +109,9 @@ const IEEEButton = () => (
 function MobileMenuButton() {
   return (
     <button
+      id="hs-dropdown-default"
       type="button"
-      className="hs-collapse-toggle w-8 h-8 flex justify-center items-center text-sm font-semibold rounded-full border border-gray-200 text-gray-800 hover:bg-gray-100 disabled:opacity-50 disabled:pointer-events-none dark:text-white dark:border-gray-700 dark:hover:bg-gray-700 dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
-      data-hs-collapse="#navbar-collapse-with-animation"
-      aria-controls="navbar-collapse-with-animation"
-      aria-label="Toggle navigation"
+      className=" hs-dropdown-toggle w-8 h-8 flex justify-center items-center text-sm font-semibold rounded-full border border-gray-200 text-gray-800 hover:bg-gray-100 disabled:opacity-50 disabled:pointer-events-none dark:text-white dark:border-gray-700 dark:hover:bg-gray-700 dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
     >
       <svg
         className="hs-collapse-open:hidden flex-shrink-0 w-4 h-4"

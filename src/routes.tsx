@@ -2,7 +2,7 @@ import { RouteObject } from "react-router-dom";
 import { landingRoute } from "./pages/landing/index";
 import { eventsRoutes } from "./pages/events";
 import { App } from "./App";
-// import storiesRoutes from "./pages/stories";
+import { storiesRoutes } from "./pages/stories";
 // import awardsRoute from "./pages/awards";
 import { activitiesRoutes } from "./pages/activities";
 // import membershipRoute from "./pages/membership";
@@ -14,7 +14,7 @@ export const routes: RouteObject = {
   children: [
     landingRoute,
     eventsRoutes,
-    // storiesRoutes,
+    storiesRoutes,
     // awardsRoute,
     activitiesRoutes,
     // membershipRoute,
