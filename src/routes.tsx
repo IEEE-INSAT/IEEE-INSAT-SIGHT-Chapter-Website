@@ -3,10 +3,11 @@ import { landingRoute } from "./pages/landing/index";
 import { eventsRoutes } from "./pages/events";
 import { App } from "./App";
 import { storiesRoutes } from "./pages/stories";
-// import awardsRoute from "./pages/awards";
+import { awardsRoute } from "./pages/awards";
 import { activitiesRoutes } from "./pages/activities";
 // import membershipRoute from "./pages/membership";
-// import partnershipRoute from "./pages/partnerships";
+import { partnershipRoute } from "./pages/Partnerships";
+import { docsRoute } from "./pages/docs";
 
 export const routes: RouteObject = {
   path: "/",
@@ -15,9 +16,11 @@ export const routes: RouteObject = {
     landingRoute,
     eventsRoutes,
     storiesRoutes,
-    // awardsRoute,
+    awardsRoute,
     activitiesRoutes,
+
     // membershipRoute,
-    // partnershipRoute,
+    partnershipRoute,
+    docsRoute,
   ],
 };

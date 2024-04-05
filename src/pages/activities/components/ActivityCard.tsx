@@ -7,7 +7,8 @@ export const ActivityCard = ({ activity }: { activity: ActivityFields }) => (
     href={activity.website}
     target="_blank"
   >
-    <div className="aspect-[16/11] rounded-xl overflow-hidden w-full">
+    {/* <div className="aspect-[16/11] rounded-xl overflow-hidden w-full "> */}
+    <div className="relative rounded-xl overflow-hidden  drop-shadow-xl w-full aspect-[16/11] ">
       <img
         className="w-full object-cover h-full"
         alt="Image Description"

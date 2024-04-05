@@ -23,6 +23,9 @@ dependencies:
   '@preline/dropdown':
     specifier: ^2.1.0
     version: 2.1.0
+  '@preline/overlay':
+    specifier: ^2.1.0
+    version: 2.1.0
   '@tailwindcss/forms':
     specifier: ^0.5.7
     version: 0.5.7(tailwindcss@3.4.3)
@@ -512,6 +515,10 @@ packages:
 
   /@preline/dropdown@2.1.0:
     resolution: {integrity: sha512-Lp4W0PnF3dM4ysWGsF8WYIK7JU6F4NzyQHMqVYHcgbxXlaKhIzyYtERDBWVQqoDE3j3p6NahHVDoepArd1Y88w==}
+    dev: false
+
+  /@preline/overlay@2.1.0:
+    resolution: {integrity: sha512-IvXOnzk+AHhRu91COFQpd/sHFm9B2w0qlW2pI5RbnrJK3Q1WIqK0TLUAe7yaEfG8Qw8crgsBGLJzNyuTIkwobw==}
     dev: false
 
   /@remix-run/router@1.15.3:

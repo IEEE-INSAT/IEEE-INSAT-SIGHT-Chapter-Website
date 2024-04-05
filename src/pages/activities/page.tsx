@@ -2,12 +2,12 @@ import { contentfulClient } from "@/utils/contentful";
 import { ActivityCard } from "./components/ActivityCard";
 import { ActivitiesPageLayout } from "./components/layout";
 import { ACTIVITY_CONTENT_TYPE_ID, ActivitySkeleton } from "./types";
-import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
-import { useFakeLoading } from "@/utils/fakeLoading";
+import { useInfiniteQuery } from "@tanstack/react-query";
 import { ActivityCardSkeleton } from "./components/ActivityCardSkeleton";
 import { isRouteErrorResponse, useRouteError } from "react-router-dom";
 import { Fragment } from "react/jsx-runtime";
 import { useIntersectionObserver } from "@/hooks/useIntersectionObserver";
+import { useFakeLoading } from "@/utils/fakeLoading";
 
 const fetchActivities = async ({ pageParam }: { pageParam: number }) => {
   const limit = 10;
@@ -22,18 +22,7 @@ const fetchActivities = async ({ pageParam }: { pageParam: number }) => {
 };
 
 const ActivitiesPage = () => {
-  // const {
-  //   data,
-  //   isLoading: queryLoading,
-  //   error,
-  // } = useQuery({
-  //   queryKey: ["activities"],
-  //   queryFn: fetchActivities,
-  // });
-  // const fakeLoading = useFakeLoading("events");
-  // const isLoading = (queryLoading || fakeLoading) && !error;
-  // const renderData = data && !error && !isLoading;
-  const { data, error, fetchNextPage, isFetchingNextPage, status } =
+  const { data, error, fetchNextPage, isLoading, isFetchingNextPage, status } =
     useInfiniteQuery({
       queryKey: ["activities"],
       queryFn: fetchActivities,
@@ -49,6 +38,7 @@ const ActivitiesPage = () => {
     },
     threshold: 1,
   });
+  const fakeLoading = useFakeLoading();
   const renderData = data && !error;
   return (
     <ActivitiesPageLayout>
@@ -70,11 +60,13 @@ const ActivitiesPage = () => {
           </Fragment>
         ))}
 
-      {status === "pending" ||
-        (isFetchingNextPage &&
-          [1, 2, 3, 4, 5, 6].map((i) => (
-            <ActivityCardSkeleton key={i}></ActivityCardSkeleton>
-          )))}
+      {(status === "pending" ||
+        fakeLoading ||
+        isLoading ||
+        isFetchingNextPage) &&
+        [1, 2, 3, 4, 5, 6].map((i) => (
+          <ActivityCardSkeleton key={i}></ActivityCardSkeleton>
+        ))}
       <div ref={ref} className="h-1 w-0"></div>
     </ActivitiesPageLayout>
   );
