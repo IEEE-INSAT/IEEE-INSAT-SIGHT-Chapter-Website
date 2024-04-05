@@ -9,6 +9,7 @@ import { AwardCard } from "./components/awardCard";
 import { AwardCardSkeleton } from "./components/awardCardSkeleton";
 import { Fragment } from "react/jsx-runtime";
 import { useFakeLoading } from "@/utils/fakeLoading";
+import { OtherAwards } from "./components/OtherAwards";
 
 const fetchAwards = async ({ pageParam }: { pageParam: number }) => {
   const limit = 10;
@@ -74,6 +75,7 @@ const AwardsPage = () => {
           [1, 2, 3].map((i) => <AwardCardSkeleton key={i} />)}
         <div ref={ref} className="h-1 w-0"></div>
       </AwardsGridLayout>
+      <OtherAwards />
     </ContentPageLayout>
   );
 };

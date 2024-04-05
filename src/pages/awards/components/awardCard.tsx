@@ -12,8 +12,8 @@ export const AwardCard = ({ award }: { award: AwardFields }) => {
             src={getContentfulImageUrl(
               award.certificate.fields.file?.url as string,
               "webp",
-              300,
-              300
+              400,
+              400
             )}
           />
         </div>

@@ -13,3 +13,14 @@ export interface AwardFields {
   description: string;
   certificate: Asset;
 }
+
+export interface OtherAwards {
+  list: string[];
+}
+
+export const OTHER_AWARDS_CONTENT_TYPE_ID = "otherAwards";
+
+export interface OtherAwardsSkeleton {
+  contentTypeId: "otherAwards";
+  fields: OtherAwards;
+}
