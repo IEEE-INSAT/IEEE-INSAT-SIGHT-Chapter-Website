@@ -41,6 +41,7 @@ const AwardsPage = () => {
     },
     threshold: 1,
   });
+
   const renderData = data && !error && !fakeLoading;
   return (
     <ContentPageLayout

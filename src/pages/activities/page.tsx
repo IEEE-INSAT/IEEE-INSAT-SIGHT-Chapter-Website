@@ -1,7 +1,11 @@
 import { contentfulClient } from "@/utils/contentful";
 import { ActivityCard } from "./components/ActivityCard";
 import { ActivitiesPageLayout } from "./components/layout";
-import { ACTIVITY_CONTENT_TYPE_ID, ActivitySkeleton } from "./types";
+import {
+  ACTIVITY_CONTENT_TYPE_ID,
+  ActivitySkeleton,
+  ChapterFields,
+} from "./types";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { ActivityCardSkeleton } from "./components/ActivityCardSkeleton";
 import { isRouteErrorResponse, useRouteError } from "react-router-dom";
@@ -18,6 +22,8 @@ const fetchActivities = async ({ pageParam }: { pageParam: number }) => {
     order: "-fields.date",
     limit: limit,
     skip: skip,
+    // @ts-ignore
+    include: 1,
   });
 };
 
@@ -38,6 +44,7 @@ const ActivitiesPage = () => {
     },
     threshold: 1,
   });
+  data?.pages[0].items[0];
   const fakeLoading = useFakeLoading();
   const renderData = data && !error;
   return (
@@ -55,7 +62,18 @@ const ActivitiesPage = () => {
         data.pages.map((page, index) => (
           <Fragment key={index}>
             {page.items.map((item) => (
-              <ActivityCard key={item.sys.id} activity={item.fields} />
+              <ActivityCard
+                chapters={
+                  new Map<string, ChapterFields>(
+                    page.includes?.Entry?.map((entry) => [
+                      entry.sys.id,
+                      entry.fields,
+                    ])
+                  )
+                }
+                key={item.sys.id}
+                activity={item.fields}
+              />
             ))}
           </Fragment>
         ))}
