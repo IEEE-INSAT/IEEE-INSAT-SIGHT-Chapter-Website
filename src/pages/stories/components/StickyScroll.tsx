@@ -102,7 +102,7 @@ export const StickyScroll = ({
                   }}
                   className="text-md mb-1 font-black uppercase  bg-clip-text bg-gradient-to-l from-blue-600 to-violet-500 text-transparent dark:from-blue-400 dark:to-violet-400"
                 >
-                  1 Aug, 2023
+                  {item.date}
                 </m.h3>
                 <m.h2
                   initial={{
