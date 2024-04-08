@@ -72,7 +72,7 @@ const AwardsPage = () => {
           fakeLoading ||
           !data ||
           fakeLoading) &&
-          [1, 2, 3].map((i) => <AwardCardSkeleton key={i} />)}
+          [1, 2, 3, 4, 5, 6, 7, 8].map((i) => <AwardCardSkeleton key={i} />)}
         <div ref={ref} className="h-1 w-0"></div>
       </AwardsGridLayout>
       <OtherAwards />

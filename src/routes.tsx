@@ -5,22 +5,30 @@ import { App } from "./App";
 import { storiesRoutes } from "./pages/stories";
 import { awardsRoute } from "./pages/awards";
 import { activitiesRoutes } from "./pages/activities";
-// import membershipRoute from "./pages/membership";
 import { partnershipRoute } from "./pages/Partnerships";
 import { docsRoute } from "./pages/docs";
 
-export const routes: RouteObject = {
-  path: "/",
-  element: <App />,
-  children: [
-    landingRoute,
-    eventsRoutes,
-    storiesRoutes,
-    awardsRoute,
-    activitiesRoutes,
-
-    // membershipRoute,
-    partnershipRoute,
-    docsRoute,
-  ],
+type WithGroup<T extends RouteObject> = Omit<T, "children"> & {
+  group?: string;
+  children?: WithGroup<T>[];
 };
+
+type RouteObjectWithGroup = WithGroup<RouteObject>;
+
+export const routes: RouteObjectWithGroup[] = [
+  {
+    path: "/",
+    element: <App />,
+    children: [
+      landingRoute,
+      storiesRoutes,
+      awardsRoute,
+      eventsRoutes,
+
+      activitiesRoutes,
+      docsRoute,
+      // membershipRoute,
+      partnershipRoute,
+    ],
+  },
+];

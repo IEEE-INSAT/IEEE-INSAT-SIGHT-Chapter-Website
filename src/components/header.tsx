@@ -1,4 +1,4 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, matchPath, useMatches } from "react-router-dom";
 import MainLogo from "../assets/LOGO.png";
 import { routes } from "@/routes";
 
@@ -18,9 +18,12 @@ function NavItem({ href, text }: { href: string; text: string }) {
   return (
     <NavLink
       className={(p) =>
-        p.isActive
-          ? "font-semibold text-blue-600 dark:text-blue-500"
-          : "font-medium text-gray-500 hover:text-gray-400 dark:text-gray-400 dark:hover:text-gray-500"
+        `
+        ${
+          p.isActive
+            ? "font-semibold text-blue-600 dark:text-blue-500"
+            : "font-medium text-gray-500 hover:text-gray-400 dark:text-gray-400 dark:hover:text-gray-500"
+        }`
       }
       to={href}
     >
@@ -32,21 +35,65 @@ function NavItem({ href, text }: { href: string; text: string }) {
 const Header = () => {
   const Routes = (
     <div className="flex flex-col gap-y-4 gap-x-0 mt-5 md:flex-row md:items-center md:justify-end md:gap-y-0 md:gap-x-7 md:mt-0 md:ps-7">
-      {routes.children
-        ?.filter(
-          (route) =>
-            route.id &&
-            route.id.charCodeAt(0) > 64 &&
-            route.id.charCodeAt(0) < 91
-        )
-        .map((route, index) => (
-          <NavItem
-            href={route.path ?? "./"}
-            text={route.id ?? ""}
-            key={`${route.path}+${index}`}
-          />
-        ))}
-
+      {Array.from(
+        routes[0].children
+          ?.filter(
+            (route) =>
+              route.id &&
+              route.id.charCodeAt(0) > 64 &&
+              route.id.charCodeAt(0) < 91
+          )
+          .map((route, index) => ({
+            ...route,
+            node: (
+              <NavItem
+                href={route.path ?? "./"}
+                text={route.id ?? ""}
+                key={`${route.path}+${index}`}
+              />
+            ),
+          }))
+          .reduce((acc, route, index) => {
+            if (!route.group) {
+              acc.set(`__${index}`, [
+                { node: route.node, key: route.path ?? "" },
+              ]);
+              return acc;
+            }
+            if (!acc.has(route.group))
+              acc.set(route.group, [
+                { node: route.node, key: route.path ?? "" },
+              ]);
+            else
+              acc
+                .get(route.group)
+                ?.push({ node: route.node, key: route.path ?? "" });
+            return acc;
+          }, new Map<string, { node: JSX.Element; key: string }[]>())
+          .entries() ?? []
+      ).map(([key, value]) => {
+        if (key.startsWith("__")) return value.map((v) => v.node);
+        return (
+          <div className="hs-dropdown relative inline-flex" key={key}>
+            <DropdownButton name={key} keys={value.map((v) => v.key)} />
+            <div
+              className="hs-dropdown-menu transition-[opacity,margin] duration hs-dropdown-open:opacity-100 opacity-0 hidden min-w-60 bg-white shadow-md rounded-lg p-2 mt-2 dark:bg-gray-800 dark:border dark:border-gray-700 dark:divide-gray-700 after:h-4 after:absolute after:-bottom-4 after:start-0 after:w-full before:h-4 before:absolute before:-top-4 before:start-0 before:w-full"
+              aria-labelledby="hs-dropdown-default"
+            >
+              <div className="flex flex-col">
+                {value.map((item) => (
+                  <div
+                    key={item.key}
+                    className="flex items-center gap-x-3.5 py-2 px-3 rounded-lg text-sm text-gray-800 hover:bg-gray-100 focus:ring-2 focus:ring-blue-500 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-gray-300"
+                  >
+                    {item.node}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        );
+      })}
       <IEEEButton />
     </div>
   );
@@ -147,3 +194,39 @@ function MobileMenuButton() {
     </button>
   );
 }
+
+const DropdownButton = ({ name, keys }: { name: string; keys: string[] }) => {
+  const matches = useMatches();
+  const theMatch = matches[matches.length - 1];
+  const isActive = keys.some(
+    (key) => matchPath(key, theMatch?.pathname ?? "") !== null
+  );
+
+  return (
+    <button
+      id="hs-dropdown-default"
+      type="button"
+      className={`hs-dropdown-toggle inline-flex items-center font-medium ${
+        isActive
+          ? "font-semibold text-blue-600 dark:text-blue-500"
+          : "font-medium text-gray-500 hover:text-gray-400 dark:text-gray-400 dark:hover:text-gray-500"
+      }`}
+    >
+      {name}
+      <svg
+        className="ms-2 flex-shrink-0 size-4"
+        xmlns="http://www.w3.org/2000/svg"
+        width={24}
+        height={24}
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={2}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="m6 9 6 6 6-6" />
+      </svg>
+    </button>
+  );
+};

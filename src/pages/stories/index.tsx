@@ -1,8 +1,10 @@
-import { Outlet, RouteObject } from "react-router-dom";
+import { Outlet } from "react-router-dom";
+import { ABOUT_GROUP } from "../contants";
 
-export const storiesRoutes: RouteObject = {
+export const storiesRoutes = {
   path: "stories",
   id: "Our Stories",
+  group: ABOUT_GROUP,
   element: <Outlet />,
   children: [
     {

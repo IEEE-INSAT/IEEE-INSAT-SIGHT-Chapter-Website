@@ -1,9 +1,12 @@
-import { Outlet, RouteObject } from "react-router-dom";
+import { Outlet } from "react-router-dom";
+import { OUR_WORK_GROUP } from "../contants";
 
-export const eventsRoutes: RouteObject = {
+export const eventsRoutes = {
   path: "events",
   id: "Events",
   element: <Outlet />,
+  group: OUR_WORK_GROUP,
+
   children: [
     {
       id: "EventsIndex",

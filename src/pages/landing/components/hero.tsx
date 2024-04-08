@@ -1,6 +1,6 @@
 import { Animation } from "./animation";
 
-function Gradients() {
+export function Gradients() {
   return (
     <div
       aria-hidden="true"

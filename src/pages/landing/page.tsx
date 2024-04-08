@@ -1,3 +1,4 @@
+import { isRouteErrorResponse, useRouteError } from "react-router-dom";
 import Chapters from "./components/Chapters";
 import Contact from "./components/Contact";
 import { Marquee } from "./components/Marquee";
@@ -8,7 +9,7 @@ import Team from "./components/Team";
 import Vision from "./components/Vision";
 import Hero from "./components/hero";
 
-export function LandingPage() {
+function LandingPage() {
   return (
     <>
       <Hero />
@@ -43,5 +44,18 @@ export function LandingPage() {
       </div>
       <Contact />
     </>
+  );
+}
+
+export { LandingPage as Component };
+
+export function ErrorBoundary() {
+  let error = useRouteError();
+  return isRouteErrorResponse(error) ? (
+    <h1>
+      {error.status} {error.statusText}
+    </h1>
+  ) : (
+    <h1>{JSON.stringify(error)}</h1>
   );
 }
