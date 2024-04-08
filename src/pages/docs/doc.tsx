@@ -1,9 +1,5 @@
 import { isRouteErrorResponse, useRouteError } from "react-router-dom";
 
-// const fetchEvent = async (id: string) => {
-//   return contentfulClient.getEntry<EventSkeleton>(id);
-// };
-
 export const EventPage = () => {
   return <div></div>;
 };

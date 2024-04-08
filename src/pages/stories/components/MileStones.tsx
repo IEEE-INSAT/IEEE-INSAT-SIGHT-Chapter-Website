@@ -7,6 +7,9 @@ import {
 import { useQuery } from "@tanstack/react-query";
 import { StickyScroll } from "./StickyScroll";
 import { StickyScrollSkeleton } from "./MilestonesSkeleton";
+import { AdvancedImage } from "@cloudinary/react";
+import { cld } from "@/utils/cloudinary";
+import { fit } from "@cloudinary/url-gen/actions/resize";
 
 const fetchMilestones = async () => {
   return contentfulClient.getEntries<MilestonesSkeleton>({
@@ -48,6 +51,15 @@ export const Milestones = () => {
               description:
                 "We are always adding more milestones to our journey",
               date: "to infinity and beyond",
+              content: (
+                <AdvancedImage
+                  cldImg={cld
+                    .image("umxruzcwkkdr7h400un1")
+                    .format("webp")
+                    .resize(fit().width(400).height(400))}
+                  className="w-full h-full object-cover"
+                />
+              ),
             },
           ]}
         />
