@@ -100,7 +100,7 @@ const MarqueeImages = (props: { images: CloudinaryImage[] }) => {
           key={image.toURL()}
         >
           <AdvancedImage
-            cldImg={image}
+            cldImg={image.format("webp")}
             key={image.toString()}
             plugins={[]}
             alt={`Group Photo ${index}`}
@@ -141,12 +141,6 @@ const MarqueeBlock = (
 
 const MarqueeCSS = `
 
-  
-
-  
-  
-
- 
   @media (prefers-reduced-motion: reduce) {
     .marquee__group {
       animation-play-state: paused;
