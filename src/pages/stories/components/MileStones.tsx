@@ -27,21 +27,29 @@ export const Milestones = () => {
       {error && <div>Error</div>}
       {data && (
         <StickyScroll
-          content={data.items.map((item) => ({
-            ...item.fields,
-            content: (
-              <img
-                src={getContentfulImageUrl(
-                  (item.fields as MilestonesFields).picture.fields.file
-                    ?.url as string,
-                  "webp",
-                  400,
-                  400
-                )}
-                className="w-full h-full object-cover"
-              />
-            ),
-          }))}
+          content={[
+            ...data.items.map((item) => ({
+              ...item.fields,
+              content: (
+                <img
+                  src={getContentfulImageUrl(
+                    (item.fields as MilestonesFields).picture.fields.file
+                      ?.url as string,
+                    "webp",
+                    400,
+                    400
+                  )}
+                  className="w-full h-full object-cover"
+                />
+              ),
+            })),
+            {
+              title: "To Be Continued ...",
+              description:
+                "We are always adding more milestones to our journey",
+              date: "to infinity and beyond",
+            },
+          ]}
         />
       )}
     </div>
