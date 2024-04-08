@@ -55,7 +55,10 @@ export const ActivityCard = ({
       {activity.chapters
         .map((chapter) => chapters.get(chapter.sys.id))
         .map((chapter) => (
-          <div className="mt-auto flex items-center gap-x-3">
+          <div
+            className="mt-auto flex items-center gap-x-3"
+            key={chapter?.name}
+          >
             <img
               className="size-8 rounded-full"
               src={getContentfulImageUrl(

@@ -47,7 +47,7 @@ const Footer = () => {
                     Awards
                   </Link>
                 </p>
-                <p>
+                <div>
                   <p
                     className="inline-flex gap-x-2 text-gray-400 hover:text-gray-200"
                     // to="/membership"
@@ -57,8 +57,8 @@ const Footer = () => {
                   <span className="inline ms-1 text-xs bg-violet-800 text-white py-1 px-2 rounded-lg text-nowrap">
                     Coming soon
                   </span>
-                </p>
-                <p>
+                </div>
+                <div>
                   <p
                     className="inline-flex gap-x-2 text-gray-400 hover:text-gray-200"
                     // to="/membership"
@@ -68,7 +68,7 @@ const Footer = () => {
                   <span className="inline ms-1 text-xs bg-violet-800 text-white py-1 px-2 rounded-lg text-nowrap">
                     Coming soon
                   </span>
-                </p>
+                </div>
               </div>
             </div>
             {/* End Col */}

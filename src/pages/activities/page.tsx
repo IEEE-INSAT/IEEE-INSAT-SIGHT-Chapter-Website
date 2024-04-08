@@ -1,20 +1,24 @@
 import { contentfulClient } from "@/utils/contentful";
 import { ActivityCard } from "./components/ActivityCard";
-import { ActivitiesPageLayout } from "./components/layout";
+import { ActivitiesPageLayout, GridLayout } from "./components/layout";
 import {
   ACTIVITY_CONTENT_TYPE_ID,
   ActivitySkeleton,
   ChapterFields,
+  UPCOMING_CONTENT_TYPE_ID,
+  UpcomingSkeleton,
 } from "./types";
-import { useInfiniteQuery } from "@tanstack/react-query";
+import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import { ActivityCardSkeleton } from "./components/ActivityCardSkeleton";
 import { isRouteErrorResponse, useRouteError } from "react-router-dom";
 import { Fragment } from "react/jsx-runtime";
 import { useIntersectionObserver } from "@/hooks/useIntersectionObserver";
 import { useFakeLoading } from "@/utils/fakeLoading";
-
+import { UpcomingCardSkeleton } from "./components/UpcomingCardSkeleton";
+import { UpcomingCard } from "./components/UpcomingCard";
+import { NodataIcon } from "@/components/NoData";
 const fetchActivities = async ({ pageParam }: { pageParam: number }) => {
-  const limit = 10;
+  const limit = 6;
   const skip = (pageParam - 1) * limit;
   return contentfulClient.getEntries<ActivitySkeleton>({
     content_type: ACTIVITY_CONTENT_TYPE_ID,
@@ -22,12 +26,26 @@ const fetchActivities = async ({ pageParam }: { pageParam: number }) => {
     order: "-fields.date",
     limit: limit,
     skip: skip,
-    // @ts-ignore
+    include: 1,
+  });
+};
+
+const fetchUpcoming = async () => {
+  return contentfulClient.getEntries<UpcomingSkeleton>({
+    content_type: UPCOMING_CONTENT_TYPE_ID,
     include: 1,
   });
 };
 
 const ActivitiesPage = () => {
+  const {
+    isLoading: upcomingIsLoading,
+    data: upcomingData,
+    error: upcomingError,
+  } = useQuery({
+    queryKey: ["upcoming"],
+    queryFn: fetchUpcoming,
+  });
   const { data, error, fetchNextPage, isLoading, isFetchingNextPage, status } =
     useInfiniteQuery({
       queryKey: ["activities"],
@@ -49,43 +67,81 @@ const ActivitiesPage = () => {
   const renderData = data && !error;
   return (
     <ActivitiesPageLayout>
-      {error && (
-        <div
-          className="bg-red-500 text-sm text-white rounded-lg p-4 col-span-2"
-          role="alert"
-        >
-          <span className="font-bold">Error</span> We're sorry, an internal
-          error has occured
-        </div>
-      )}
-      {renderData &&
-        data.pages.map((page, index) => (
-          <Fragment key={index}>
-            {page.items.map((item) => (
-              <ActivityCard
-                chapters={
-                  new Map<string, ChapterFields>(
-                    page.includes?.Entry?.map((entry) => [
-                      entry.sys.id,
-                      entry.fields,
-                    ])
-                  )
-                }
-                key={item.sys.id}
-                activity={item.fields}
-              />
-            ))}
-          </Fragment>
-        ))}
+      <GridLayout title="Upcoming">
+        {upcomingError && (
+          <div
+            className="bg-red-500 text-sm text-white rounded-lg p-4 col-span-2"
+            role="alert"
+          >
+            <span className="font-bold">Error</span> We're sorry, an internal
+            error has occured
+          </div>
+        )}
+        {upcomingIsLoading &&
+          [1, 2, 3].map((number) => <UpcomingCardSkeleton key={number} />)}
 
-      {(status === "pending" ||
-        fakeLoading ||
-        isLoading ||
-        isFetchingNextPage) &&
-        [1, 2, 3, 4, 5, 6].map((i) => (
-          <ActivityCardSkeleton key={i}></ActivityCardSkeleton>
+        {upcomingData?.items.map((item) => (
+          <UpcomingCard
+            key={item.sys.id}
+            activity={item.fields}
+            chapters={
+              new Map<string, ChapterFields>(
+                upcomingData.includes?.Entry?.map((entry) => [
+                  entry.sys.id,
+                  entry.fields,
+                ])
+              )
+            }
+          />
         ))}
-      <div ref={ref} className="h-1 w-0"></div>
+        {upcomingData?.items.length === 0 && (
+          <div className="col-span-3 flex-col flex gap-3 items-center justify-center">
+            <NodataIcon />
+            <p className="text-slate-400 font-medium ">
+              No Upcoming Events, Stay tuned for more updates
+            </p>
+          </div>
+        )}
+      </GridLayout>
+      <GridLayout title="Past Activities">
+        {error && (
+          <div
+            className="bg-red-500 text-sm text-white rounded-lg p-4 col-span-2"
+            role="alert"
+          >
+            <span className="font-bold">Error</span> We're sorry, an internal
+            error has occured
+          </div>
+        )}
+        {renderData &&
+          data.pages.map((page, index) => (
+            <Fragment key={index}>
+              {page.items.map((item) => (
+                <ActivityCard
+                  chapters={
+                    new Map<string, ChapterFields>(
+                      page.includes?.Entry?.map((entry) => [
+                        entry.sys.id,
+                        entry.fields,
+                      ])
+                    )
+                  }
+                  key={item.sys.id}
+                  activity={item.fields}
+                />
+              ))}
+            </Fragment>
+          ))}
+
+        {(status === "pending" ||
+          fakeLoading ||
+          isLoading ||
+          isFetchingNextPage) &&
+          [1, 2, 3, 4, 5, 6].map((i) => (
+            <ActivityCardSkeleton key={i}></ActivityCardSkeleton>
+          ))}
+        <div ref={ref} className="h-1 w-0"></div>
+      </GridLayout>
     </ActivitiesPageLayout>
   );
 };
