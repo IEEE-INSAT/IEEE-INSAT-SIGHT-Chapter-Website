@@ -1,6 +1,8 @@
-import { NavLink, matchPath, useMatches } from "react-router-dom";
+import { Link, NavLink, matchPath, useMatches } from "react-router-dom";
 import MainLogo from "../assets/LOGO.png";
 import { routes } from "@/routes";
+import { cn } from "@/utils/cn";
+import { Fragment } from "react/jsx-runtime";
 
 export const Logo = () => {
   return (
@@ -14,7 +16,14 @@ export const Logo = () => {
   );
 };
 
-function NavItem({ href, text }: { href: string; text: string }) {
+function NavItem({
+  href,
+  text,
+}: {
+  href: string;
+  text: string;
+  className?: string;
+}) {
   return (
     <NavLink
       className={(p) =>
@@ -45,7 +54,22 @@ const Header = () => {
           )
           .map((route, index) => ({
             ...route,
-            node: (
+            node: route.group ? (
+              <NavLink
+                key={route.path ?? ""}
+                to={route.path ?? "./"}
+                className={(p) =>
+                  cn(
+                    "flex items-center gap-x-3.5 py-2 px-3 rounded-lg text-sm text-gray-800 hover:bg-gray-100 focus:ring-2 focus:ring-blue-500 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-gray-300",
+                    p.isActive
+                      ? "font-semibold text-blue-600 dark:text-blue-500"
+                      : "font-medium text-gray-500 hover:text-gray-400 dark:text-gray-400 dark:hover:text-gray-500"
+                  )
+                }
+              >
+                <p>{route.id ?? ""}</p>
+              </NavLink>
+            ) : (
               <NavItem
                 href={route.path ?? "./"}
                 text={route.id ?? ""}
@@ -82,12 +106,7 @@ const Header = () => {
             >
               <div className="flex flex-col">
                 {value.map((item) => (
-                  <div
-                    key={item.key}
-                    className="flex items-center gap-x-3.5 py-2 px-3 rounded-lg text-sm text-gray-800 hover:bg-gray-100 focus:ring-2 focus:ring-blue-500 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-gray-300"
-                  >
-                    {item.node}
-                  </div>
+                  <Fragment key={item.key}>{item.node}</Fragment>
                 ))}
               </div>
             </div>
