@@ -199,7 +199,15 @@ const DropdownButton = ({ name, keys }: { name: string; keys: string[] }) => {
   const matches = useMatches();
   const theMatch = matches[matches.length - 1];
   const isActive = keys.some(
-    (key) => matchPath(key, theMatch?.pathname ?? "") !== null
+    (key) =>
+      matchPath(
+        {
+          path: key,
+          end: false,
+          caseSensitive: false,
+        },
+        theMatch?.pathname ?? ""
+      ) !== null
   );
 
   return (
