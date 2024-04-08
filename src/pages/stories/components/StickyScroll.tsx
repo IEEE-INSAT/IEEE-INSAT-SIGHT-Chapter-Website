@@ -78,7 +78,7 @@ export const StickyScroll = ({
       }}
     >
       <AdvancedImage
-        cldImg={cld.image("kdhuqgngrtjng8wm3122")}
+        cldImg={cld.image("kdhuqgngrtjng8wm3122").format("webp")}
         alt="bg"
         className="w-full absolute top-0 left-0 h-full -z-50"
       ></AdvancedImage>

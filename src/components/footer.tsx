@@ -10,7 +10,7 @@ const Footer = () => {
         {/* ========== FOOTER ========== */}
         <div className="w-full absolute bottom-0 left-0 -z-10">
           <AdvancedImage
-            cldImg={cld.image("auqb1ld97nndz8vwvjcs")}
+            cldImg={cld.image("auqb1ld97nndz8vwvjcs").format("webp")}
             className="min-h-96 bg-cover "
           />
         </div>
@@ -105,7 +105,7 @@ const Footer = () => {
             <div className="col-span-2 h-full">
               <div className="mt-10 gap-3 h-full mb-6">
                 <AdvancedImage
-                  cldImg={cld.image("xnn2ciskjeya2vtez9ox")}
+                  cldImg={cld.image("xnn2ciskjeya2vtez9ox").format("webp")}
                   className="w-3/5 mb-3"
                 />
                 <AdvancedImage
