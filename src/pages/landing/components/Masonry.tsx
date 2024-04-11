@@ -51,6 +51,11 @@ export default function Masonry() {
         <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-6">
           {[
             [
+              "Who Are We",
+              "Learn more about our student branch and its history",
+              "/who-are-we",
+            ],
+            [
               "Our Stories",
               "Learn how this student branch evolved over the years",
               "/stories",
