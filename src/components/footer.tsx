@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Logo } from "./header";
 import { AdvancedImage } from "@cloudinary/react";
 import { cld } from "@/utils/cloudinary";
+import { LinkedInIcon } from "./Icons";
 
 const Footer = () => {
   return (
@@ -214,26 +215,3 @@ const InstagramIcon = () => {
     </svg>
   );
 };
-
-const LinkedInIcon = () => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    xmlnsXlink="http://www.w3.org/1999/xlink"
-    width="16px"
-    height="16px"
-    viewBox="0 0 16 16"
-    version="1.1"
-  >
-    <g id="surface1">
-      <path
-        style={{
-          stroke: "none",
-          fillRule: "nonzero",
-          fill: "rgb(100%,100%,100%)",
-          fillOpacity: 1,
-        }}
-        d="M 3.320312 2.332031 C 3.320312 3.253906 2.578125 4 1.667969 4 C 0.753906 4 0.0117188 3.253906 0.0117188 2.332031 C 0.0117188 1.414062 0.753906 0.667969 1.667969 0.667969 C 2.578125 0.667969 3.320312 1.414062 3.320312 2.332031 Z M 3.332031 5.332031 L 0 5.332031 L 0 16 L 3.332031 16 Z M 8.65625 5.332031 L 5.34375 5.332031 L 5.34375 16 L 8.65625 16 L 8.65625 10.402344 C 8.65625 7.289062 12.675781 7.03125 12.675781 10.402344 L 12.675781 16 L 16 16 L 16 9.246094 C 16 3.992188 10.050781 4.183594 8.65625 6.769531 Z M 8.65625 5.332031 "
-      />
-    </g>
-  </svg>
-);

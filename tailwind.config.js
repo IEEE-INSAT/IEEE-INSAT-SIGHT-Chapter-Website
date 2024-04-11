@@ -6,9 +6,20 @@ const {
 } = require("tailwindcss/lib/util/flattenColorPalette");
 
 export default {
-  content: ["./src/**/*.{js,ts,jsx,tsx}", "./node_modules/preline/preline.js"],
+  content: [
+    "./src/**/*.{js,ts,jsx,tsx}",
+    "./node_modules/preline/preline.js",
+    "./index.html",
+  ],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ['"DM Sans"', "sans-serif"],
+        serif: ['"Merriweather"', "serif"],
+        mono: ['"Fira Code"', "monospace"],
+      },
+      fontOpticalSizing: "auto",
+
       backgroundImage: {
         "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
         "gradient-conic":

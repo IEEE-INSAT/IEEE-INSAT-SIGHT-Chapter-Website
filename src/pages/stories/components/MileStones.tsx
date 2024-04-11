@@ -39,8 +39,8 @@ export const Milestones = () => {
                     (item.fields as MilestonesFields).picture.fields.file
                       ?.url as string,
                     "webp",
-                    400,
-                    400
+                    700,
+                    700
                   )}
                   className="w-full h-full object-cover"
                 />
