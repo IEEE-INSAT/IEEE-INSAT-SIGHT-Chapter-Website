@@ -7,6 +7,7 @@ import { awardsRoute } from "./pages/awards";
 import { activitiesRoutes } from "./pages/activities";
 import { partnershipRoute } from "./pages/Partnerships";
 import { docsRoute } from "./pages/docs";
+import { whoAreWeRoute } from "./pages/whoAreWe";
 
 type WithGroup<T extends RouteObject> = Omit<T, "children"> & {
   group?: string;
@@ -21,6 +22,7 @@ export const routes: RouteObjectWithGroup[] = [
     element: <App />,
     children: [
       landingRoute,
+      whoAreWeRoute,
       storiesRoutes,
       awardsRoute,
       eventsRoutes,
