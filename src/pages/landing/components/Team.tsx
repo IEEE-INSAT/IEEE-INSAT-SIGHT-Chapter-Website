@@ -6,6 +6,7 @@ import { cn } from "@/utils/cn";
 import { EmailIcon, LinkedInIcon } from "@/components/Icons";
 import { toast, Slide } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { Link } from "react-router-dom";
 
 const fetchTeam = async () => {
   return contentfulClient.getEntries<TeamSkeleton>({
@@ -139,14 +140,17 @@ const Team = () => {
           {data &&
             data?.items.map((item) => <TeamMember member={item.fields} />)}
           {data && (
-            <div className="relative group text-center p-2 hover:bg-slate-700 rounded-lg transition-all justify-center items-center flex flex-col">
+            <Link
+              to="/units"
+              className="relative group text-center p-2 hover:bg-slate-700 rounded-lg transition-all justify-center items-center flex flex-col"
+            >
               <div className="rounded-full overflow-hidden w-16 h-16 mx-auto text-slate-100 bg-slate-800 flex items-center justify-center">
                 <ArrowIcon />
               </div>
               <div className="mt-2 sm:mt-4 text-slate-100">
                 See the whole IEEE INSAT team
               </div>
-            </div>
+            </Link>
           )}
         </div>{" "}
         {/* End Grid */}
