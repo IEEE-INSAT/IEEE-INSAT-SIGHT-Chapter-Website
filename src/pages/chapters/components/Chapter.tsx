@@ -35,8 +35,8 @@ const ChapterHeader = (props: { chapter: ChapterFields }) => {
                     <FacebookIcon />
                   </IconWrapper>
                 )}
-                {props.chapter.intagram && (
-                  <IconWrapper url={props.chapter.intagram}>
+                {props.chapter.instagram && (
+                  <IconWrapper url={props.chapter.instagram}>
                     <InstagramIcon />
                   </IconWrapper>
                 )}

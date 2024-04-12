@@ -12,6 +12,6 @@ export interface ChapterFields {
   description: string;
   isSb: boolean;
   year: string;
-  intagram?: string;
+  instagram?: string;
   facebook?: string;
 }
