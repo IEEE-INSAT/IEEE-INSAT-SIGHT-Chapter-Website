@@ -100,7 +100,7 @@ const BackButton = () => (
   </Link>
 );
 
-const IconWrapper = (props: PropsWithChildren<{ url: string }>) => (
+export const IconWrapper = (props: PropsWithChildren<{ url: string }>) => (
   <a
     href={props.url}
     className="m-1 inline-flex justify-center items-center p-2 rounded-full  bg-gray-100  hover:bg-gray-200 dark:bg-gray-800 dark:hover:bg-gray-700 dark:text-gray-200 dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
@@ -109,7 +109,7 @@ const IconWrapper = (props: PropsWithChildren<{ url: string }>) => (
   </a>
 );
 
-const WebsiteIcon = () => (
+export const WebsiteIcon = () => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     fill="none"
@@ -126,7 +126,7 @@ const WebsiteIcon = () => (
   </svg>
 );
 
-const FacebookIcon = () => (
+export const FacebookIcon = () => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     xmlnsXlink="http://www.w3.org/1999/xlink"
@@ -148,7 +148,7 @@ const FacebookIcon = () => (
   </svg>
 );
 
-const InstagramIcon = () => (
+export const InstagramIcon = () => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     width="800px"

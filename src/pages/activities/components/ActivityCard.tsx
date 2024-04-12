@@ -1,4 +1,5 @@
-import { ActivityFields, ChapterFields } from "../types";
+import { ActivityFields } from "../types";
+import { ChapterFields } from "@/pages/chapters/types";
 import { getContentfulImageUrl } from "@/utils/contentful";
 
 export const ActivityCard = ({

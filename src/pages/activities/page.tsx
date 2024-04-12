@@ -4,10 +4,10 @@ import { ActivitiesPageLayout, GridLayout } from "./components/layout";
 import {
   ACTIVITY_CONTENT_TYPE_ID,
   ActivitySkeleton,
-  ChapterFields,
   UPCOMING_CONTENT_TYPE_ID,
   UpcomingSkeleton,
 } from "./types";
+import { ChapterFields } from "../chapters/types";
 import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import { ActivityCardSkeleton } from "./components/ActivityCardSkeleton";
 import { isRouteErrorResponse, useRouteError } from "react-router-dom";
@@ -62,7 +62,6 @@ const ActivitiesPage = () => {
     },
     threshold: 1,
   });
-  data?.pages[0].items[0];
   const fakeLoading = useFakeLoading();
   const renderData = data && !error;
   return (

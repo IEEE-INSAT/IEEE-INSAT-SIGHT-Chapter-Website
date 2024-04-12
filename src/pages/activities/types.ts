@@ -18,18 +18,6 @@ export interface ActivityFields {
   chapters: UnresolvedLink<"Entry">[];
 }
 
-export interface ChaptersSkeleton {
-  contentTypeId: "chapters";
-  fields: ChapterFields;
-}
-
-export interface ChapterFields {
-  name: string;
-  logo: Asset;
-  website: string;
-  description: string;
-}
-
 export interface UpcomingFields {
   title: string;
   description: string;

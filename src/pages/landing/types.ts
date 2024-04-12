@@ -1,4 +1,4 @@
-import { Asset } from "contentful";
+import { Asset, UnresolvedLink } from "contentful";
 
 export const TEAM_CONTENT_TYPE_ID = "team";
 
@@ -14,4 +14,5 @@ export interface TeamFields {
   linkedin?: string;
   email?: string;
   order: number;
+  chapter: UnresolvedLink<"Entry">;
 }

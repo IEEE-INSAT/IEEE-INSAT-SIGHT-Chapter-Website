@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { cn } from "@/utils/cn";
 import { EmailIcon, LinkedInIcon } from "@/components/Icons";
-import { ToastContainer, toast, Slide } from "react-toastify";
+import { toast, Slide } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
 const fetchTeam = async () => {
@@ -12,10 +12,11 @@ const fetchTeam = async () => {
     content_type: TEAM_CONTENT_TYPE_ID,
     // @ts-ignore
     order: "fields.order",
+    "fields.order[lte]": 5,
   });
 };
 
-function TeamMember(props: { member: TeamFields }) {
+export function TeamMember(props: { member: TeamFields }) {
   const [hovered, setHovered] = useState(false);
   const toggleHover = () => setHovered((state) => !state);
   const copy = () => {
@@ -112,7 +113,7 @@ const Team = () => {
   return (
     <>
       {/* Team */}
-      <ToastContainer />
+
       <div className="relative max-w-5xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14 mx-auto">
         {/* Title */}
         <div className="max-w-2xl mx-auto text-center mb-10 lg:mb-14">

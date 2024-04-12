@@ -1,4 +1,5 @@
-import { ChapterFields, UpcomingFields } from "../types";
+import { UpcomingFields } from "../types";
+import { ChapterFields } from "@/pages/chapters/types";
 import { getContentfulImageUrl } from "@/utils/contentful";
 
 export const UpcomingCard = ({

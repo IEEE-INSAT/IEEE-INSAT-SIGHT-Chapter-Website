@@ -99,13 +99,13 @@ const WhoAreWePage = () => {
       title="Who Are We?"
       description="What is IEEE INSAT Student Branch? Who are we? What do we do? Find out more about us!"
     >
-      <div className="flex flex-row gap-3 h-fit items-center">
-        <div className="text-slate-200 font-black text-lg">
+      <div className="flex flex-col gap-3 h-fit items-start p-4">
+        <div className="text-slate-200 font-black text-xl sm:text-left">
           Click on highlighted words to learn more
         </div>
         <div className="text-white font-normal text-justify leading-relaxed relative before:w-0.5 before:h-full before:absolute before:-left-2 before:top-0 before:bg-slate-500">
           We are {IEEESpan} {INSATSpan} Student Branch, an energetic community
-          devoted to technological advancement. Rooted in the renowned
+          devoted to technological advancement. Rooted in the renowned{" "}
           {IEEESpan}, a global force for innovation, we're part of {Region8},
           linking us to a vast network across Europe, Africa, and the Middle
           East. Locally, we're represented by the {TunisiaSection}, fostering
