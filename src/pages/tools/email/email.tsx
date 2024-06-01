@@ -31,17 +31,19 @@ const EmailTemplate = () => {
         setSender={sender.setSender}
         setPreTitle={preTitle.setPreTitle}
         setTitle={title.setTitle}
+        button={
+          <button
+            onClick={() => formatAndCopy(data)}
+            type="button"
+            className="py-3 px-4 inline-flex items-center gap-x-2 text-sm font-semibold rounded-lg border border-transparent bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-50 disabled:pointer-events-none"
+          >
+            Copy to clipboard
+          </button>
+        }
       />
 
       <div className="w-full">
         <PreviewContainer data={data} />
-        <button
-          onClick={() => formatAndCopy(data)}
-          type="button"
-          className="py-3 px-4 inline-flex items-center gap-x-2 text-sm font-semibold rounded-lg border border-transparent bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-50 disabled:pointer-events-none"
-        >
-          Copy to clipboard
-        </button>
       </div>
     </div>
   );

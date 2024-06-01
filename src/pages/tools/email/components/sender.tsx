@@ -1,4 +1,4 @@
-import { Dispatch, SetStateAction, useState } from "react";
+import { Dispatch, ReactNode, SetStateAction, useState } from "react";
 import { EmailSenderProps } from "../types";
 import { useFileUri } from "../hooks";
 import { cn } from "@/utils/cn";
@@ -8,6 +8,7 @@ export const SenderInput = ({
   setPreview,
   setTitle,
   setPreTitle,
+  button,
 }: // setTemplate,
 // templates,
 {
@@ -15,6 +16,7 @@ export const SenderInput = ({
   setPreview: Dispatch<SetStateAction<string | null>>;
   setTitle: Dispatch<SetStateAction<string | null>>;
   setPreTitle: Dispatch<SetStateAction<string | null>>;
+  button: ReactNode;
   // setTemplate: Dispatch<SetStateAction<string | null>>;
   // templates: string[];
 }) => {
@@ -281,7 +283,7 @@ export const SenderInput = ({
           </div>
         </div>
         {/* End Grid */}
-        <div className="mt-5 flex justify-end gap-x-2">
+        <div className="mt-5 flex justify-center gap-4 gap-x-2">
           <button
             type="button"
             onClick={apply}
@@ -289,6 +291,7 @@ export const SenderInput = ({
           >
             Apply to Template
           </button>
+          {button}
         </div>
       </form>
     </div>
