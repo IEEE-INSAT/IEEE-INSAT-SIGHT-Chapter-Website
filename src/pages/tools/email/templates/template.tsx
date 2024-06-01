@@ -147,21 +147,21 @@ export const NRWTemplate = (props: NRWTemplateProps) => {
               </Row>
             </Container>
             <Container className="text-center">
-              <Link href="https://www.facebook.com/NationalRoboticsWeekend">
+              <Link href="https://www.linkedin.com/company/national-robotics-weekend/">
                 <Img
                   src="https://i.ibb.co/tJrs20T/Vector.png"
                   alt="Vector"
                   style={socialMediaIcon}
                 />
               </Link>
-              <Link href="https://www.instagram.com/nationalroboticsweekend/">
+              <Link href="https://www.facebook.com/NationalRoboticsWeekend">
                 <Img
                   src="https://i.ibb.co/n8tyyKF/Vector-1.png"
                   alt="Vector-1"
                   style={socialMediaIcon}
                 />
               </Link>
-              <Link href="https://www.linkedin.com/company/national-robotics-weekend/">
+              <Link href="https://www.instagram.com/nationalroboticsweekend/">
                 <Img
                   src="https://i.ibb.co/xSBgdGj/Vector-2.png"
                   alt="Vector-2"
