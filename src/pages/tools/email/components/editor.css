@@ -1,0 +1,89 @@
+/* Page and email layout */
+body {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+  }
+  
+  input {
+    height: 90px;
+    width: 100%;
+    padding: 2px 2px;
+    font-size: 24px;
+    color: rgb(51, 93, 255);
+  }
+  
+  .App-header {
+    background-color: #173267;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: calc(10px + 2vmin);
+    color: white;
+  }
+  
+  .container {
+    background-color: #f9f9fb;
+    display: flex;
+    flex-direction: column;
+    margin: 0 auto;
+    max-width: 1000px;
+    padding: 2px 2px;
+  }
+  
+  .email-container {
+    display: flex;
+    flex-direction: row;
+    padding: 2px 2px;
+  }
+  
+  .email {
+    max-width: 840px;
+    margin: auto;
+  }
+  
+  /* Add blue "focus" effect to the active editor */
+  .tinymce:focus {
+    border-radius: 0.5px;
+    box-shadow: 0 0 0 4px #fff, 0 0 0 7px #99afff;
+    outline: 0;
+  }
+  
+  /* TinyMCE toolbar tweaks */
+  
+  /* Style the toolbar */
+  .toolbar {
+    background-color: #f9f9fb;
+    position: -webkit-sticky;
+    /* Safari */
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    margin: 0 auto;
+    max-width: 660px;
+    border-radius: 10px;
+  }
+  
+  /* On tablet and larger devices, show a toolbar placeholder when
+      there is no active editor selected (the editor loses focus).
+      This is a screenshot of the toolbar, but with a "disabled"
+      grey affect applied to the buttons to indicate they are not
+      active. If you change the toolbar layout, create a screenshot.
+      Alternatively, you could remove this CSS rule and make the
+      toolbar disappear when the editor loses focus. */
+  @media screen and(min-width: 768px) {
+    .toolbar {
+      height: 42px;
+      min-height: 82px;
+      outline: 2px solid #eee;
+      outline-offset: -2px;
+      background: url("https://i.ibb.co/GM53SBk/disabled-toolbar-tutorial.png") no-repeat center center / contain;
+    }
+  }
+  
+  /* Ensure that when empty space on the toolbar is clicked, it does not blur the editor */
+  .tox-toolbar__group:last-of-type {
+    flex-grow: 1;
+  }

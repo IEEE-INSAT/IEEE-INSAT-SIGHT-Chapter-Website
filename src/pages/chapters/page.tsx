@@ -51,7 +51,6 @@ const ChaptersPage = () => {
     queryKey: ["teams", "all"],
     queryFn: fetchTeams,
   });
-  console.log(data?.map.entries());
   return (
     <ContentPageLayout
       title="Our Subunits"
