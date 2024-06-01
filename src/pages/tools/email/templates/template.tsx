@@ -52,7 +52,7 @@ export const NRWTemplate = (props: NRWTemplateProps) => {
 
             <Container>
               <div
-                className="text-center text-black leading-tight test"
+                className="text-center text-[#391d15] leading-tight test"
                 style={text}
               >
                 <div className="font-extrabold text-[24px] uppercase">
