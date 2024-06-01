@@ -1,8 +1,7 @@
-import { ReactNode, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { EmailSenderProps } from "./types";
 import { render } from "@react-email/render";
 import { toDataUri } from "./utils";
-import { title } from "process";
 
 export const useEmail = () => {
   const [sender, setSender] = useState<EmailSenderProps | null>(null);

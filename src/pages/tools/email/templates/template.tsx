@@ -1,16 +1,13 @@
 import {
   Body,
-  Button,
   Column,
   Container,
   Head,
-  Hr,
   Html,
   Img,
   Link,
   Preview,
   Row,
-  Section,
   Tailwind,
   Text,
 } from "@react-email/components";
