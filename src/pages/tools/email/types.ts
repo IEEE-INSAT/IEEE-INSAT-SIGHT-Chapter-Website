@@ -1,9 +1,8 @@
 export interface TemplateProps {
-  children: React.ReactNode;
   sender: EmailSenderProps | null;
-  preview: string;
-  title: string;
-  preTitle: string;
+  preview?: string | null;
+  title?: string | null;
+  preTitle?: string | null;
 }
 
 export interface EmailSenderProps {
@@ -13,3 +12,7 @@ export interface EmailSenderProps {
   position: string;
   img: string;
 }
+
+
+
+

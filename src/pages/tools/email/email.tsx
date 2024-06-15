@@ -1,14 +1,16 @@
 import { isRouteErrorResponse, useRouteError } from "react-router-dom";
-import NRWTemplate from "./templates/template";
 import { formatAndCopy } from "./utils";
 import { useRender } from "./hooks";
 import { PreviewContainer } from "./components/PreviewLayout";
 import { SenderInput } from "./components/sender";
 import { useEmail } from "./hooks";
+import { Template } from "./templates/template";
 const EmailTemplate = () => {
-  const { sender, preview, preTitle, title } = useEmail();
+  const { sender, preview, preTitle, title, template } = useEmail();
+  console.log(preTitle, title);
   const data = useRender(
-    <NRWTemplate
+    <Template
+      template={template.template}
       preTitle={preTitle.preTitle}
       title={title.title}
       sender={
@@ -27,6 +29,7 @@ const EmailTemplate = () => {
   return (
     <div className="flex items-center justify-center flex-row gap-14 w-full flex-wrap">
       <SenderInput
+        setTemplate={template.setTemplate}
         setPreview={preview.setPreview}
         setSender={sender.setSender}
         setPreTitle={preTitle.setPreTitle}

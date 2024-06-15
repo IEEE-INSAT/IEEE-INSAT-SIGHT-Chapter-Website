@@ -1,9 +1,31 @@
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 
-function Item(props: { to: string; title: string; subtitle: string }) {
+type NavLinkRenderProps = {
+  isActive: boolean;
+  isPending: boolean;
+  isTransitioning: boolean;
+};
+
+export function Item({
+  className,
+  ...props
+}: {
+  to: string;
+  title: string;
+  subtitle: string;
+  className?: string | ((props: NavLinkRenderProps) => string | undefined);
+}) {
+  const DEFAULT_CLASSNAME =
+    "group flex flex-col bg-white border shadow-sm rounded-xl hover:shadow-md transition dark:bg-slate-900 dark:border-gray-800 dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600";
+  const mergedClassName =
+    typeof className === "function"
+      ? (fnProps: NavLinkRenderProps) =>
+          `${DEFAULT_CLASSNAME} ${className(fnProps)}`
+      : `${DEFAULT_CLASSNAME} ${className}`;
   return (
-    <Link
-      className="group flex flex-col bg-white border shadow-sm rounded-xl hover:shadow-md transition dark:bg-slate-900 dark:border-gray-800 dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
+    <NavLink
+      // className="group flex flex-col bg-white border shadow-sm rounded-xl hover:shadow-md transition dark:bg-slate-900 dark:border-gray-800 dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
+      className={mergedClassName}
       to={props.to}
     >
       <div className="p-4 md:p-5">
@@ -32,7 +54,7 @@ function Item(props: { to: string; title: string; subtitle: string }) {
           </div>
         </div>
       </div>
-    </Link>
+    </NavLink>
   );
 }
 
@@ -77,7 +99,7 @@ export default function Masonry() {
               "/activities",
             ],
             [
-              "Partnersips",
+              "Partnerships",
               "Interested in partering with us? Check out our partners!",
               "/partnerships",
             ],

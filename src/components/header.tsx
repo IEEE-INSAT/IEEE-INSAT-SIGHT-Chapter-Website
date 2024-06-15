@@ -1,4 +1,4 @@
-import { NavLink, matchPath, useMatches } from "react-router-dom";
+import { Link, NavLink, matchPath, useMatches } from "react-router-dom";
 import MainLogo from "../assets/LOGO.png";
 import { routes } from "@/routes";
 import { cn } from "@/utils/cn";
@@ -122,9 +122,9 @@ const Header = () => {
         className="mt-6 relative max-w-[85rem] w-11/12 bg-white border border-gray-300 rounded-[36px] mx-2 py-3 px-4 flex items-center justify-between md:py-0 md:px-6 lg:px-8 xl:mx-auto dark:bg-gray-800 dark:border-gray-700"
         aria-label="Global"
       >
-        <div className="flex items-center justify-between">
+        <Link to={"/"} className="flex items-center justify-between">
           <Logo />
-        </div>
+        </Link>
         <div className="hs-dropdown relative inline-flex md:hidden">
           <MobileMenuButton />
           <div

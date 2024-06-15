@@ -10,15 +10,11 @@ export const toolsRoute = {
       title="Tools"
       description="Internal tools to help the work of our members"
     >
+      <ToolsPage />
       <Outlet />
     </ContentPageLayout>
   ),
   children: [
-    {
-      index: true,
-      id: "Index",
-      element: <ToolsPage />,
-    },
     {
       id: "Email",
       path: "email",

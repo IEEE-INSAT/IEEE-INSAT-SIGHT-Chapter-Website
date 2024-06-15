@@ -2,12 +2,14 @@ import { useEffect, useState } from "react";
 import { EmailSenderProps } from "./types";
 import { render } from "@react-email/render";
 import { toDataUri } from "./utils";
+import { TemplatesNames } from "./templates/template";
 
 export const useEmail = () => {
   const [sender, setSender] = useState<EmailSenderProps | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
   const [title, setTitle] = useState<string | null>(null);
   const [preTitle, setPreTitle] = useState<string | null>(null);
+  const [template,setTemplate]=useState<TemplatesNames  > (TemplatesNames.insat);
   return {
     sender: {
       setSender,
@@ -25,6 +27,10 @@ export const useEmail = () => {
       setPreview,
       preview,
     },
+    template:{
+      setTemplate,
+      template
+    }
   };
 };
 export function useFileUri(initialValue: string) {

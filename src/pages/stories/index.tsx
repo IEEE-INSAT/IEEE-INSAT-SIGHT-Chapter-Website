@@ -13,10 +13,10 @@ export const storiesRoutes = {
       lazy: () => import("./page"),
     },
 
-    {
-      id: "Story",
-      path: ":id",
-      // lazy: () => import("./event"),
-    },
+    // {
+    //   id: "Story",
+    //   path: ":id",
+    //   // lazy: () => import("./event"),
+    // },
   ],
 };

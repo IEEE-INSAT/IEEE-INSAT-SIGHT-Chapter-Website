@@ -3,7 +3,9 @@ import { EmailSenderProps } from "../types";
 import { useFileUri } from "../hooks";
 import { cn } from "@/utils/cn";
 import { useLocalStorage } from "usehooks-ts";
+import { TemplatesNames } from "../templates/template";
 export const SenderInput = ({
+  setTemplate,
   setSender,
   setPreview,
   setTitle,
@@ -12,6 +14,7 @@ export const SenderInput = ({
 }: // setTemplate,
 // templates,
 {
+  setTemplate: Dispatch<SetStateAction<TemplatesNames>>;
   setSender: Dispatch<SetStateAction<EmailSenderProps | null>>;
   setPreview: Dispatch<SetStateAction<string | null>>;
   setTitle: Dispatch<SetStateAction<string | null>>;
@@ -27,6 +30,9 @@ export const SenderInput = ({
     position: "",
     img: "",
   });
+  const [template, setTemplateHook] = useState<TemplatesNames>(
+    TemplatesNames.insat
+  );
   const [fullName, setFullName] = useState(value.fullName);
   const [email, setEmail] = useState(value.email);
   const [contactNumber, setContactNumber] = useState(value.contactNumber);
@@ -49,7 +55,7 @@ export const SenderInput = ({
     setPreview(preview);
     setTitle(title);
     setPreTitle(preTitle);
-    // setTemplate(template);
+    setTemplate(template);
   };
   return (
     <div className="flex flex-col gap-4 max-w-xl">
@@ -60,6 +66,55 @@ export const SenderInput = ({
       <form>
         {/* Grid */}
         <div className="grid sm:grid-cols-12 gap-2 sm:gap-6">
+          <div className="sm:col-span-3">
+            <label
+              htmlFor="template"
+              className="inline-block text-sm text-gray-800 mt-2.5 dark:text-gray-200"
+            >
+              Choose Template
+            </label>
+          </div>
+          <div className="sm:col-span-9">
+            <div className="relative">
+              <select
+                name="template"
+                className="py-2 px-3 uppercase pe-11 block w-full border-gray-200 shadow-sm -mt-px -ms-px  sm:mt-0 sm:first:ms-0 rounded-lg text-sm relative focus:z-10 focus:border-blue-500 focus:ring-blue-500 disabled:opacity-50 disabled:pointer-events-none dark:bg-slate-900 dark:border-gray-700 dark:text-gray-400 dark:focus:ring-gray-600"
+                // className="uppercase py-3 px-4 pe-9 block w-full border-gray-200 rounded-lg text-sm focus:border-blue-500 focus:ring-blue-500 disabled:opacity-50 disabled:pointer-events-none dark:bg-neutral-900 dark:border-neutral-700 dark:text-neutral-400 dark:placeholder-neutral-500 dark:focus:ring-neutral-600"
+                onChange={(e) => {
+                  console.log(e.target.value);
+                  setTemplateHook(e.target.value as TemplatesNames);
+                }}
+                value={template}
+              >
+                {Object.keys(TemplatesNames).map((template) => (
+                  <option
+                    key={template}
+                    value={template}
+                    className="capitalize"
+                  >
+                    {template}
+                  </option>
+                ))}
+              </select>
+              <div className="absolute top-1/2 end-2.5 -translate-y-1/2">
+                <svg
+                  className="flex-shrink-0 size-4 text-gray-500"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="m7 15 5 5 5-5"></path>
+                  <path d="m7 9 5-5 5 5"></path>
+                </svg>
+              </div>
+            </div>
+          </div>
           <div className="sm:col-span-3">
             <label className="inline-block text-sm text-gray-800 mt-2.5 dark:text-gray-200">
               Sender photo
@@ -109,7 +164,10 @@ export const SenderInput = ({
                 value={fullName}
               />
             </div>
-          </div>{" "}
+          </div>
+
+          {/* End Col */}
+
           <div className="sm:col-span-3">
             <label
               htmlFor="af-account-full-name"
@@ -220,50 +278,7 @@ export const SenderInput = ({
               />
             </div>
           </div>
-          {/* <div className="sm:col-span-3">
-            <label
-              htmlFor="email-preview"
-              className="inline-block text-sm text-gray-800 mt-2.5 dark:text-gray-200"
-            >
-              Choose Template
-            </label>
-          </div>
-          <div className="sm:col-span-9">
-            <div className="relative">
-              <select
-                onChange={(e) => setTemplateHook(e.target.value)}
-                data-hs-select='{
-      "placeholder": "Select option...",
-      "toggleTag": "<button type=\"button\"></button>",
-      "toggleClasses": "hs-select-disabled:pointer-events-none hs-select-disabled:opacity-50 relative py-3 px-4 pe-9 flex text-nowrap w-full cursor-pointer bg-white border border-gray-200 rounded-lg text-start text-sm focus:border-blue-500 focus:ring-blue-500 before:absolute before:inset-0 before:z-[1] dark:bg-slate-900 dark:border-gray-700 dark:text-gray-400",
-      "dropdownClasses": "mt-2 z-50 w-full max-h-72 p-1 space-y-0.5 bg-white border border-gray-200 rounded-lg overflow-hidden overflow-y-auto dark:bg-slate-900 dark:border-gray-700",
-      "optionClasses": "py-2 px-4 w-full text-sm text-gray-800 cursor-pointer hover:bg-gray-100 rounded-lg focus:outline-none focus:bg-gray-100 dark:bg-slate-900 dark:hover:bg-slate-800 dark:text-gray-200 dark:focus:bg-slate-800",
-      "optionTemplate": "<div class=\"flex justify-between items-center w-full\"><span data-title></span><span class=\"hidden hs-selected:block\"><svg class=\"flex-shrink-0 size-3.5 text-blue-600 dark:text-blue-500\" xmlns=\"http:.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"20 6 9 17 4 12\"/></svg></span></div>"
-    }'
-              >
-                {templates.map((template) => (
-                  <option key={template}>{template}</option>
-                ))}
-              </select>
-              <div className="absolute top-1/2 end-2.5 -translate-y-1/2">
-                <svg
-                  className="flex-shrink-0 size-4 text-gray-500"
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="m7 15 5 5 5-5"></path>
-                  <path d="m7 9 5-5 5 5"></path>
-                </svg>
-              </div>
-            </div>
-          </div> */}
+
           <div className="sm:col-span-3">
             <label
               htmlFor="email-preview"
