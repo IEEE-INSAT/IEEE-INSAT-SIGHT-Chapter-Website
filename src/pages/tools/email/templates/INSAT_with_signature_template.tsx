@@ -90,23 +90,26 @@ export const INSATWithSignatureTemplate = (props: TemplateProps) => {
               <Heading as="h1" style={{ marginTop: 0 }}>
                 {props.title}
               </Heading> */}
-              Cher.e.s collègues, cher.e.s partenaires,
+              Cher.e.s collègues, cher.e.s partenaires, <br />
               <br />
+              En hommage à la mémoire de feu Professeur Samir Hamza, Directeur
+              de l’INSAT, et pour honorer son engagement exceptionnel, nous
+              organisons{" "}
+              <b>
+                une cérémonie le 1er juillet 2024 à 16h00 à l'auditorium de
+                l'INSAT
+              </b>
+              . <br />
               <br />
-              En hommage à la mémoire de feu Professeur Samir Hamza et pour
-              honorer son engagement exceptionnel, nous organisons une cérémonie
-              le <b>1er juillet 2024 à 16h00 à l'auditorium de l'INSAT</b>.{" "}
-              <br />
-              <br />
-              Cet événement sera l'occasion de célébrer sa vie et son
+              Cet événement sera l'occasion de commémorer sa vie et son
               inestimable contribution à notre institution et au-delà. Votre
               présence serait pour nous un grand honneur et un soutien précieux
               en cette période de deuil. Ensemble, nous pourrons partager nos
               souvenirs, exprimer notre gratitude et rendre hommage à une
-              personne qui a marqué nos vies et notre travail. <br />
-              <br />
-              Nous espérons vous voir nombreux pour honorer la mémoire de
-              Professeur Samir Hamza et célébrer ses réalisations.
+              personne qui a marqué nos vies et notre travail.
+              <br /> <br />
+              Nous espérons vous voir nombreux pour honorer la mémoire du
+              Professeur Samir Hamza.
             </Container>
 
             {/* <Container>
