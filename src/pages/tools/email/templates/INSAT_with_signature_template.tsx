@@ -46,8 +46,8 @@ export const INSATWithSignatureTemplate = (props: TemplateProps) => {
               src={cld
                 .image("kfpypcgf0osoiksd2xw3")
                 .format("webp")
-                .resize(fit().width(800))
-                .quality("90")
+                .resize(fit())
+                .quality("98")
                 .toURL()}
             />
             {/* <Container
@@ -81,6 +81,7 @@ export const INSATWithSignatureTemplate = (props: TemplateProps) => {
                 padding: "20px",
                 fontWeight: 200,
                 maxWidth: "90%",
+                textAlign: "justify",
               }}
             >
               {/* <Heading as="h2" style={{ marginBottom: 0 }}>
