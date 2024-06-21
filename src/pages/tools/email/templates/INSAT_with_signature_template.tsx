@@ -12,6 +12,7 @@ import {
 } from "@react-email/components";
 import { TemplateProps } from "../types";
 import { cld } from "@/utils/cloudinary";
+import { fit } from "@cloudinary/url-gen/actions/resize";
 
 export const INSATWithSignatureTemplate = (props: TemplateProps) => {
   return (
@@ -43,9 +44,10 @@ export const INSATWithSignatureTemplate = (props: TemplateProps) => {
             <img
               className="w-full object-contain"
               src={cld
-                .image("h1u87gjwj9djwyzsrab6")
+                .image("kfpypcgf0osoiksd2xw3")
                 .format("webp")
-                .quality("80")
+                .resize(fit().width(800))
+                .quality("90")
                 .toURL()}
             />
             {/* <Container
@@ -81,32 +83,29 @@ export const INSATWithSignatureTemplate = (props: TemplateProps) => {
                 maxWidth: "90%",
               }}
             >
-              <Heading as="h2" style={{ marginBottom: 0 }}>
+              {/* <Heading as="h2" style={{ marginBottom: 0 }}>
                 {props.preTitle}
               </Heading>
               <Heading as="h1" style={{ marginTop: 0 }}>
                 {props.title}
-              </Heading>
+              </Heading> */}
               Cher.e.s collègues, cher.e.s partenaires,
               <br />
               <br />
-              Vous n'êtes pas sans savoir que notre cher Directeur, Professeur
-              Samir Hamza, nous a récemment quittés. En hommage à sa mémoire et
-              pour honorer son engagement exceptionnel, nous organisons une
-              cérémonie le 1er juillet 2024 à 16h00 à l'auditorium de l'INSAT.
+              En hommage à la mémoire de feu Professeur Samir Hamza et pour
+              honorer son engagement exceptionnel, nous organisons une cérémonie
+              le <b>1er juillet 2024 à 16h00 à l'auditorium de l'INSAT</b>.{" "}
+              <br />
+              <br />
               Cet événement sera l'occasion de célébrer sa vie et son
-              inestimable contribution à notre institution et au-delà.
-              <br />
-              <br />
-              Votre présence serait pour nous un grand honneur et un soutien
-              précieux en cette période de deuil. Ensemble, nous pourrons
-              partager nos souvenirs, exprimer notre gratitude et rendre hommage
-              à une personne qui a marqué nos vies et notre travail.
-              <br />
+              inestimable contribution à notre institution et au-delà. Votre
+              présence serait pour nous un grand honneur et un soutien précieux
+              en cette période de deuil. Ensemble, nous pourrons partager nos
+              souvenirs, exprimer notre gratitude et rendre hommage à une
+              personne qui a marqué nos vies et notre travail. <br />
               <br />
               Nous espérons vous voir nombreux pour honorer la mémoire de
               Professeur Samir Hamza et célébrer ses réalisations.
-              <br />
             </Container>
 
             {/* <Container>
@@ -166,10 +165,15 @@ export const INSATWithSignatureTemplate = (props: TemplateProps) => {
             <Hr style={{ width: "80%" }} />
             <Container className="text-center">
               <Text style={footerText}>
-                {props.sender?.position ||
-                  "Direction des Etudes et de la Formation"}
+                {props.sender?.position ? (
+                  <>
+                    {props.sender.position}
+                    <br />
+                  </>
+                ) : null}
+                Institut National des Sciences Appliquées et de Technologie
                 <br />
-                INSAT, Université de Carthage
+                Université de Carthage
                 <br />
                 Tel: +216 71 70 36 27 -- Fax: + 216 71 70 85 59
                 <br />
