@@ -96,7 +96,7 @@ export const INSATWithSignatureTemplate = (props: TemplateProps) => {
               de l’INSAT, et pour honorer son engagement exceptionnel, nous
               organisons{" "}
               <b>
-                une cérémonie le 1er juillet 2024 à 16h00 à l'auditorium de
+                une cérémonie le 2 juillet 2024 à 16h00 à l'auditorium de
                 l'INSAT
               </b>
               . <br />

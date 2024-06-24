@@ -1,4 +1,11 @@
-import { Dispatch, ReactNode, SetStateAction, useState } from "react";
+import {
+  Dispatch,
+  ReactNode,
+  SetStateAction,
+  useCallback,
+  useEffect,
+  useState,
+} from "react";
 import { EmailSenderProps } from "../types";
 import { useFileUri } from "../hooks";
 import { cn } from "@/utils/cn";
@@ -42,7 +49,7 @@ export const SenderInput = ({
   const { image, uploadImage } = useFileUri(value.img);
   const [preview, setPreviewhook] = useState<string | null>(null);
   // const [template, setTemplateHook] = useState<string | null>(null);
-  const apply = () => {
+  const apply = useCallback(() => {
     const sender = {
       fullName,
       email,
@@ -56,7 +63,23 @@ export const SenderInput = ({
     setTitle(title);
     setPreTitle(preTitle);
     setTemplate(template);
-  };
+  }, [
+    fullName,
+    email,
+    contactNumber,
+    position,
+    image,
+    preview,
+    title,
+    preTitle,
+    setSender,
+    setValue,
+    setPreview,
+    setTitle,
+    setPreTitle,
+    template,
+  ]);
+  useEffect(apply, [apply, template]);
   return (
     <div className="flex flex-col gap-4 max-w-xl">
       <div className="text-slate-100 text-4xl font-semibold text-center">

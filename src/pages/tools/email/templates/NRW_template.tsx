@@ -11,17 +11,17 @@ import {
   Tailwind,
   Text,
 } from "@react-email/components";
-import {  TemplateProps } from "../types";
+import { TemplateProps } from "../types";
 import { Fragment } from "react/jsx-runtime";
-
-
 
 export const NRWTemplate = (props: TemplateProps) => {
   console.log(">>>>>>>>", props.preview);
   return (
     <Html>
       <Head />
-      <Preview>{props.preview || ""}</Preview>
+      {props.preview && props.preview != "" && (
+        <Preview>{props.preview}</Preview>
+      )}
       <link rel="preconnect" href="https://fonts.googleapis.com" />
       <link rel="preconnect" href="https://fonts.gstatic.com" />
       <link
