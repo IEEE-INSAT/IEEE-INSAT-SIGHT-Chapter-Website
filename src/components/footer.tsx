@@ -136,7 +136,7 @@ const Footer = () => {
                 >
                   Developed with 💖
                 </a>{" "}
-                | © IEEE INSAT SB | 2023 All rights reserved
+                | © IEEE INSAT SB | 2024 All rights reserved
               </p>
             </div>
             {/* End Col */}
