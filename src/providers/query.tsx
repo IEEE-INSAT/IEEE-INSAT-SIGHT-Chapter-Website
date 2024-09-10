@@ -12,7 +12,7 @@ const queryClient = new QueryClient({
   },
 });
 
-export default function (props: PropsWithChildren) {
+export default function QueryProvider(props: PropsWithChildren) {
   return (
     <QueryClientProvider client={queryClient}>
       {props.children}

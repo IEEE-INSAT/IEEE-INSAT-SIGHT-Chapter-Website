@@ -77,6 +77,7 @@ export const SenderInput = ({
     setPreview,
     setTitle,
     setPreTitle,
+    setTemplate,
     template,
   ]);
   useEffect(apply, [apply, template]);
@@ -104,7 +105,6 @@ export const SenderInput = ({
                 className="py-2 px-3 uppercase pe-11 block w-full border-gray-200 shadow-sm -mt-px -ms-px  sm:mt-0 sm:first:ms-0 rounded-lg text-sm relative focus:z-10 focus:border-blue-500 focus:ring-blue-500 disabled:opacity-50 disabled:pointer-events-none dark:bg-slate-900 dark:border-gray-700 dark:text-gray-400 dark:focus:ring-gray-600"
                 // className="uppercase py-3 px-4 pe-9 block w-full border-gray-200 rounded-lg text-sm focus:border-blue-500 focus:ring-blue-500 disabled:opacity-50 disabled:pointer-events-none dark:bg-neutral-900 dark:border-neutral-700 dark:text-neutral-400 dark:placeholder-neutral-500 dark:focus:ring-neutral-600"
                 onChange={(e) => {
-                  console.log(e.target.value);
                   setTemplateHook(e.target.value as TemplatesNames);
                 }}
                 value={template}

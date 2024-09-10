@@ -7,7 +7,6 @@ import { useEmail } from "./hooks";
 import { Template } from "./templates/template";
 const EmailTemplate = () => {
   const { sender, preview, preTitle, title, template } = useEmail();
-  console.log(preTitle, title);
   const data = useRender(
     <Template
       template={template.template}
@@ -55,7 +54,7 @@ const EmailTemplate = () => {
 export { EmailTemplate as Component };
 
 export function ErrorBoundary() {
-  let error = useRouteError();
+  const error = useRouteError();
   return isRouteErrorResponse(error) ? (
     <h1>
       {error.status} {error.statusText}

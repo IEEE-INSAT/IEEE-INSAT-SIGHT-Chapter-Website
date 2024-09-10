@@ -24,7 +24,7 @@ export const DocsPage = () => {
 
 export { DocsPage as Component };
 export function ErrorBoundary() {
-  let error = useRouteError();
+  const error = useRouteError();
   return isRouteErrorResponse(error) ? (
     <h1>
       {error.status} {error.statusText}

@@ -11,7 +11,8 @@ import { Link } from "react-router-dom";
 const fetchTeam = async () => {
   return contentfulClient.getEntries<TeamSkeleton>({
     content_type: TEAM_CONTENT_TYPE_ID,
-    // @ts-ignore
+    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+    // @ts-expect-error
     order: "fields.order",
     "fields.order[lte]": 5,
   });

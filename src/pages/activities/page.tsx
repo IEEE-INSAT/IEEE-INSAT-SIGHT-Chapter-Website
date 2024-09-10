@@ -22,7 +22,8 @@ const fetchActivities = async ({ pageParam }: { pageParam: number }) => {
   const skip = (pageParam - 1) * limit;
   return contentfulClient.getEntries<ActivitySkeleton>({
     content_type: ACTIVITY_CONTENT_TYPE_ID,
-    // @ts-ignore
+    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+    // @ts-expect-error
     order: "-fields.date",
     limit: limit,
     skip: skip,
@@ -147,7 +148,7 @@ const ActivitiesPage = () => {
 
 export { ActivitiesPage as Component };
 export function ErrorBoundary() {
-  let error = useRouteError();
+  const error = useRouteError();
   return isRouteErrorResponse(error) ? (
     <h1>
       {error.status} {error.statusText}

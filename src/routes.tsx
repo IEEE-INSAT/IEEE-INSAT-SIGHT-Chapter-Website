@@ -10,6 +10,7 @@ import { docsRoute } from "./pages/docs";
 import { whoAreWeRoute } from "./pages/whoAreWe";
 import { subunits } from "./pages/chapters";
 import { toolsRoute } from "./pages/tools";
+import { joinUsRoute } from "./pages/joinus";
 
 type WithGroup<T extends RouteObject> = Omit<T, "children"> & {
   group?: string;
@@ -32,9 +33,11 @@ export const routes: RouteObjectWithGroup[] = [
 
       activitiesRoutes,
       docsRoute,
-      // membershipRoute,
+
       partnershipRoute,
       toolsRoute,
+
+      joinUsRoute,
     ],
   },
 ];

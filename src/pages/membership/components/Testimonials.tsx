@@ -12,7 +12,8 @@ const fetchTestimonials = async ({ pageParam }: { pageParam: number }) => {
   const skip = (pageParam - 1) * limit;
   return contentfulClient.getEntries<TestimonialsSkeleton>({
     content_type: TESTIMONIALS_CONTENT_TYPE_ID,
-    // @ts-ignore
+    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+    // @ts-expect-error
     order: "-sys.createdAt",
     limit: limit,
     skip: skip,

@@ -15,7 +15,6 @@ import { TemplateProps } from "../types";
 import { Fragment } from "react/jsx-runtime";
 
 export const NRWTemplate = (props: TemplateProps) => {
-  console.log(">>>>>>>>", props.preview);
   return (
     <Html>
       <Head />

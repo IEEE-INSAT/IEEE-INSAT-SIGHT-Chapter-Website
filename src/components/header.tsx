@@ -144,7 +144,7 @@ export default Header;
 
 const IEEEButton = () => (
   <a
-    href="https://ieee.org/join"
+    href="#/join-us"
     className=" bg-gray-800 no-underline group cursor-pointer relative shadow-2xl shadow-blue-900 rounded-full p-px text-xs font-semibold leading-6  text-white inline-block"
   >
     <span className="absolute inset-0 overflow-hidden rounded-full">

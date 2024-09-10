@@ -17,6 +17,11 @@
     "noEmit": true,
     "jsx": "react-jsx",
 
+    /* ENABLE SOURCEMAPS Temporarly */
+    "sourceMap": true, 
+    "inlineSources": true,
+
+    
     /* Linting */
     "strict": true,
     "noUnusedLocals": true,

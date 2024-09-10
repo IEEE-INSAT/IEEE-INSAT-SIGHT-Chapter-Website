@@ -51,7 +51,6 @@ export function useFileUri(initialValue: string) {
 export function useRender(HTML: JSX.Element) {
   const [rendered, setRendered] = useState<string>("");
   useEffect(() => {
-    console.log("rendering");
     setRendered(render(HTML, {}));
   }, [HTML]);
   return rendered;

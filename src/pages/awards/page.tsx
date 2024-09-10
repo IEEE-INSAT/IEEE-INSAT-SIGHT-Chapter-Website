@@ -16,7 +16,8 @@ const fetchAwards = async ({ pageParam }: { pageParam: number }) => {
   const skip = (pageParam - 1) * limit;
   return contentfulClient.getEntries<AwardSkeleton>({
     content_type: AWARD_CONTENT_TYPE_ID,
-    // @ts-ignore
+    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+    // @ts-expect-error
     order: "-fields.date",
     limit: limit,
     skip: skip,
@@ -84,7 +85,7 @@ const AwardsPage = () => {
 export { AwardsPage as Component };
 
 export function ErrorBoundary() {
-  let error = useRouteError();
+  const error = useRouteError();
   return isRouteErrorResponse(error) ? (
     <h1>
       {error.status} {error.statusText}

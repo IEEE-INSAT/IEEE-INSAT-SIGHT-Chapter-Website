@@ -14,7 +14,8 @@ import { fit } from "@cloudinary/url-gen/actions/resize";
 const fetchMilestones = async () => {
   return contentfulClient.getEntries<MilestonesSkeleton>({
     content_type: MILESTONES_CONTENT_TYPE_ID,
-    // @ts-ignore
+    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+    // @ts-expect-error
     order: "fields.date",
   });
 };

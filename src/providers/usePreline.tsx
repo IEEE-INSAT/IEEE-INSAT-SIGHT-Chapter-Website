@@ -6,7 +6,6 @@ export const usePreline = () => {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    // @ts-ignore
     HSStaticMethods.autoInit();
   }, [pathname]);
 };

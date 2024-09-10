@@ -63,7 +63,6 @@ export const Chapter = (props: {
   chpater: ChapterFields;
   team: TeamFields[];
 }) => {
-  console.log(props);
   return (
     <div>
       <div className="text-white">

@@ -13,7 +13,8 @@ const fetchTeams = async () => {
   const data = await contentfulClient.getEntries<TeamSkeleton>({
     content_type: TEAM_CONTENT_TYPE_ID,
     include: 1,
-    // @ts-ignore
+    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+    // @ts-expect-error
     order: "fields.order",
   });
 
@@ -32,17 +33,19 @@ const fetchTeams = async () => {
       return a.year.localeCompare(b.year);
     }) || [];
   const teamMap = data.items.reduce((prev, member) => {
-    // @ts-ignore
+    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+    // @ts-expect-error
     if (prev.has(member.fields.chapter.sys.id)) {
-      // @ts-ignore
+      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+      // @ts-expect-error
       prev.get(member.fields.chapter.sys.id)?.push(member.fields);
     } else {
-      // @ts-ignore
+      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+      // @ts-expect-error
       prev.set(member.fields.chapter.sys.id, [member.fields]);
     }
     return prev;
   }, new Map<string, TeamFields[]>());
-  console.log(data.items[0].fields.chapter);
   return { chapters, map: teamMap };
 };
 
@@ -69,7 +72,7 @@ const ChaptersPage = () => {
 export { ChaptersPage as Component };
 
 export function ErrorBoundary() {
-  let error = useRouteError();
+  const error = useRouteError();
   return isRouteErrorResponse(error) ? (
     <h1>
       {error.status} {error.statusText}

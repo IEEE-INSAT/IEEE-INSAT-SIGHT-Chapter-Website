@@ -14,7 +14,7 @@ export const StickyScroll = ({
     title: string;
     description: string;
     date: string;
-    content?: React.ReactNode | any;
+    content?: React.ReactNode;
   }[];
   contentClassName?: string;
 }) => {
@@ -52,7 +52,7 @@ export const StickyScroll = ({
           setActiveCard(index);
         }
       },
-    [ref]
+    [ref, content.length]
   );
   useEffect(() => {
     listner();
@@ -60,7 +60,7 @@ export const StickyScroll = ({
     return () => {
       window.removeEventListener("scroll", listner);
     };
-  }, [ref]);
+  }, [ref,listner]);
   return (
     <m.div
       className="h-fit w-full overflow-y-clip flex justify-center lg:space-x-10 rounded-md lg:px-10"
