@@ -10,7 +10,7 @@ export const ActivityCard = ({
   chapters: Map<string, ChapterFields>;
 }) => (
   <a
-    className="group flex justify-between flex-col h-full border bg-slate-900 border-gray-200 hover:border-transparent hover:shadow-lg transition-all duration-300 rounded-xl p-5 dark:border-gray-700 dark:hover:border-transparent dark:hover:shadow-black/[.4] dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
+    className="group flex justify-between flex-col h-full border bg-slate-100 dark:bg-slate-900 border-gray-200 hover:border-transparent hover:shadow-lg transition-all duration-300 rounded-xl p-5 dark:border-gray-700 dark:hover:border-transparent dark:hover:shadow-black/[.4] dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
     href={activity.website}
     target="_blank"
   >
@@ -29,7 +29,7 @@ export const ActivityCard = ({
         />
       </div>
       <div className="mb-6 mt-3 space-y-2">
-        <p className="font-thin text-gray-400">
+        <p className="font-extralight dark:text-gray-400">
           {activity.date}
           {activity.endDate ? ` - ${activity.endDate}` : ""}
         </p>

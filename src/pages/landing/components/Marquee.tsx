@@ -61,7 +61,7 @@ export const Marquee = () => {
             {Array.from({ length: 3 }).map((_, i) => (
               <div
                 className={
-                  "font-extrabold text-gray-200 dark:text-gray-700 text-4xl leading-none mb-1 align-middle uppercase"
+                  "font-extrabold text-gray-400 dark:text-gray-700 text-4xl leading-none mb-1 align-middle uppercase"
                 }
                 key={i}
               >

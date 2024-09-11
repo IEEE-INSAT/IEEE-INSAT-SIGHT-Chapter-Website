@@ -3,8 +3,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import { m } from "framer-motion";
 import { cn } from "@/utils/cn";
-import { cld } from "@/utils/cloudinary";
-import { AdvancedImage } from "@cloudinary/react";
 
 export const StickyScroll = ({
   content,
@@ -77,16 +75,17 @@ export const StickyScroll = ({
         // backgroundPosition: "center",
       }}
     >
-      <AdvancedImage
-        cldImg={cld.image("kdhuqgngrtjng8wm3122").format("webp")}
+      {/* <AdvancedImage
+        cldImg={cld.image("zrua5ko10tjxk31h7beh").format("webp")}
+        // .resize(fit().width(window.screenX))}
         alt="bg"
-        className="w-full absolute top-0 left-0 h-full -z-50"
-      ></AdvancedImage>
+        className="w-full absolute top-0 left-0 h-full -z-50 mix-blend-screen"
+      ></AdvancedImage> */}
       <div className="div flex items-start px-4">
         <div className="max-w-3xl ">
           {content.map((item, index) => (
             <div key={item.title + index} className="my-20 flex gap-x-3">
-              <div className="relative last:after:hidden after:absolute after:top-7 after:bottom-0 after:start-3.5 after:w-px after:-translate-x-[0.5px] after:bg-gray-200 dark:after:bg-gray-700">
+              <div className="relative last:after:hidden after:absolute after:top-7 after:bottom-0 after:start-3.5 after:w-px after:-translate-x-[0.5px] after:bg-gray-500 dark:after:bg-gray-700">
                 <div className="relative z-10 size-7 flex justify-center items-center">
                   <div className="size-2 rounded-full bg-gray-400 dark:bg-gray-600" />
                 </div>
@@ -111,7 +110,7 @@ export const StickyScroll = ({
                   animate={{
                     opacity: activeCard === index ? 1 : 0.3,
                   }}
-                  className="text-2xl font-bold text-slate-100"
+                  className="text-2xl font-bold dark:text-slate-100"
                 >
                   {item.title}
                 </m.h2>
@@ -123,7 +122,7 @@ export const StickyScroll = ({
                   animate={{
                     opacity: activeCard === index ? 1 : 0.3,
                   }}
-                  className="text-kg text-slate-300 max-w-xl mt-10"
+                  className="text-kg dark:text-slate-300 max-w-xl mt-10"
                 >
                   {item.description}
                 </m.p>

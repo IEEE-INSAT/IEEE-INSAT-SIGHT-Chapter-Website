@@ -3,6 +3,7 @@ import MainLogo from "../assets/LOGO.png";
 import { routes } from "@/routes";
 import { cn } from "@/utils/cn";
 import { Fragment } from "react/jsx-runtime";
+import { DarkModeSwitch } from "./darkModeSwitch";
 
 export const Logo = () => {
   return (
@@ -114,6 +115,7 @@ const Header = () => {
         );
       })}
       <IEEEButton />
+      <DarkModeSwitch />
     </div>
   );
   return (

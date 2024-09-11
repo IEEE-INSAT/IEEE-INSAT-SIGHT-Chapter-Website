@@ -3,7 +3,7 @@ import { BLOCKS } from "@contentful/rich-text-types";
 import { EventFields } from "../types";
 export const EventBody = ({ event }: { event: EventFields }) => {
   return (
-    <article className="prose prose-invert max-w-full">
+    <article className="prose dark:prose-invert max-w-full">
       {documentToReactComponents(event.body, {
         renderNode: {
           [BLOCKS.EMBEDDED_ASSET]: (node) => (

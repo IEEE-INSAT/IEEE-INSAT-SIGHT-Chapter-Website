@@ -15,14 +15,14 @@ const ChapterHeader = (props: { chapter: ChapterFields }) => {
         <div className="flex flex-col-reverse items-center md:flex-row gap-5">
           <div className="space-y-3 w-full">
             <div className="space-y-1">
-              <p className="font-medium text-slate-400 max-md:text-center">
+              <p className="font-medium text-slate-600 dark:text-slate-400 max-md:text-center">
                 Since {props.chapter.year}
               </p>
               <h1 className="text-2xl max-md:text-center font-bold lg:text-4xl dark:text-white">
                 {props.chapter.name}
               </h1>
             </div>
-            <p className="text-slate-400 max-md:text-center font-normal text-md line-clamp-3 text-ellipsis">
+            <p className="text-slate-600 dark:text-slate-400 max-md:text-center font-normal text-md line-clamp-3 text-ellipsis">
               {props.chapter.description}
             </p>
             <div className="flex items-center max-md:justify-center gap-x-1">
@@ -66,10 +66,10 @@ export const Chapter = (props: {
   console.log(props);
   return (
     <div>
-      <div className="text-white">
+      <div className="dark:text-white">
         <ChapterHeader chapter={props.chpater} />
       </div>
-      <div className="text-slate-100 font-semibold text-xl text-center mt-3 mb-2">
+      <div className="dark:text-slate-100 font-semibold text-xl text-center mt-3 mb-2">
         Executive Committee
       </div>
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-8 md:gap-12">

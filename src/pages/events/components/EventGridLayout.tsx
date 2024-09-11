@@ -7,7 +7,7 @@ export const EventGridLayout = (props: PropsWithChildren) => (
       <AuroraBackground className="absolute top-0 left-0 w-full -z-10">
         <div />
       </AuroraBackground>
-      <h2 className=" font-bold md:leading-tight dark:text-white text-3xl md:text-6xl text-white text-center">
+      <h2 className=" font-bold md:leading-tight dark:text-white text-3xl md:text-6xl text-center">
         Our Main Events
       </h2>
       <p className="mt-1 text-gray-600 dark:text-gray-400">

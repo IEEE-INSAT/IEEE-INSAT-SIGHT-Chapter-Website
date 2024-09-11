@@ -42,7 +42,7 @@ export function TeamMember(props: { member: TeamFields }) {
   };
   return (
     <div
-      className="relative group text-center px-1 py-3 hover:bg-slate-700 rounded-lg overflow-hidden transition-all"
+      className="relative group text-center px-1 py-3 hover:bg-slate-300 dark:hover:bg-slate-700 rounded-lg overflow-hidden transition-all"
       onMouseEnter={toggleHover}
       onMouseLeave={toggleHover}
     >
@@ -142,12 +142,12 @@ const Team = () => {
           {data && (
             <Link
               to="/units"
-              className="relative group text-center p-2 hover:bg-slate-700 rounded-lg transition-all justify-center items-center flex flex-col"
+              className="relative group text-center p-2 hover:bg-slate-300 dark:hover:bg-slate-700 rounded-lg transition-all justify-center items-center flex flex-col"
             >
               <div className="rounded-full overflow-hidden w-16 h-16 mx-auto text-slate-100 bg-slate-800 flex items-center justify-center">
                 <ArrowIcon />
               </div>
-              <div className="mt-2 sm:mt-4 text-slate-100">
+              <div className="mt-2 sm:mt-4 dark:text-slate-100">
                 See the whole IEEE INSAT team
               </div>
             </Link>

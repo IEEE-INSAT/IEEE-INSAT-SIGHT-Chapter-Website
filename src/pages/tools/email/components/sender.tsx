@@ -82,7 +82,7 @@ export const SenderInput = ({
   useEffect(apply, [apply, template]);
   return (
     <div className="flex flex-col gap-4 max-w-xl">
-      <div className="text-slate-100 text-4xl font-semibold text-center">
+      <div className="dark:text-slate-100 text-4xl font-semibold text-center">
         Email Information
       </div>
 
