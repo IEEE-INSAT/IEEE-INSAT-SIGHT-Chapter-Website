@@ -1,8 +1,17 @@
-import { Link } from "react-router-dom";
+import { Link, LinkProps } from "react-router-dom";
 import { Logo } from "./header";
 import { AdvancedImage } from "@cloudinary/react";
 import { cld } from "@/utils/cloudinary";
 import { LinkedInIcon } from "./Icons";
+
+const FooterLink = (props: LinkProps) => {
+  return (
+    <Link
+      className="inline-flex gap-x-2 text-gray-950 dark:text-gray-400 dark:hover:text-gray-200"
+      {...props}
+    />
+  );
+};
 
 const Footer = () => {
   return (
@@ -11,7 +20,7 @@ const Footer = () => {
         {/* ========== FOOTER ========== */}
         <div className="w-full absolute bottom-0 left-0 -z-10">
           <AdvancedImage
-            cldImg={cld.image("auqb1ld97nndz8vwvjcs").format("webp")}
+            cldImg={cld.image("iqndkhradoei8xijlfbz").format("webp")}
             className="min-h-96 bg-cover "
           />
         </div>
@@ -30,26 +39,16 @@ const Footer = () => {
             </div>
             {/* End Col */}
             <div className="col-span-1">
-              <h4 className="font-semibold text-gray-100">About Us</h4>
+              <h4 className="font-semibold dark:text-gray-100">About Us</h4>
               <div className="mt-3 grid space-y-3">
                 <p>
-                  <Link
-                    className="inline-flex gap-x-2 text-gray-400 hover:text-gray-200"
-                    to="/stories"
-                  >
-                    Our Stories
-                  </Link>
+                  <FooterLink to="/stories">Our Stories</FooterLink>
                 </p>
                 <p>
-                  <Link
-                    className="inline-flex gap-x-2 text-gray-400 hover:text-gray-200"
-                    to="/awards"
-                  >
-                    Awards
-                  </Link>
+                  <FooterLink to="/awards">Awards</FooterLink>
                 </p>
-                <div>
-                  <p
+                {/* <div>
+                  <FooterLink
                     className="inline-flex gap-x-2 text-gray-400 hover:text-gray-200"
                     // to="/membership"
                   >
@@ -58,14 +57,9 @@ const Footer = () => {
                   <span className="inline ms-1 text-xs bg-violet-800 text-white py-1 px-2 rounded-lg text-nowrap">
                     Coming soon
                   </span>
-                </div>
+                </div> */}
                 <p>
-                  <Link
-                    className="inline-flex gap-x-2 text-gray-400 hover:text-gray-200"
-                    to="/units"
-                  >
-                    Subunits
-                  </Link>
+                  <FooterLink to="/units">Subunits</FooterLink>
                 </p>
                 {/* <div>
                   <p
@@ -82,44 +76,29 @@ const Footer = () => {
             </div>
             {/* End Col */}
             <div className="col-span-1">
-              <h4 className="font-semibold text-gray-100">Our Work</h4>
+              <h4 className="font-semibold dark:text-gray-100">Our Work</h4>
               <div className="mt-3 grid space-y-3">
                 <p>
-                  <Link
-                    className="inline-flex gap-x-2 text-gray-400 hover:text-gray-200"
-                    to="/events"
-                  >
-                    Events
-                  </Link>
+                  <FooterLink to="/events">Events</FooterLink>
                 </p>
                 <p>
-                  <Link
-                    className="inline-flex gap-x-2 text-gray-400 hover:text-gray-200"
-                    to="/activities"
-                  >
-                    Activities
-                  </Link>
+                  <FooterLink to="/activities">Activities</FooterLink>
                 </p>
                 <p>
-                  <Link
-                    className="inline-flex gap-x-2 text-gray-400 hover:text-gray-200"
-                    to="/partnerships"
-                  >
-                    Partner With Us
-                  </Link>
+                  <FooterLink to="/partnerships">Partner With Us</FooterLink>
                 </p>
               </div>
             </div>
             {/* End Col */}
             <div className="col-span-2 h-full">
-              <div className="mt-10 gap-3 h-full mb-6">
+              <div className="mt-4 gap-3 h-full mb-6">
                 <AdvancedImage
                   cldImg={cld.image("xnn2ciskjeya2vtez9ox").format("webp")}
                   className="w-3/5 mb-3"
                 />
                 <AdvancedImage
-                  cldImg={cld.image("ewklesid0hge3sg907rp")}
-                  className="mix-blend-overlay"
+                  cldImg={cld.image("eplzy7dmh0c0y6n2tbzb")}
+                  className="dark:mix-blend-overlay"
                 />
               </div>
             </div>
@@ -128,7 +107,7 @@ const Footer = () => {
           {/* End Grid */}
           <div className="mt-5 sm:mt-12 grid gap-y-2 sm:gap-y-0 sm:flex sm:justify-between sm:items-center">
             <div className="flex justify-between items-center">
-              <p className="text-sm text-gray-400">
+              <p className="text-sm dark:text-gray-400">
                 <a
                   href="https://www.linkedin.com/in/mahdi-chaari-5195421b9/"
                   target="_blank"

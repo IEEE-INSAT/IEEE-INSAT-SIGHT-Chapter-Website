@@ -74,22 +74,22 @@ const WhoAreWePage = () => {
     );
   };
   const IEEESpan = (
-    <BaseSpan id="ieee" className="bg-blue-600">
+    <BaseSpan id="ieee" className="bg-blue-600 text-white">
       IEEE
     </BaseSpan>
   );
   const INSATSpan = (
-    <BaseSpan id="insat" className="bg-rose-700">
+    <BaseSpan id="insat" className="bg-rose-700 text-white">
       INSAT
     </BaseSpan>
   );
   const TunisiaSection = (
-    <BaseSpan id="ieee-tunisia-section" className="bg-amber-600">
+    <BaseSpan id="ieee-tunisia-section" className="bg-amber-600 text-white">
       IEEE Tunisia Section
     </BaseSpan>
   );
   const Region8 = (
-    <BaseSpan id="ieee-region-8" className="bg-cyan-600">
+    <BaseSpan id="ieee-region-8" className="bg-cyan-600 text-white">
       IEEE Region 8
     </BaseSpan>
   );
@@ -100,10 +100,10 @@ const WhoAreWePage = () => {
       description="What is IEEE INSAT Student Branch? Who are we? What do we do? Find out more about us!"
     >
       <div className="flex flex-col gap-3 h-fit items-start p-4">
-        <div className="text-slate-200 font-black text-xl sm:text-left">
+        <div className="dark:text-slate-200 font-black text-xl sm:text-left">
           Click on highlighted words to learn more
         </div>
-        <div className="text-white font-normal text-justify leading-relaxed relative before:w-0.5 before:h-full before:absolute before:-left-2 before:top-0 before:bg-slate-500">
+        <div className="dark:text-white font-normal text-justify leading-relaxed relative before:w-0.5 before:h-full before:absolute before:-left-2 before:top-0 before:bg-slate-500">
           We are {IEEESpan} {INSATSpan} Student Branch, an energetic community
           devoted to technological advancement. Rooted in the renowned{" "}
           {IEEESpan}, a global force for innovation, we're part of {Region8},

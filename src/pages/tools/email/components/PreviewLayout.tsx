@@ -8,7 +8,7 @@ export const PreviewContainer = (
 ) => {
   return (
     <div className="flex flex-col gap-4 w-full">
-      <div className="text-slate-100 text-4xl font-semibold text-center">
+      <div className="dark:text-slate-100 text-4xl font-semibold text-center">
         Preview
       </div>
       <GmailClone>
