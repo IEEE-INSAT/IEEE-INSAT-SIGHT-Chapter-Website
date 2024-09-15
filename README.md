@@ -20,6 +20,7 @@ Welcome to the new repository for the IEEE INSAT Student Branch Website! This re
      - React Query for data fetching.
      - Contentful for content management.
      - Cloudinary for image hosting.
+     - PNPM for package management.
    - **Secrets Management:** Ensure sensitive information such as API keys and access tokens are stored securely. Utilize environment variables or a secrets management solution to protect this information.
 
 ## Contributing
@@ -39,3 +40,14 @@ We welcome contributions from all developers! If you'd like to contribute to the
 If you encounter any issues with the website or have any questions, please don't hesitate to open an issue in this repository. We'll do our best to address it promptly.
 
 Thank you for your contributions and for helping to maintain the IEEE INSAT Student Branch Website! 🚀
+
+## TODO List
+
+Here are tasks to do:
+
+[] Improve the Website's SEO.
+[] Improve the Website's Animations.
+[] Check if there is any room for performance gains.
+[] Work with Media Team to improve the graphical chart of the website.
+[] Refactor the code, remove redundancies.
+[] Document the code.

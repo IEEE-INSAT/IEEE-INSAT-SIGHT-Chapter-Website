@@ -4,6 +4,8 @@ import embs from "@/assets/embs.png";
 import wie from "@/assets/wie.png";
 import pes from "@/assets/pes.png";
 import pels from "@/assets/pels.png";
+import ias from "@/assets/ias.png";
+import sight from "@/assets/sight.png";
 
 function ChapterItem(props: { img?: string }) {
   return (
@@ -42,7 +44,7 @@ export default function Chapters() {
         {/* End Title */}
         {/* Grid */}
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 lg:gap-6">
-          {[cs, ras, embs, wie, pes, pels].map((src, index) => (
+          {[cs, ras, embs, wie, pes, pels, ias, sight].map((src, index) => (
             <ChapterItem key={index} img={src} />
           ))}
         </div>

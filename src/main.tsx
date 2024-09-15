@@ -22,7 +22,7 @@ console.log(`
 |______/|________/|________/|________/      |______/|__/  \__/ \______/ |__/  |__/   |__/          \______/ |_______/ 
 `);
 console.log(
-  "%cDeveloped with 💖 by Mahdi Chaari",
+  "%cDeveloped with 💖 by Mahdi Chaari, IEEE INSAT SB's Chair 2023/2024",
   "font-weight: bold; font-size: 18px;"
 );
 
@@ -31,4 +31,36 @@ console.log(
   "%cLinkedIn profile",
   "",
   "https://www.linkedin.com/in/mahdi-chaari-5195421b9/"
+);
+
+console.log(`
+                                                                           
+                                                                           
+   ,---,     ,---,.     ,---,.     ,---,.           .--.--.        ,---,.  
+,\`--.' |   ,'  .' |   ,'  .' |   ,'  .' |          /  /    '.    ,'  .'  \\ 
+|   :  : ,---.'   | ,---.'   | ,---.'   |         |  :  /\`. /  ,---.' .' | 
+:   |  ' |   |   .' |   |   .' |   |   .'         ;  |  |--\`   |   |  |: | 
+|   :  | :   :  |-, :   :  |-, :   :  |-,         |  :  ;_     :   :  :  / 
+'   '  ; :   |  ;/| :   |  ;/| :   |  ;/|          \\  \\    \`.  :   |    ;  
+|   |  | |   :   .' |   :   .' |   :   .'           \`----.   \\ |   :     \\ 
+'   :  ; |   |  |-, |   |  |-, |   |  |-,           __ \\  \\  | |   |   . | 
+|   |  ' '   :  ;/| '   :  ;/| '   :  ;/|          /  /\`--'  / '   :  '; | 
+'   :  | |   |    \\ |   |    \\ |   |    \\         '--'.     /  |   |  | ;  
+;   |.'  |   :   .' |   :   .' |   :   .'           \`--'---'   |   :   /   
+'---'    |   | ,'   |   | ,'   |   | ,'                        |   | ,'    
+         \`----'     \`----'     \`----'                          \`----'      
+                                                                           
+
+  `);
+
+console.log(
+  "%cMaintained with care by Raed Addala, IEEE INSAT SB's Webmaster 2024/2025",
+  "font-weight: bold; font-size: 18px;"
+);
+
+console.log("Email: addala.raed@gmail.com");
+console.log(
+  "%cLinkedIn profile",
+  "",
+  "https://www.linkedin.com/in/raed-addala-498b69191/"
 );

@@ -9,6 +9,7 @@
     "paths": {
       "@/*": ["./src/*"]
     },
+
     /* Bundler mode */
     "moduleResolution": "bundler",
     "allowImportingTsExtensions": true,
@@ -17,16 +18,16 @@
     "noEmit": true,
     "jsx": "react-jsx",
 
-    /* ENABLE SOURCEMAPS Temporarly */
-    "sourceMap": true, 
-    "inlineSources": true,
+    // /* ENABLE SOURCEMAPS Temporarly */
+    // "sourceMap": true,
+    // "inlineSources": true,
 
-    
     /* Linting */
     "strict": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
-    "noFallthroughCasesInSwitch": true
+    "noFallthroughCasesInSwitch": true,
+    "removeComments": true
   },
   "include": ["src"],
   "references": [{ "path": "./tsconfig.node.json" }]

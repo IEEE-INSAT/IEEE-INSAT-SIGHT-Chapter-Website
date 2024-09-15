@@ -112,6 +112,7 @@ const Team = () => {
     queryKey: ["team"],
     queryFn: fetchTeam,
   });
+
   return (
     <>
       {/* Team */}
@@ -139,7 +140,9 @@ const Team = () => {
         )}
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-8 md:gap-12">
           {data &&
-            data?.items.map((item) => <TeamMember member={item.fields} />)}
+            data.items.map((item) => (
+              <TeamMember key={item.sys.id} member={item.fields} /> // Added key here
+            ))}
           {data && (
             <Link
               to="/units"
@@ -161,6 +164,7 @@ const Team = () => {
   );
 };
 export default Team;
+
 
 const ArrowIcon = () => (
   <svg
