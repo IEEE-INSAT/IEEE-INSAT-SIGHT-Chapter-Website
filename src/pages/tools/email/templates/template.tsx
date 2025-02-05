@@ -1,3 +1,4 @@
+import { FC } from "react";
 import { TemplateProps } from "../types";
 import { INSATCollegue } from "./INSAT_Collegue";
 import INSATWithSignatureTemplate from "./INSAT_with_signature_template";
@@ -9,7 +10,7 @@ export enum TemplatesNames {
   insat_collegue = "insat_collegue",
 }
 
-const TemplateMap: { [key in TemplatesNames]: React.FC<TemplateProps> } = {
+const TemplateMap: { [key in TemplatesNames]: FC<TemplateProps> } = {
   nrw: NRWTemplate,
   insat: INSATWithSignatureTemplate,
   insat_collegue: INSATCollegue,

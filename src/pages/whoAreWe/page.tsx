@@ -2,6 +2,7 @@ import { ContentPageLayout } from "@/components/layout/contentPageLayout";
 import { cld } from "@/utils/cloudinary";
 import { cn } from "@/utils/cn";
 import { AdvancedImage } from "@cloudinary/react";
+import { ReactNode } from "react";
 import { isRouteErrorResponse, useRouteError } from "react-router-dom";
 
 interface AboutEntity {
@@ -56,7 +57,7 @@ const WhoAreWePage = () => {
   const className =
     "font-bold py-px px-2 rounded-lg text-nowrap transition-all hover:brightness-[90%] cursor-pointer ";
   const BaseSpan = (props: {
-    children: React.ReactNode;
+    children: ReactNode;
     className?: string;
     id: string;
   }) => {

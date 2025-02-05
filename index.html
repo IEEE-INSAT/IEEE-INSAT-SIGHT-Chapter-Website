@@ -1,35 +1,54 @@
 <!doctype html>
-<html lang="en" >
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png"  href="/favicon.ico?v2"/>
+    <link rel="icon" type="image/png" href="/favicon.ico?v2" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>IEEE INSAT SB</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
-    <meta name="description"
-          content="Welcome to IEEE INSAT Student Branch—where diversity meets growth! Here, everyone is welcome to learn, achieve, and evolve. Join us in cultivating a future where opportunities know no bounds."/>
-    <meta name="keywords" content="INSAT, IEEE, Students, Engineering"/>
-    <meta property="og:title" content="IEEE INSAT SB"/>
-    <meta property="og:description"
-          content="Welcome to IEEE INSAT Student Branch—where diversity meets growth! Here, everyone is welcome to learn, achieve, and evolve. Join us in cultivating a future where opportunities know no bounds."/>
-    <meta property="og:type" content="website"/>
-    <meta property="og:url" content="https://insat.ieee.tn"/> <!-- Replace with your actual website URL -->
-    <meta property="og:image"
-          content="https://res.cloudinary.com/dzgxf5tsm/image/upload/v1701545800/nxfc7xyb6qcmdo7picy6.png"/>
-          <script>
-            // This code should be added to <head>.
-// It's used to prevent page load glitches.
-const html = document.querySelector('html');
-const isLightOrAuto = localStorage.getItem('hs_theme') === 'light' || (localStorage.getItem('hs_theme') === 'auto' && !window.matchMedia('(prefers-color-scheme: dark)').matches);
-const isDarkOrAuto = localStorage.getItem('hs_theme') === 'dark' || (localStorage.getItem('hs_theme') === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
+      rel="stylesheet"
+    />
+    <meta
+      name="description"
+      content="Welcome to IEEE INSAT Student Branch—where diversity meets growth! Here, everyone is welcome to learn, achieve, and evolve. Join us in cultivating a future where opportunities know no bounds."
+    />
+    <meta name="keywords" content="INSAT, IEEE, Students, Engineering" />
+    <meta property="og:title" content="IEEE INSAT SB" />
+    <meta
+      property="og:description"
+      content="Welcome to IEEE INSAT Student Branch—where diversity meets growth! Here, everyone is welcome to learn, achieve, and evolve. Join us in cultivating a future where opportunities know no bounds."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://insat.ieee.tn" />
+    <meta
+      property="og:image"
+      content="https://res.cloudinary.com/dzgxf5tsm/image/upload/v1701545800/nxfc7xyb6qcmdo7picy6.png"
+    />
+    <script>
+      // It's used to prevent page load glitches.
+      const html = document.querySelector("html");
+      const isLightOrAuto =
+        localStorage.getItem("hs_theme") === "light" ||
+        (localStorage.getItem("hs_theme") === "auto" &&
+          !window.matchMedia("(prefers-color-scheme: dark)").matches);
+      const isDarkOrAuto =
+        localStorage.getItem("hs_theme") === "dark" ||
+        (localStorage.getItem("hs_theme") === "auto" &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches);
 
-if (isLightOrAuto && html.classList.contains('dark')) html.classList.remove('dark');
-else if (isDarkOrAuto && html.classList.contains('light')) html.classList.remove('light');
-else if (isDarkOrAuto && !html.classList.contains('dark')) html.classList.add('dark');
-else if (isLightOrAuto && !html.classList.contains('light')) html.classList.add('light');
-          </script>
+      if (isDarkOrAuto && html.classList.contains("light"))
+        html.classList.remove("light");
+      else if (isLightOrAuto && html.classList.contains("dark"))
+        html.classList.remove("dark");
+
+      if (isLightOrAuto && !html.classList.contains("light"))
+        html.classList.add("light");
+      else if (isDarkOrAuto && !html.classList.contains("dark"))
+        html.classList.add("dark");
+    </script>
   </head>
   <body class="dark:bg-slate-900">
     <div id="root"></div>

@@ -17,6 +17,7 @@ import { useFakeLoading } from "@/utils/fakeLoading";
 import { UpcomingCardSkeleton } from "./components/UpcomingCardSkeleton";
 import { UpcomingCard } from "./components/UpcomingCard";
 import { NodataIcon } from "@/components/NoData";
+
 const fetchActivities = async ({ pageParam }: { pageParam: number }) => {
   const limit = 6;
   const skip = (pageParam - 1) * limit;
@@ -88,7 +89,7 @@ const ActivitiesPage = () => {
               new Map<string, ChapterFields>(
                 upcomingData.includes?.Entry?.map((entry) => [
                   entry.sys.id,
-                  entry.fields,
+                  entry.fields  as unknown as ChapterFields,
                 ])
               )
             }
@@ -122,7 +123,7 @@ const ActivitiesPage = () => {
                     new Map<string, ChapterFields>(
                       page.includes?.Entry?.map((entry) => [
                         entry.sys.id,
-                        entry.fields,
+                        entry.fields as unknown as ChapterFields,
                       ])
                     )
                   }

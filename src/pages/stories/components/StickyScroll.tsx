@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import { m } from "framer-motion";
 import { cn } from "@/utils/cn";
@@ -12,7 +12,7 @@ export const StickyScroll = ({
     title: string;
     description: string;
     date: string;
-    content?: React.ReactNode;
+    content?: ReactNode;
   }[];
   contentClassName?: string;
 }) => {

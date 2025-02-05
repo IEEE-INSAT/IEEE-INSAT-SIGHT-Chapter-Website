@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { ChangeEvent, JSX, useEffect, useState } from "react";
 import { EmailSenderProps } from "./types";
 import { render } from "@react-email/render";
 import { toDataUri } from "./utils";
@@ -9,7 +9,8 @@ export const useEmail = () => {
   const [preview, setPreview] = useState<string | null>(null);
   const [title, setTitle] = useState<string | null>(null);
   const [preTitle, setPreTitle] = useState<string | null>(null);
-  const [template,setTemplate]=useState<TemplatesNames  > (TemplatesNames.insat);
+  const [template, setTemplate] = useState<TemplatesNames>(TemplatesNames.insat);
+  
   return {
     sender: {
       setSender,
@@ -27,17 +28,18 @@ export const useEmail = () => {
       setPreview,
       preview,
     },
-    template:{
+    template: {
       setTemplate,
       template
     }
   };
 };
+
 export function useFileUri(initialValue: string) {
   const [image, setImage] = useState<string>(initialValue);
   const [isUploading, setIsUploading] = useState<boolean>(false);
 
-  const uploadImage = async (e: React.ChangeEvent<HTMLInputElement>) => {
+  const uploadImage = async (e: ChangeEvent<HTMLInputElement>) => {
     setIsUploading(true);
     const uri = URL.createObjectURL(e.target.files![0]);
     const data = await toDataUri(uri);
@@ -50,8 +52,19 @@ export function useFileUri(initialValue: string) {
 
 export function useRender(HTML: JSX.Element) {
   const [rendered, setRendered] = useState<string>("");
+
   useEffect(() => {
-    setRendered(render(HTML, {}));
+    const renderHTML = async () => {
+      try {
+        const result = await render(HTML, {});
+        setRendered(result);
+      } catch (error) {
+        setRendered('');
+      }
+    };
+
+    renderHTML();
   }, [HTML]);
+
   return rendered;
 }

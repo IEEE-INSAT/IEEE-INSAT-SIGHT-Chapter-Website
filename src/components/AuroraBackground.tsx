@@ -1,7 +1,7 @@
 import { cn } from "@/utils/cn";
-import { ReactNode } from "react";
+import { HTMLProps, ReactNode } from "react";
 
-interface AuroraBackgroundProps extends React.HTMLProps<HTMLDivElement> {
+interface AuroraBackgroundProps extends HTMLProps<HTMLDivElement> {
   children: ReactNode;
   showRadialGradient?: boolean;
 }

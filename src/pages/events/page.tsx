@@ -13,10 +13,6 @@ export const fetchEvents = async () => {
   });
 };
 
-export const fetchAsset = async () => {
-  const asset = await contentfulClient.getAsset("");
-  asset.fields.file?.url;
-};
 export const EventsPage = () => {
   const {
     error,
