@@ -12,7 +12,7 @@ export const MENASYP = (props: TemplateProps) => {
   return (
     <html>
       <head>
-        <title>{title || 'MENA SYP Congress'}</title>
+        <title>{title || 'IEEE R8 MENA SYP 2025'}</title>
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       </head>
       <body
@@ -63,7 +63,7 @@ export const MENASYP = (props: TemplateProps) => {
                       >
                         <img
                           src={headerImageUrl}
-                          alt="MENA SYP Congress"
+                          alt="IEEE R8 MENA SYP 2025"
                           width="350"
                           style={{ display: 'block', margin: '0 auto', maxWidth: '90%' }}
                         />
@@ -121,7 +121,7 @@ export const MENASYP = (props: TemplateProps) => {
 
                         <p style={{ fontSize: '16px', lineHeight: '1.6', margin: '0 0 15px 0' }}>
                           We are excited to invite you to the upcoming{' '}
-                          <strong>MENA SYP Congress</strong> (Middle East and North Africa Student
+                          <strong>IEEE R8 MENA SYP</strong> (Middle East and North Africa Student
                           and Young Professional Congress) organized by the IEEE INSAT Student
                           Branch.
                         </p>
@@ -164,7 +164,7 @@ export const MENASYP = (props: TemplateProps) => {
                             <span style={{ fontWeight: 'bold', color: primaryColor }}>
                               Registration:
                             </span>{' '}
-                            Early bird registration ends August 1, 2024
+                            Early bird registration ends August 1, 2025
                           </p>
                         </div>
 
@@ -302,7 +302,7 @@ export const MENASYP = (props: TemplateProps) => {
                             fontWeight: 'bold',
                           }}
                         >
-                          MENA SYP Congress 2024
+                          IEEE R8 MENA SYP 2025
                         </p>
                         <p
                           style={{

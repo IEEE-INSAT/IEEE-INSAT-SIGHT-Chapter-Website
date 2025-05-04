@@ -1,4 +1,3 @@
-'use client';
 import { ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import { m } from 'framer-motion';
