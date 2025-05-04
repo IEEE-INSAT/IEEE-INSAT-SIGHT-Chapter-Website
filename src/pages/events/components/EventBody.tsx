@@ -1,12 +1,12 @@
-import { documentToReactComponents } from "@contentful/rich-text-react-renderer";
-import { BLOCKS } from "@contentful/rich-text-types";
-import { EventFields } from "../types";
+import { documentToReactComponents } from '@contentful/rich-text-react-renderer';
+import { BLOCKS } from '@contentful/rich-text-types';
+import { EventFields } from '../types';
 export const EventBody = ({ event }: { event: EventFields }) => {
   return (
     <article className="prose dark:prose-invert max-w-full">
       {documentToReactComponents(event.body, {
         renderNode: {
-          [BLOCKS.EMBEDDED_ASSET]: (node) => (
+          [BLOCKS.EMBEDDED_ASSET]: node => (
             <figure>
               <div className="h-[12rem] md:h-[24rem]  w-full overflow-hidden flex items-center justify-center">
                 <img

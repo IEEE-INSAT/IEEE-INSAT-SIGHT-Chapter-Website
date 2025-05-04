@@ -1,6 +1,6 @@
-import { isRouteErrorResponse, useRouteError } from "react-router-dom";
-import { StoriesLayout } from "./components/StoriesLayout";
-import { Milestones } from "./components/MileStones";
+import { isRouteErrorResponse, useRouteError } from 'react-router-dom';
+import { StoriesLayout } from './components/StoriesLayout';
+import { Milestones } from './components/MileStones';
 
 export const ActivitiesPage = () => {
   return (

@@ -1,6 +1,6 @@
-import { contentfulClient } from "@/utils/contentful";
-import { useQuery } from "@tanstack/react-query";
-import { OTHER_AWARDS_CONTENT_TYPE_ID, OtherAwardsSkeleton } from "../types";
+import { contentfulClient } from '@/utils/contentful';
+import { useQuery } from '@tanstack/react-query';
+import { OTHER_AWARDS_CONTENT_TYPE_ID, OtherAwardsSkeleton } from '../types';
 
 const fetchOtherAwards = async () => {
   const otherAwards = await contentfulClient.getEntries<OtherAwardsSkeleton>({
@@ -14,7 +14,7 @@ const fetchOtherAwards = async () => {
 
 export const OtherAwards = () => {
   const { isLoading, error, data } = useQuery({
-    queryKey: ["otherAwards"],
+    queryKey: ['otherAwards'],
     queryFn: fetchOtherAwards,
   });
 
@@ -32,15 +32,13 @@ export const OtherAwards = () => {
       <hr className="my-16 w-4/6 mx-auto border-slate-400" />
       <div className="mt-8 gap-6 flex flex-col items-center">
         <div>
-          <h2 className="text-3xl font-bold text-gray-800 dark:text-gray-200">
-            Other Awards
-          </h2>
+          <h2 className="text-3xl font-bold text-gray-800 dark:text-gray-200">Other Awards</h2>
         </div>
         <div className="p-1.5 min-w-fit inline-block align-middle mx-auto">
           <div className="overflow-hidden border dark:border-gray-700 rounded-md">
             <table className="min-w-fit divide-y divide-gray-200 dark:divide-gray-700">
               <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
-                {data.map((award) => (
+                {data.map(award => (
                   <tr key={award}>
                     <td className="px-6 py-4 text-sm font-medium text-gray-800 dark:text-gray-200">
                       {award}

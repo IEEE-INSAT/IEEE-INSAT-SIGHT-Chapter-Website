@@ -1,31 +1,21 @@
-import {
-  isRouteErrorResponse,
-  useParams,
-  useRouteError,
-} from "react-router-dom";
-import { useQuery } from "@tanstack/react-query";
-import { EventBody } from "./components/EventBody";
-import { fetchEvents } from "./page";
-import { EventPageLayout } from "./components/EventPageLayout";
-import { EventHeader } from "./components/EventHeader";
+import { isRouteErrorResponse, useParams, useRouteError } from 'react-router-dom';
+import { useQuery } from '@tanstack/react-query';
+import { EventBody } from './components/EventBody';
+import { fetchEvents } from './page';
+import { EventPageLayout } from './components/EventPageLayout';
+import { EventHeader } from './components/EventHeader';
 
-import { TracingBeam } from "@/components/TracingBeam";
-
-// const fetchEvent = async (id: string) => {
-//   return contentfulClient.getEntry<EventSkeleton>(id);
-// };
+import { TracingBeam } from '@/components/TracingBeam';
 
 export const EventPage = () => {
   const { id } = useParams();
   const { error, isLoading, data } = useQuery({
     enabled: !!id,
-    // queryKey: ["event", id],
-    // queryFn: () => fetchEvent(id),
     queryFn: fetchEvents,
-    queryKey: ["events"],
+    queryKey: ['events'],
   });
 
-  const event = data?.items.find((item) => item.sys.id === id);
+  const event = data?.items.find(item => item.sys.id === id);
   const showData = event && !error && !isLoading;
 
   return (
@@ -41,12 +31,8 @@ export const EventPage = () => {
       )}
 
       {error && (
-        <div
-          className="bg-red-500 text-sm text-white rounded-lg p-4 col-span-2"
-          role="alert"
-        >
-          <span className="font-bold">Error</span> We're sorry, an internal
-          error has occured
+        <div className="bg-red-500 text-sm text-white rounded-lg p-4 col-span-2" role="alert">
+          <span className="font-bold">Error</span> We're sorry, an internal error has occured
         </div>
       )}
 

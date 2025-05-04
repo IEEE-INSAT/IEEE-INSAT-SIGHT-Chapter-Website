@@ -1,23 +1,23 @@
-import { Outlet } from "react-router-dom";
-import { OUR_WORK_GROUP } from "../contants";
+import { Outlet } from 'react-router-dom';
+import { OUR_WORK_GROUP } from '../contants';
 
 export const eventsRoutes = {
-  path: "events",
-  id: "Events",
+  path: 'events',
+  id: 'Events',
   element: <Outlet />,
   group: OUR_WORK_GROUP,
 
   children: [
     {
-      id: "EventsIndex",
+      id: 'EventsIndex',
       index: true,
-      lazy: () => import("./page"),
+      lazy: () => import('./page'),
     },
 
     {
-      id: "Event",
-      path: ":id",
-      lazy: () => import("./event"),
+      id: 'Event',
+      path: ':id',
+      lazy: () => import('./event'),
     },
   ],
 };

@@ -1,5 +1,5 @@
-import { getContentfulImageUrl } from "@/utils/contentful";
-import { AwardFields } from "../types";
+import { getContentfulImageUrl } from '@/utils/contentful';
+import { AwardFields } from '../types';
 
 export const AwardCard = ({ award }: { award: AwardFields }) => {
   return (
@@ -11,21 +11,17 @@ export const AwardCard = ({ award }: { award: AwardFields }) => {
             alt="Image Description"
             src={getContentfulImageUrl(
               award.certificate.fields.file?.url as string,
-              "webp",
+              'webp',
               400,
-              400
+              400,
             )}
           />
         </div>
         <h3 className="mt-2 text-lg font-medium text-gray-800 group-hover:text-blue-600 dark:text-gray-300 dark:group-hover:text-white">
           {award.awardName}
         </h3>
-        <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
-          {award.description}
-        </p>
-        <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
-          {award.date}
-        </p>
+        <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">{award.description}</p>
+        <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">{award.date}</p>
       </div>
     </>
   );

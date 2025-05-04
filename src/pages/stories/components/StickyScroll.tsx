@@ -1,8 +1,8 @@
-"use client";
-import { ReactNode, useEffect, useMemo, useRef, useState } from "react";
-import { AnimatePresence } from "framer-motion";
-import { m } from "framer-motion";
-import { cn } from "@/utils/cn";
+'use client';
+import { ReactNode, useEffect, useMemo, useRef, useState } from 'react';
+import { AnimatePresence } from 'framer-motion';
+import { m } from 'framer-motion';
+import { cn } from '@/utils/cn';
 
 export const StickyScroll = ({
   content,
@@ -50,37 +50,23 @@ export const StickyScroll = ({
           setActiveCard(index);
         }
       },
-    [ref, content.length]
+    [ref, content.length],
   );
   useEffect(() => {
     listner();
-    window.addEventListener("scroll", listner);
+    window.addEventListener('scroll', listner);
     return () => {
-      window.removeEventListener("scroll", listner);
+      window.removeEventListener('scroll', listner);
     };
-  }, [ref,listner]);
+  }, [ref, listner]);
   return (
     <m.div
       className="h-fit w-full overflow-y-clip flex justify-center lg:space-x-10 rounded-md lg:px-10"
       ref={ref}
       style={{
-        scrollbarWidth: "none",
-        // backgroundImage: `url(${cld
-        //   .image("kdhuqgngrtjng8wm3122")
-
-        //   .toURL()})`,
-        // // make the background image cover the whole screen
-        // backgroundRepeat: "no-repeat",
-        // backgroundSize: "cover",
-        // backgroundPosition: "center",
+        scrollbarWidth: 'none',
       }}
     >
-      {/* <AdvancedImage
-        cldImg={cld.image("zrua5ko10tjxk31h7beh").format("webp")}
-        // .resize(fit().width(window.screenX))}
-        alt="bg"
-        className="w-full absolute top-0 left-0 h-full -z-50 mix-blend-screen"
-      ></AdvancedImage> */}
       <div className="div flex items-start px-4">
         <div className="max-w-3xl ">
           {content.map((item, index) => (
@@ -135,17 +121,17 @@ export const StickyScroll = ({
 
       <m.div
         className={cn(
-          "hidden lg:block h-64 w-[30rem] rounded-md sticky top-[calc(50%-7.5rem)] overflow-hidden bg-slate-800",
-          contentClassName
+          'hidden lg:block h-64 w-[30rem] rounded-md sticky top-[calc(50%-7.5rem)] overflow-hidden bg-slate-800',
+          contentClassName,
         )}
       >
         <AnimatePresence>
           <m.div
             key={activeCard}
             initial="initial"
-            exit={"out"}
+            exit={'out'}
             className="h-full w-full absolute top-0 left-0 "
-            animate={"in"}
+            animate={'in'}
             variants={{
               initial: {
                 opacity: 0,
@@ -158,8 +144,8 @@ export const StickyScroll = ({
               },
             }}
             transition={{
-              type: "just",
-              ease: "linear",
+              type: 'just',
+              ease: 'linear',
               duration: 0.2,
             }}
           >

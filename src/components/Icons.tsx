@@ -10,8 +10,8 @@ export const LinkedInIcon = (props: { color?: string }) => (
     <g id="surface1">
       <path
         style={{
-          stroke: "none",
-          fillRule: "nonzero",
+          stroke: 'none',
+          fillRule: 'nonzero',
           fill: props.color || `rgb(100%,100%,100%)`,
           fillOpacity: 1,
         }}

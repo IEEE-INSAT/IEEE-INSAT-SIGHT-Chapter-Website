@@ -1,21 +1,18 @@
-import { isRouteErrorResponse, useRouteError } from "react-router-dom";
-import { Item } from "../landing/components/Masonry";
+import { isRouteErrorResponse, useRouteError } from 'react-router-dom';
+import { Item } from '../landing/components/Masonry';
+import { Mail } from 'lucide-react';
 
 const ToolsPage = () => {
   return (
     <div className="flex justify-center items-center mb-14">
-      <div className="w-fit max-w-full flex flex-row flex-wrap justify-start gap-5 text-slate-100 font-semibold">
-        {/* <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-6 mb-4"> */}
-
-        {/* <NavLink to="email" className={(active) => `${active && "underline"}`}> */}
+      <div className="w-fit max-w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         <Item
           title="Email Templates"
-          subtitle="use our official email templates"
+          subtitle="Use our official email templates"
           to="email"
-          className={({ isActive }) => (isActive ? "brightness-125" : "")}
+          className={({ isActive }) => (isActive ? 'brightness-125' : '')}
+          icon={<Mail className="w-5 h-5 text-blue-500" />}
         />
-
-        {/* </NavLink> */}
       </div>
     </div>
   );

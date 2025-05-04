@@ -1,23 +1,19 @@
-import { FC } from "react";
-import { TemplateProps } from "../types";
-import { INSATCollegue } from "./INSAT_Collegue";
-import INSATWithSignatureTemplate from "./INSAT_with_signature_template";
-import NRWTemplate from "./NRW_template";
+import type { FC } from 'react';
+import type { TemplateProps } from '../types';
+import { MENASYP } from './MENASYP';
+import INSATWithSignatureTemplate from './INSAT_with_signature_template';
 
 export enum TemplatesNames {
-  nrw = "nrw",
-  insat = "insat",
-  insat_collegue = "insat_collegue",
+  insat = 'insat',
+  menasyp = 'menasyp',
 }
 
 const TemplateMap: { [key in TemplatesNames]: FC<TemplateProps> } = {
-  nrw: NRWTemplate,
   insat: INSATWithSignatureTemplate,
-  insat_collegue: INSATCollegue,
+  menasyp: MENASYP,
 } as const;
 
-export const Template = (
-  props: TemplateProps & { template: TemplatesNames }
-) => {
-  return TemplateMap[props.template](props);
+export const Template = (props: TemplateProps & { template: TemplatesNames }) => {
+  const SelectedTemplate = TemplateMap[props.template];
+  return <SelectedTemplate {...props} />;
 };

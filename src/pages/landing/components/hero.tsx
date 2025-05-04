@@ -1,4 +1,4 @@
-import { Animation } from "./animation";
+import { Animation } from './animation';
 
 export function Gradients() {
   return (
@@ -29,11 +29,11 @@ export const Hero = () => {
                 </p>
                 {/* Title */}
                 <div className="mt-5 max-w-2xl relative flex flex-col justify-center items-center lg:flex-row">
-                  <div className={"hidden md:block lg:w-[14rem]"}>
+                  <div className={'hidden md:block lg:w-[14rem]'}>
                     <Animation />
                   </div>
                   <p className="block font-semibold text-gray-800 text-4xl md:text-5xl lg:text-6xl dark:text-gray-200 w-fit whitespace-nowrap text-center lg:text-left">
-                    <span className={""}>IEEE INSAT</span>
+                    <span className={''}>IEEE INSAT</span>
                     <br />
                     Student Branch
                   </p>
@@ -41,10 +41,9 @@ export const Hero = () => {
                 {/* End Title */}
                 <div className="mt-5 max-w-3xl">
                   <p className="text-lg text-gray-600 dark:text-gray-400">
-                    Welcome to IEEE INSAT Student Branch—where diversity meets
-                    growth! Here, everyone is welcome to learn, achieve, and
-                    evolve. Join us in cultivating a future where opportunities
-                    know no bounds.
+                    Welcome to IEEE INSAT Student Branch—where diversity meets growth! Here,
+                    everyone is welcome to learn, achieve, and evolve. Join us in cultivating a
+                    future where opportunities know no bounds.
                   </p>
                 </div>
               </div>

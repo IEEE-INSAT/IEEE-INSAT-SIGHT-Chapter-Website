@@ -12,20 +12,28 @@ jobs:
 
     steps:
       - name: 🚚 Get latest code
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
 
-      - name: Use Node.js 20.x
-        uses: actions/setup-node@v2-beta
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
         with:
-          node-version: "20.x"
+          version: 10
+
+      - name: Use Node.js 22.x
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+          cache: 'pnpm'
 
       - name: 🔨 Build Project
+        env:
+          CI: false
         run: |
-          npm install --legacy-peer-deps
-          CI=false npm run build
+          pnpm install
+          pnpm build
 
       - name: 📂 Deploy in ftp server
-        uses: SamKirkland/FTP-Deploy-Action@4.2.0
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ftp.smart-sfax.org
           username: ${{ secrets.ftp_username }}

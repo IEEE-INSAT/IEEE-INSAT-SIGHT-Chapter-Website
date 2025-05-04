@@ -1,5 +1,5 @@
-import { GoogleFormIframe } from "@/components/layout/googleFormIframe";
-import { isRouteErrorResponse, useRouteError } from "react-router-dom";
+import { GoogleFormIframe } from '@/components/layout/googleFormIframe';
+import { isRouteErrorResponse, useRouteError } from 'react-router-dom';
 
 const JoinUsPage = () => {
   return (

@@ -1,6 +1,6 @@
-import { isRouteErrorResponse, useRouteError } from "react-router-dom";
-import { Testimonials } from "./components/Testimonials";
-import { Benefits } from "./components/benefits";
+import { isRouteErrorResponse, useRouteError } from 'react-router-dom';
+import { Testimonials } from './components/Testimonials';
+import { Benefits } from './components/benefits';
 
 const MembershipPage = () => {
   return (

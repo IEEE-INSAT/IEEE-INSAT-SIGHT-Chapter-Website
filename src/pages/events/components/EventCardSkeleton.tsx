@@ -5,11 +5,8 @@ export const EventCardSkeleton = () => {
       <div className="grow">
         <div className="p-4 flex flex-col h-full sm:p-6">
           <div className="mb-3 flex gap-2">
-            {[1, 2].map((tag) => (
-              <p
-                key={tag}
-                className=" rounded-md text-xs font-medium bg-gray-800"
-              ></p>
+            {[1, 2].map(tag => (
+              <p key={tag} className=" rounded-md text-xs font-medium bg-gray-800"></p>
             ))}
           </div>
           <ul className="mt-5 space-y-3 animate-pulse">

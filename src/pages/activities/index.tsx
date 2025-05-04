@@ -1,9 +1,8 @@
-import { OUR_WORK_GROUP } from "../contants";
+import { OUR_WORK_GROUP } from '../contants';
 
 export const activitiesRoutes = {
-  path: "activities",
-  id: "Activities",
+  path: 'activities',
+  id: 'Activities',
   group: OUR_WORK_GROUP,
-  //   element: <ActivitiesPage />,
-  lazy: () => import("./page"),
+  lazy: () => import('./page'),
 };

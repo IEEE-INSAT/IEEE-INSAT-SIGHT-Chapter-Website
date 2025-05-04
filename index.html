@@ -1,35 +1,73 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/favicon.ico?v2" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>IEEE INSAT SB</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
-      rel="stylesheet"
-    />
-    <meta
-      name="description"
-      content="Welcome to IEEE INSAT Student Branch—where diversity meets growth! Here, everyone is welcome to learn, achieve, and evolve. Join us in cultivating a future where opportunities know no bounds."
-    />
-    <meta name="keywords" content="INSAT, IEEE, Students, Engineering" />
-    <meta property="og:title" content="IEEE INSAT SB" />
-    <meta
-      property="og:description"
-      content="Welcome to IEEE INSAT Student Branch—where diversity meets growth! Here, everyone is welcome to learn, achieve, and evolve. Join us in cultivating a future where opportunities know no bounds."
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://insat.ieee.tn" />
-    <meta
-      property="og:image"
-      content="https://res.cloudinary.com/dzgxf5tsm/image/upload/v1701545800/nxfc7xyb6qcmdo7picy6.png"
-    />
-    <script>
-      // It's used to prevent page load glitches.
-      const html = document.querySelector("html");
+
+<head>
+  <meta charset="UTF-8" />
+
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Theme Colors (Light and Dark Mode) -->
+  <meta name="theme-color" content="#003087" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#1e293b" media="(prefers-color-scheme: dark)" />
+
+  <title>IEEE INSAT SB</title>
+  <meta name="description"
+    content="Welcome to IEEE INSAT Student Branch—where diversity meets growth! Here, everyone is welcome to learn, achieve, and evolve. Join us in cultivating a future where opportunities know no bounds." />
+  <meta name="keywords" content="INSAT, IEEE, Students, Engineering, Technology, Student Branch" />
+  <meta name="author" content="IEEE INSAT Student Branch" />
+  <link rel="canonical" href="https://insat.ieee.tn/" />
+
+  <!-- Open Graph Tags (Facebook, LinkedIn, etc.) -->
+  <meta property="og:title" content="IEEE INSAT SB" />
+  <meta property="og:description"
+    content="Welcome to IEEE INSAT Student Branch—where diversity meets growth! Here, everyone is welcome to learn, achieve, and evolve. Join us in cultivating a future where opportunities know no bounds." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://insat.ieee.tn/" />
+  <meta property="og:image"
+    content="https://res.cloudinary.com/dl8kv2vlv/image/upload/v1746197506/final_logo_z9sknw.png" />
+  <meta property="og:image:alt" content="IEEE INSAT Student Branch Logo" />
+
+  <!-- Twitter Card Tags -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="IEEE INSAT SB" />
+  <meta name="twitter:description" content="Welcome to IEEE INSAT Student Branch—where diversity meets growth!" />
+  <meta name="twitter:image"
+    content="https://res.cloudinary.com/dl8kv2vlv/image/upload/v1746197506/final_logo_z9sknw.png" />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "IEEE INSAT Student Branch",
+        "url": "https://insat.ieee.tn",
+        "logo": "https://res.cloudinary.com/dl8kv2vlv/image/upload/v1746197506/final_logo_z9sknw.png",
+        "description": "IEEE INSAT Student Branch fosters learning, achievement, and evolution in engineering and technology.",
+        "sameAs": [
+          "https://www.linkedin.com/company/ieee-insat-student-branch/",
+          "https://www.instagram.com/ieee.insat.sb/"
+        ]
+      }
+    </script>
+
+  <!-- Preconnect for Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
+    rel="stylesheet" />
+
+  <!-- Theme Switching Script (Prevent Page Load Glitches) -->
+  <script>
+    // Apply theme based on localStorage or system preference to prevent flashes
+    (function () {
+      const html = document.documentElement;
       const isLightOrAuto =
         localStorage.getItem("hs_theme") === "light" ||
         (localStorage.getItem("hs_theme") === "auto" &&
@@ -39,19 +77,24 @@
         (localStorage.getItem("hs_theme") === "auto" &&
           window.matchMedia("(prefers-color-scheme: dark)").matches);
 
-      if (isDarkOrAuto && html.classList.contains("light"))
+      if (isDarkOrAuto && html.classList.contains("light")) {
         html.classList.remove("light");
-      else if (isLightOrAuto && html.classList.contains("dark"))
+      } else if (isLightOrAuto && html.classList.contains("dark")) {
         html.classList.remove("dark");
+      }
 
-      if (isLightOrAuto && !html.classList.contains("light"))
+      if (isLightOrAuto && !html.classList.contains("light")) {
         html.classList.add("light");
-      else if (isDarkOrAuto && !html.classList.contains("dark"))
+      } else if (isDarkOrAuto && !html.classList.contains("dark")) {
         html.classList.add("dark");
-    </script>
-  </head>
-  <body class="dark:bg-slate-900">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+      }
+    })();
+  </script>
+</head>
+
+<body class="dark:bg-slate-900">
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+
 </html>

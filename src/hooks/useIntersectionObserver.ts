@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from 'react';
 
 type State = {
   isIntersecting: boolean;
@@ -10,17 +10,14 @@ type UseIntersectionObserverOptions = {
   rootMargin?: string;
   threshold?: number | number[];
   freezeOnceVisible?: boolean;
-  onChange?: (
-    isIntersecting: boolean,
-    entry: IntersectionObserverEntry
-  ) => void;
+  onChange?: (isIntersecting: boolean, entry: IntersectionObserverEntry) => void;
   initialIsIntersecting?: boolean;
 };
 
 type IntersectionReturn = [
   (node?: Element | null) => void,
   boolean,
-  IntersectionObserverEntry | undefined
+  IntersectionObserverEntry | undefined,
 ] & {
   ref: (node?: Element | null) => void;
   isIntersecting: boolean;
@@ -30,7 +27,7 @@ type IntersectionReturn = [
 export function useIntersectionObserver({
   threshold = 0,
   root = null,
-  rootMargin = "0%",
+  rootMargin = '0%',
   freezeOnceVisible = false,
   initialIsIntersecting = false,
   onChange,
@@ -42,7 +39,7 @@ export function useIntersectionObserver({
     entry: undefined,
   }));
 
-  const callbackRef = useRef<UseIntersectionObserverOptions["onChange"]>(undefined);
+  const callbackRef = useRef<UseIntersectionObserverOptions['onChange']>(undefined);
 
   callbackRef.current = onChange;
 
@@ -53,7 +50,7 @@ export function useIntersectionObserver({
     if (!ref) return;
 
     // Ensure the browser supports the Intersection Observer API
-    if (!("IntersectionObserver" in window)) return;
+    if (!('IntersectionObserver' in window)) return;
 
     // Skip if frozen
     if (frozen) return;
@@ -66,12 +63,10 @@ export function useIntersectionObserver({
           ? observer.thresholds
           : [observer.thresholds];
 
-        entries.forEach((entry) => {
+        entries.forEach(entry => {
           const isIntersecting =
             entry.isIntersecting &&
-            thresholds.some(
-              (threshold) => entry.intersectionRatio >= threshold
-            );
+            thresholds.some(threshold => entry.intersectionRatio >= threshold);
 
           setState({ isIntersecting, entry });
 
@@ -85,7 +80,7 @@ export function useIntersectionObserver({
           }
         });
       },
-      { threshold, root, rootMargin }
+      { threshold, root, rootMargin },
     );
 
     observer.observe(ref);
@@ -121,11 +116,7 @@ export function useIntersectionObserver({
     }
   }, [ref, state.entry, freezeOnceVisible, frozen, initialIsIntersecting]);
 
-  const result = [
-    setRef,
-    !!state.isIntersecting,
-    state.entry,
-  ] as IntersectionReturn;
+  const result = [setRef, !!state.isIntersecting, state.entry] as IntersectionReturn;
 
   // Support object destructuring, by adding the specific values.
   result.ref = result[0];

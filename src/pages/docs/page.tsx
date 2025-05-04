@@ -1,9 +1,9 @@
-import { contentfulClient } from "@/utils/contentful";
-import { EVENT_CONTENT_TYPE_ID, EventSkeleton } from "./types";
+import { contentfulClient } from '@/utils/contentful';
+import { EVENT_CONTENT_TYPE_ID, EventSkeleton } from './types';
 
-import { isRouteErrorResponse, useRouteError } from "react-router-dom";
-import { ContentPageLayout } from "@/components/layout/contentPageLayout";
-import { ComingSoon } from "@/components/coming-soon";
+import { isRouteErrorResponse, useRouteError } from 'react-router-dom';
+import { ContentPageLayout } from '@/components/layout/contentPageLayout';
+import { ComingSoon } from '@/components/coming-soon';
 
 export const fetchEvents = async () => {
   return contentfulClient.getEntries<EventSkeleton>({

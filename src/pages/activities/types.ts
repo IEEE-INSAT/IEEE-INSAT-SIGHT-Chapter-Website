@@ -1,9 +1,9 @@
-import { Asset, UnresolvedLink } from "contentful";
+import { Asset, UnresolvedLink } from 'contentful';
 
-export const ACTIVITY_CONTENT_TYPE_ID = "activities";
-export const UPCOMING_CONTENT_TYPE_ID = "upcoming";
+export const ACTIVITY_CONTENT_TYPE_ID = 'activities';
+export const UPCOMING_CONTENT_TYPE_ID = 'upcoming';
 export type ActivitySkeleton = {
-  contentTypeId: "activities";
+  contentTypeId: 'activities';
   fields: ActivityFields;
 };
 
@@ -15,7 +15,7 @@ export interface ActivityFields {
   website: string;
   tags: string[];
   coverImage: Asset;
-  chapters: UnresolvedLink<"Entry">[];
+  chapters: UnresolvedLink<'Entry'>[];
 }
 
 export interface UpcomingFields {
@@ -23,10 +23,10 @@ export interface UpcomingFields {
   description: string;
   date: string;
   tags: string[];
-  chapters: UnresolvedLink<"Entry">[];
+  chapters: UnresolvedLink<'Entry'>[];
 }
 
 export type UpcomingSkeleton = {
-  contentTypeId: "upcoming";
+  contentTypeId: 'upcoming';
   fields: UpcomingFields;
 };

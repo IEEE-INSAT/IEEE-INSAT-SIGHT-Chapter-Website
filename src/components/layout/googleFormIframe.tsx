@@ -1,5 +1,5 @@
-import { AuroraBackground } from "@/components/AuroraBackground";
-import { PropsWithChildren } from "react";
+import { AuroraBackground } from '@/components/AuroraBackground';
+import { PropsWithChildren } from 'react';
 
 export const GoogleFormIframe = (props: PropsWithChildren<{ formUrl: string }>) => {
   return (

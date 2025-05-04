@@ -36,14 +36,8 @@ export function NodataIcon() {
           fill="#6d6daa"
           d="M150 107a43 43 0 100 86 43 43 0 000-86zm0 91a48 48 0 110-96 48 48 0 010 96"
         ></path>
-        <path
-          fill="#6d6daa"
-          d="M130 176a3 3 0 01-2-4l40-47a3 3 0 014 3l-40 47-2 1"
-        ></path>
-        <path
-          fill="#6d6daa"
-          d="M170 176l-2-1-40-47a3 3 0 014-3l40 47a3 3 0 01-2 4"
-        ></path>
+        <path fill="#6d6daa" d="M130 176a3 3 0 01-2-4l40-47a3 3 0 014 3l-40 47-2 1"></path>
+        <path fill="#6d6daa" d="M170 176l-2-1-40-47a3 3 0 014-3l40 47a3 3 0 01-2 4"></path>
       </svg>
     </div>
   );

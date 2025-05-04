@@ -1,7 +1,7 @@
-import { Asset } from "contentful";
+import { Asset } from 'contentful';
 
 export interface ChaptersSkeleton {
-  contentTypeId: "chapters";
+  contentTypeId: 'chapters';
   fields: ChapterFields;
 }
 

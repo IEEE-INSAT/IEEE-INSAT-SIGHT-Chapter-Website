@@ -1,6 +1,6 @@
-import { m } from "framer-motion";
-import { PropsWithChildren } from "react";
-import { useLocation } from "react-router-dom";
+import { m } from 'framer-motion';
+import { PropsWithChildren } from 'react';
+import { useLocation } from 'react-router-dom';
 
 export const AnimateTransition = (props: PropsWithChildren) => {
   const { pathname } = useLocation();
@@ -11,8 +11,8 @@ export const AnimateTransition = (props: PropsWithChildren) => {
       animate="in"
       variants={pageVariants}
       transition={{
-        type: "tween",
-        ease: "linear",
+        type: 'tween',
+        ease: 'linear',
         duration: 0.5,
       }}
     >

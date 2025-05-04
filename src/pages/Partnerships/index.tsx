@@ -1,8 +1,8 @@
-import { CONTACT_GROUP } from "../contants";
+import { CONTACT_GROUP } from '../contants';
 
 export const partnershipRoute = {
-  path: "partnerships",
-  id: "Partner With Us",
+  path: 'partnerships',
+  id: 'Partner With Us',
   group: CONTACT_GROUP,
-  lazy: () => import("./page"),
+  lazy: () => import('./page'),
 };

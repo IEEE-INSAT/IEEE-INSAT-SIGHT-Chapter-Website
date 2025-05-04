@@ -1,11 +1,11 @@
-import { AuroraBackground } from "@/components/AuroraBackground";
-import { PropsWithChildren } from "react";
+import { AuroraBackground } from '@/components/AuroraBackground';
+import { PropsWithChildren } from 'react';
 
 export const ContentPageLayout = (
   props: PropsWithChildren<{
     title: string;
     description: string;
-  }>
+  }>,
 ) => {
   return (
     <div className="max-w-[75rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-14 mx-auto">
@@ -16,9 +16,7 @@ export const ContentPageLayout = (
         <h2 className=" font-bold md:leading-tight dark:text-white text-3xl md:text-6xl  text-center">
           {props.title}
         </h2>
-        <p className="mt-1 text-gray-600 dark:text-gray-400">
-          {props.description}
-        </p>
+        <p className="mt-1 text-gray-600 dark:text-gray-400">{props.description}</p>
       </div>
       <div className="w-full">{props.children}</div>
     </div>

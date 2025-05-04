@@ -1,5 +1,5 @@
-import { cn } from "@/utils/cn";
-import { HTMLProps, ReactNode } from "react";
+import { cn } from '@/utils/cn';
+import { HTMLProps, ReactNode } from 'react';
 
 interface AuroraBackgroundProps extends HTMLProps<HTMLDivElement> {
   children: ReactNode;
@@ -16,14 +16,13 @@ export const AuroraBackground = ({
     <main>
       <div
         className={cn(
-          "relative flex flex-col  h-[60vh] items-center justify-center  text-slate-950 transition-bg",
-          className
+          'relative flex flex-col  h-[60vh] items-center justify-center  text-slate-950 transition-bg',
+          className,
         )}
         {...props}
       >
         <div className="absolute inset-0 overflow-hidden">
           <div
-            //   I'm sorry but this is what peak developer performance looks like // trigger warning
             className={cn(
               `
             [--white-gradient:repeating-linear-gradient(100deg,var(--white)_0%,var(--white)_7%,var(--transparent)_10%,var(--transparent)_12%,var(--white)_16%)]
@@ -43,7 +42,7 @@ export const AuroraBackground = ({
 
               showRadialGradient &&
                 `[mask-image:radial-gradient(ellipse_at_100%_0%,black_10%,var(--transparent)_70%)]`,
-              "max-sm:after:animate-none motion-reduce:after:animate-none will-change-auto"
+              'max-sm:after:animate-none motion-reduce:after:animate-none will-change-auto',
             )}
           ></div>
         </div>

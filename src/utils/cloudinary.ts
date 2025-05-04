@@ -1,7 +1,7 @@
-import { Cloudinary } from "@cloudinary/url-gen";
+import { Cloudinary } from '@cloudinary/url-gen';
 
 export const cld = new Cloudinary({
   cloud: {
-    cloudName: "dzgxf5tsm",
+    cloudName: 'dzgxf5tsm',
   },
 });

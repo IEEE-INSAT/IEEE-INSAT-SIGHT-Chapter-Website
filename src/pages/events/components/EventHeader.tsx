@@ -1,7 +1,7 @@
-import { Link } from "react-router-dom";
-import { EventFields } from "../types";
-import { PropsWithChildren } from "react";
-import { getContentfulImageUrl } from "@/utils/contentful";
+import { Link } from 'react-router-dom';
+import { EventFields } from '../types';
+import { PropsWithChildren } from 'react';
+import { getContentfulImageUrl } from '@/utils/contentful';
 
 export const EventHeader = (props: { event: EventFields }) => {
   return (
@@ -16,7 +16,7 @@ export const EventHeader = (props: { event: EventFields }) => {
         <img
           src={getContentfulImageUrl(
             props.event.backgroundImage.fields.file?.url as string,
-            "webp"
+            'webp',
           )}
           alt={props.event.backgroundImage.fields.title as string}
           className="bg h-[60vh] object-cover w-full opacity-55 dark:opacity-100"
@@ -28,9 +28,9 @@ export const EventHeader = (props: { event: EventFields }) => {
           <img
             src={getContentfulImageUrl(
               props.event.logo.fields.file?.url as string,
-              "webp",
+              'webp',
               600,
-              600
+              600,
             )}
             alt={props.event.logo.fields.title as string}
             className="aspect-square w-48 object-cover"
@@ -49,7 +49,7 @@ export const EventHeader = (props: { event: EventFields }) => {
             </p>
             <div className="flex items-center justify-between gap-x-1">
               <div className="space-x-2">
-                {props.event.tags.map((tag) => (
+                {props.event.tags.map(tag => (
                   <p
                     key={tag}
                     className="m-0.5 inline-flex items-center gap-1.5 py-2 px-3 rounded-full text-sm bg-gray-100 text-gray-800 hover:bg-gray-200 dark:bg-gray-800 dark:hover:bg-gray-700 dark:text-gray-200 dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"

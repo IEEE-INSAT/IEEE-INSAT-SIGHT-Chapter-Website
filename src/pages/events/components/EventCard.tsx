@@ -1,8 +1,8 @@
-import { EventFields } from "../types";
+import { EventFields } from '../types';
 
-import { documentToPlainTextString } from "@contentful/rich-text-plain-text-renderer";
-import { Link } from "react-router-dom";
-import { getContentfulImageUrl } from "@/utils/contentful";
+import { documentToPlainTextString } from '@contentful/rich-text-plain-text-renderer';
+import { Link } from 'react-router-dom';
+import { getContentfulImageUrl } from '@/utils/contentful';
 
 export const EventCard = (props: { event: EventFields; id: string }) => {
   return (
@@ -21,9 +21,9 @@ export const EventCard = (props: { event: EventFields; id: string }) => {
         <img
           src={getContentfulImageUrl(
             props.event.coverImage.fields.file?.url as string,
-            "webp",
+            'webp',
             400,
-            400
+            400,
           )}
           alt={props.event.coverImage.fields.title as string}
           className="size-full absolute top-0 start-0 object-cover"
@@ -32,7 +32,7 @@ export const EventCard = (props: { event: EventFields; id: string }) => {
       <div className="max-w-full">
         <div className="p-4 flex flex-col h-full sm:p-6 w-full">
           <div className="mb-3 hidden sm:flex gap-2 w-full flex-wrap">
-            {props.event.tags.slice(0, 5).map((tag) => (
+            {props.event.tags.slice(0, 5).map(tag => (
               <p
                 key={tag}
                 className="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-md text-xs font-medium bg-white text-gray-800 dark:bg-gray-800 dark:text-gray-200"

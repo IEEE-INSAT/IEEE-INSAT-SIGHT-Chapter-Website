@@ -1,4 +1,4 @@
-import { PropsWithChildren } from "react";
+import { PropsWithChildren } from 'react';
 
 export const EventPageLayout = (props: PropsWithChildren) => {
   return (

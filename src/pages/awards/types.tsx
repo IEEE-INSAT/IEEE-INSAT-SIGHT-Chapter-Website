@@ -1,9 +1,9 @@
-import { Asset } from "contentful";
+import { Asset } from 'contentful';
 
-export const AWARD_CONTENT_TYPE_ID = "awards";
+export const AWARD_CONTENT_TYPE_ID = 'awards';
 
 export type AwardSkeleton = {
-  contentTypeId: "awards";
+  contentTypeId: 'awards';
   fields: AwardFields;
 };
 
@@ -18,9 +18,9 @@ export interface OtherAwards {
   list: string[];
 }
 
-export const OTHER_AWARDS_CONTENT_TYPE_ID = "otherAwards";
+export const OTHER_AWARDS_CONTENT_TYPE_ID = 'otherAwards';
 
 export interface OtherAwardsSkeleton {
-  contentTypeId: "otherAwards";
+  contentTypeId: 'otherAwards';
   fields: OtherAwards;
 }

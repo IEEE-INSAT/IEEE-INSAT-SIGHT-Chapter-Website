@@ -1,5 +1,5 @@
-import { AuroraBackground } from "@/components/AuroraBackground";
-import { PropsWithChildren } from "react";
+import { AuroraBackground } from '@/components/AuroraBackground';
+import { PropsWithChildren } from 'react';
 
 export const EventGridLayout = (props: PropsWithChildren) => (
   <div className="max-w-[75rem] px-10 py-10 sm:px-6 lg:px-8 lg:py-14 mx-auto">
@@ -11,8 +11,8 @@ export const EventGridLayout = (props: PropsWithChildren) => (
         Our Main Events
       </h2>
       <p className="mt-1 text-gray-600 dark:text-gray-400">
-        Discover Our Signature Annual Events: Celebrating Innovation and
-        Tradition with IEEE INSAT Student Branch
+        Discover Our Signature Annual Events: Celebrating Innovation and Tradition with IEEE INSAT
+        Student Branch
       </p>
     </div>
     <div className="grid lg:grid-cols-2 gap-12"> {props.children} </div>

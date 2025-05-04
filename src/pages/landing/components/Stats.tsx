@@ -15,9 +15,7 @@ const Numbers = () => {
             <h2 className="text-lg sm:text-xl font-semibold text-gray-800 dark:text-gray-200">
               Members
             </h2>
-            <p className="mt-2 sm:mt-3 text-4xl sm:text-6xl font-bold text-blue-600">
-              530+
-            </p>
+            <p className="mt-2 sm:mt-3 text-4xl sm:text-6xl font-bold text-blue-600">530+</p>
             <p className="mt-1 text-gray-500">as of November 2023</p>
           </div>
           {/* End Stats */}
@@ -26,9 +24,7 @@ const Numbers = () => {
             <h2 className="text-lg sm:text-xl font-semibold text-gray-800 dark:text-gray-200">
               Technical Events
             </h2>
-            <p className="mt-2 sm:mt-3 text-4xl sm:text-6xl font-bold text-blue-600">
-              100+
-            </p>
+            <p className="mt-2 sm:mt-3 text-4xl sm:text-6xl font-bold text-blue-600">100+</p>
             <p className="mt-1 text-gray-500">just this year</p>
           </div>
           {/* End Stats */}
@@ -37,9 +33,7 @@ const Numbers = () => {
             <h2 className="text-lg sm:text-xl font-semibold text-gray-800 dark:text-gray-200">
               Non-Technical Events
             </h2>
-            <p className="mt-2 sm:mt-3 text-4xl sm:text-6xl font-bold text-blue-600">
-              10+
-            </p>
+            <p className="mt-2 sm:mt-3 text-4xl sm:text-6xl font-bold text-blue-600">10+</p>
             <p className="mt-1 text-gray-500">this year alone</p>
           </div>
           {/* End Stats */}

@@ -1,5 +1,5 @@
-import { HSThemeSwitch } from "preline/preline";
-import { FC, useEffect } from "react";
+import { HSThemeSwitch } from 'preline/preline';
+import { FC, useEffect } from 'react';
 
 export const DarkModeSwitch: FC = () => {
   useEffect(() => {

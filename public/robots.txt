@@ -1,3 +1,6 @@
-# https://www.robotstxt.org/robotstxt.html
 User-agent: *
-Disallow:
+Allow: /
+Disallow: /tools/email
+Disallow: /admin/*
+Sitemap: https://insat.ieee.tn/sitemap.xml
+Host: insat.ieee.tn

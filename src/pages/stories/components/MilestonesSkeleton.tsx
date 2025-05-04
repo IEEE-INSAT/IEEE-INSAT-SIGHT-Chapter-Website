@@ -13,7 +13,7 @@ export const StickyScrollSkeleton = () => (
 
     <div
       className={
-        "hidden lg:block h-64 w-[30rem] rounded-md sticky top-[calc(50%-7.5rem)] overflow-hidden bg-slate-600"
+        'hidden lg:block h-64 w-[30rem] rounded-md sticky top-[calc(50%-7.5rem)] overflow-hidden bg-slate-600'
       }
     ></div>
   </div>

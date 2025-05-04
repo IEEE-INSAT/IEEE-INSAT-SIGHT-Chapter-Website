@@ -1,13 +1,13 @@
 /* eslint-disable no-console, no-useless-escape*/
 
-import React from "react";
-import ReactDOM from "react-dom/client";
-import "./index.css";
-import { Router } from "./router.tsx";
-ReactDOM.createRoot(document.getElementById("root")!).render(
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import './index.css';
+import { Router } from './router.tsx';
+ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <Router />
-  </React.StrictMode>
+  </React.StrictMode>,
 );
 
 console.log(`
@@ -23,15 +23,11 @@ console.log(`
 `);
 console.log(
   "%cDeveloped with 💖 by Mahdi Chaari, IEEE INSAT SB's Chair 2023/2024",
-  "font-weight: bold; font-size: 18px;"
+  'font-weight: bold; font-size: 18px;',
 );
 
-console.log("Email: mahdi.chaari@ieee.org");
-console.log(
-  "%cLinkedIn profile",
-  "",
-  "https://www.linkedin.com/in/mahdi-chaari-5195421b9/"
-);
+console.log('Email: mahdi.chaari@ieee.org');
+console.log('%cLinkedIn profile', '', 'https://www.linkedin.com/in/mahdi-chaari-5195421b9/');
 
 console.log(`
                                                                            
@@ -55,12 +51,8 @@ console.log(`
 
 console.log(
   "%cMaintained with care by Raed Addala, IEEE INSAT SB's Webmaster 2024/2025",
-  "font-weight: bold; font-size: 18px;"
+  'font-weight: bold; font-size: 18px;',
 );
 
-console.log("Email: addala.raed@gmail.com");
-console.log(
-  "%cLinkedIn profile",
-  "",
-  "https://www.linkedin.com/in/raed-addala-498b69191/"
-);
+console.log('Email: addala.raed@gmail.com');
+console.log('%cLinkedIn profile', '', 'https://www.linkedin.com/in/raed-addala-498b69191/');

@@ -10,11 +10,7 @@ export const Benefits = () => (
               Fully customizable rules to match your unique needs
             </h2>
             {/* Tab Navs */}
-            <nav
-              className="grid gap-4 mt-5 md:mt-10"
-              aria-label="Tabs"
-              role="tablist"
-            >
+            <nav className="grid gap-4 mt-5 md:mt-10" aria-label="Tabs" role="tablist">
               <button
                 type="button"
                 className="hs-tab-active:bg-white hs-tab-active:shadow-md hs-tab-active:hover:border-transparent text-start hover:bg-gray-200 p-4 md:p-5 rounded-xl dark:hs-tab-active:bg-slate-900 dark:hover:bg-gray-700 active"
@@ -47,8 +43,8 @@ export const Benefits = () => (
                       Advanced tools
                     </span>
                     <span className="block mt-1 text-gray-800 dark:hs-tab-active:text-gray-200 dark:text-gray-200">
-                      Use Preline thoroughly thought and automated libraries to
-                      manage your businesses.
+                      Use Preline thoroughly thought and automated libraries to manage your
+                      businesses.
                     </span>
                   </span>
                 </span>
@@ -82,8 +78,7 @@ export const Benefits = () => (
                       Smart dashboards
                     </span>
                     <span className="block mt-1 text-gray-800 dark:hs-tab-active:text-gray-200 dark:text-gray-200">
-                      Quickly Preline sample components, copy-paste codes, and
-                      start right off.
+                      Quickly Preline sample components, copy-paste codes, and start right off.
                     </span>
                   </span>
                 </span>
@@ -120,8 +115,7 @@ export const Benefits = () => (
                       Powerful features
                     </span>
                     <span className="block mt-1 text-gray-800 dark:hs-tab-active:text-gray-200 dark:text-gray-200">
-                      Reduce time and effort on building modern look design with
-                      Preline only.
+                      Reduce time and effort on building modern look design with Preline only.
                     </span>
                   </span>
                 </span>
@@ -134,11 +128,7 @@ export const Benefits = () => (
             <div className="relative">
               {/* Tab Content */}
               <div>
-                <div
-                  id="tabs-with-card-1"
-                  role="tabpanel"
-                  aria-labelledby="tabs-with-card-item-1"
-                >
+                <div id="tabs-with-card-1" role="tabpanel" aria-labelledby="tabs-with-card-item-1">
                   <img
                     className="shadow-xl shadow-gray-200 rounded-xl dark:shadow-gray-900/[.2]"
                     src="https://images.unsplash.com/photo-1605629921711-2f6b00c6bbf4?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=987&h=1220&q=80"

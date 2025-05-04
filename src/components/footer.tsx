@@ -1,8 +1,8 @@
-import { Link, LinkProps } from "react-router-dom";
-import { Logo } from "./header";
-import { AdvancedImage } from "@cloudinary/react";
-import { cld } from "@/utils/cloudinary";
-import { LinkedInIcon } from "./Icons";
+import { Link, LinkProps } from 'react-router-dom';
+import { Logo } from './header';
+import { AdvancedImage } from '@cloudinary/react';
+import { cld } from '@/utils/cloudinary';
+import { LinkedInIcon } from './Icons';
 
 const FooterLink = (props: LinkProps) => {
   return (
@@ -20,7 +20,7 @@ const Footer = () => {
         {/* ========== FOOTER ========== */}
         <div className="w-full absolute bottom-0 left-0 -z-10">
           <AdvancedImage
-            cldImg={cld.image("iqndkhradoei8xijlfbz").format("webp")}
+            cldImg={cld.image('iqndkhradoei8xijlfbz').format('webp')}
             className="min-h-96 bg-cover "
           />
         </div>
@@ -47,31 +47,9 @@ const Footer = () => {
                 <p>
                   <FooterLink to="/awards">Awards</FooterLink>
                 </p>
-                {/* <div>
-                  <FooterLink
-                    className="inline-flex gap-x-2 text-gray-400 hover:text-gray-200"
-                    // to="/membership"
-                  >
-                    Membership
-                  </p>
-                  <span className="inline ms-1 text-xs bg-violet-800 text-white py-1 px-2 rounded-lg text-nowrap">
-                    Coming soon
-                  </span>
-                </div> */}
                 <p>
                   <FooterLink to="/units">Subunits</FooterLink>
                 </p>
-                {/* <div>
-                  <p
-                    className="inline-flex gap-x-2 text-gray-400 hover:text-gray-200"
-                    // to="/membership"
-                  >
-                    Chapters
-                  </p>
-                  <span className="inline ms-1 text-xs bg-violet-800 text-white py-1 px-2 rounded-lg text-nowrap">
-                    Coming soon
-                  </span>
-                </div> */}
               </div>
             </div>
             {/* End Col */}
@@ -93,11 +71,11 @@ const Footer = () => {
             <div className="col-span-2 h-full">
               <div className="mt-4 gap-3 h-full mb-6">
                 <AdvancedImage
-                  cldImg={cld.image("xnn2ciskjeya2vtez9ox").format("webp")}
+                  cldImg={cld.image('xnn2ciskjeya2vtez9ox').format('webp')}
                   className="w-3/5 mb-3"
                 />
                 <AdvancedImage
-                  cldImg={cld.image("eplzy7dmh0c0y6n2tbzb")}
+                  cldImg={cld.image('eplzy7dmh0c0y6n2tbzb')}
                   className="dark:mix-blend-overlay"
                 />
               </div>
@@ -114,7 +92,7 @@ const Footer = () => {
                   className="font-bold"
                 >
                   Developed with 💖
-                </a>{" "}
+                </a>{' '}
                 | © IEEE INSAT SB | 2024 All rights reserved
               </p>
             </div>
@@ -191,9 +169,9 @@ const InstagramIcon = () => {
       <g id="surface1">
         <path
           style={{
-            stroke: "none",
-            fillRule: "nonzero",
-            fill: "rgb(100%,100%,100%)",
+            stroke: 'none',
+            fillRule: 'nonzero',
+            fill: 'rgb(100%,100%,100%)',
             fillOpacity: 1,
           }}
           d="M 8 1.441406 C 10.136719 1.441406 10.390625 1.449219 11.234375 1.488281 C 13.402344 1.585938 14.414062 2.617188 14.511719 4.769531 C 14.550781 5.613281 14.558594 5.863281 14.558594 8 C 14.558594 10.136719 14.550781 10.390625 14.511719 11.234375 C 14.414062 13.382812 13.402344 14.414062 11.234375 14.511719 C 10.390625 14.550781 10.136719 14.558594 8 14.558594 C 5.863281 14.558594 5.609375 14.550781 4.765625 14.511719 C 2.59375 14.414062 1.585938 13.378906 1.488281 11.234375 C 1.449219 10.390625 1.441406 10.136719 1.441406 8 C 1.441406 5.863281 1.449219 5.613281 1.488281 4.765625 C 1.585938 2.617188 2.597656 1.585938 4.765625 1.488281 C 5.613281 1.449219 5.863281 1.441406 8 1.441406 Z M 8 0 C 5.828125 0 5.554688 0.0078125 4.703125 0.046875 C 1.796875 0.179688 0.183594 1.792969 0.046875 4.703125 C 0.0078125 5.554688 0 5.828125 0 8 C 0 10.171875 0.0078125 10.445312 0.046875 11.296875 C 0.179688 14.203125 1.792969 15.820312 4.703125 15.953125 C 5.554688 15.992188 5.828125 16 8 16 C 10.171875 16 10.445312 15.992188 11.296875 15.953125 C 14.203125 15.820312 15.820312 14.207031 15.953125 11.296875 C 15.992188 10.445312 16 10.171875 16 8 C 16 5.828125 15.992188 5.554688 15.953125 4.703125 C 15.820312 1.800781 14.207031 0.183594 11.300781 0.046875 C 10.445312 0.0078125 10.171875 0 8 0 Z M 8 3.890625 C 5.730469 3.890625 3.890625 5.730469 3.890625 8 C 3.890625 10.269531 5.730469 12.109375 8 12.109375 C 10.269531 12.109375 12.109375 10.269531 12.109375 8 C 12.109375 5.730469 10.269531 3.890625 8 3.890625 Z M 8 10.667969 C 6.527344 10.667969 5.332031 9.472656 5.332031 8 C 5.332031 6.527344 6.527344 5.332031 8 5.332031 C 9.472656 5.332031 10.667969 6.527344 10.667969 8 C 10.667969 9.472656 9.472656 10.667969 8 10.667969 Z M 12.269531 2.769531 C 11.738281 2.769531 11.308594 3.199219 11.308594 3.730469 C 11.308594 4.261719 11.738281 4.691406 12.269531 4.691406 C 12.800781 4.691406 13.230469 4.261719 13.230469 3.730469 C 13.230469 3.199219 12.800781 2.769531 12.269531 2.769531 Z M 12.269531 2.769531 "

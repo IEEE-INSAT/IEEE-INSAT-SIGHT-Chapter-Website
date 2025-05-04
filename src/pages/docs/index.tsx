@@ -1,22 +1,22 @@
-import { Outlet } from "react-router-dom";
-import { ABOUT_GROUP } from "../contants";
+import { Outlet } from 'react-router-dom';
+import { ABOUT_GROUP } from '../contants';
 
 export const docsRoute = {
-  path: "/docs",
+  path: '/docs',
   group: ABOUT_GROUP,
-  id: "Docs",
+  id: 'Docs',
   element: <Outlet />,
   children: [
     {
-      id: "DocsIndex",
+      id: 'DocsIndex',
       index: true,
-      lazy: () => import("./page"),
+      lazy: () => import('./page'),
     },
 
     {
-      id: "Doc",
-      path: ":id",
-      lazy: () => import("./doc"),
+      id: 'Doc',
+      path: ':id',
+      lazy: () => import('./doc'),
     },
   ],
 };

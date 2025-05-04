@@ -1,11 +1,11 @@
-import { contentfulClient, getContentfulImageUrl } from "@/utils/contentful";
+import { contentfulClient, getContentfulImageUrl } from '@/utils/contentful';
 import {
   TESTIMONIALS_CONTENT_TYPE_ID,
   TestimonialsFields,
   TestimonialsSkeleton,
-} from "../../stories/types";
-import { useInfiniteQuery } from "@tanstack/react-query";
-import { useIntersectionObserver } from "@/hooks/useIntersectionObserver";
+} from '../../stories/types';
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { useIntersectionObserver } from '@/hooks/useIntersectionObserver';
 
 const fetchTestimonials = async ({ pageParam }: { pageParam: number }) => {
   const limit = 10;
@@ -14,7 +14,7 @@ const fetchTestimonials = async ({ pageParam }: { pageParam: number }) => {
     content_type: TESTIMONIALS_CONTENT_TYPE_ID,
     // eslint-disable-next-line @typescript-eslint/ban-ts-comment
     // @ts-expect-error
-    order: "-sys.createdAt",
+    order: '-sys.createdAt',
     limit: limit,
     skip: skip,
   });
@@ -22,14 +22,13 @@ const fetchTestimonials = async ({ pageParam }: { pageParam: number }) => {
 
 export const Testimonials = () => {
   const { data, error, fetchNextPage, isFetchingNextPage } = useInfiniteQuery({
-    queryKey: ["testimonials"],
+    queryKey: ['testimonials'],
     queryFn: fetchTestimonials,
     initialPageParam: 1,
-    getNextPageParam: (lastPage, pages) =>
-      lastPage.total <= 0 ? undefined : pages.length + 1,
+    getNextPageParam: (lastPage, pages) => (lastPage.total <= 0 ? undefined : pages.length + 1),
   });
   const { ref } = useIntersectionObserver({
-    onChange: (isIntersecting) => {
+    onChange: isIntersecting => {
       if (isIntersecting && !isFetchingNextPage) {
         fetchNextPage();
       }
@@ -48,19 +47,15 @@ export const Testimonials = () => {
       {/* End Title */}
       {/* Grid */}
       {error && (
-        <div
-          className="bg-red-500 text-sm text-white rounded-lg p-4 w-full my-3"
-          role="alert"
-        >
-          <span className="font-bold">Error</span> We're sorry, an internal
-          error has occured
+        <div className="bg-red-500 text-sm text-white rounded-lg p-4 w-full my-3" role="alert">
+          <span className="font-bold">Error</span> We're sorry, an internal error has occured
         </div>
       )}
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {/* Card */}
         {data &&
           !error &&
-          data?.pages.map((page) =>
+          data?.pages.map(page =>
             page.items.map((item, index) => (
               <div className="flex h-auto relative" key={index}>
                 <div className="absolute -z-10 inset-0 left-1/2 -translate-x-1/2 h-full w-[110%] bg-gradient-to-r from-indigo-500 to-purple-500 transform scale-[0.80] bg-red-500 rounded-full blur-xl" />
@@ -78,11 +73,10 @@ export const Testimonials = () => {
                           <img
                             className="size-8 rounded-full sm:h-[2.875rem] sm:w-[2.875rem]"
                             src={getContentfulImageUrl(
-                              (item.fields as TestimonialsFields).photo.fields
-                                .file?.url as string,
-                              "webp",
+                              (item.fields as TestimonialsFields).photo.fields.file?.url as string,
+                              'webp',
                               100,
-                              100
+                              100,
                             )}
                           />
                         }
@@ -99,7 +93,7 @@ export const Testimonials = () => {
                   </div>
                 </div>
               </div>
-            ))
+            )),
           )}
         <div ref={ref} className="h-1 w-0" />
       </div>

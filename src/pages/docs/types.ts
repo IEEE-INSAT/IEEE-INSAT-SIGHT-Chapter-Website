@@ -1,9 +1,9 @@
-import { Asset, EntryFields } from "contentful";
+import { Asset, EntryFields } from 'contentful';
 
-export const EVENT_CONTENT_TYPE_ID = "events";
+export const EVENT_CONTENT_TYPE_ID = 'events';
 
 export type EventSkeleton = {
-  contentTypeId: "events";
+  contentTypeId: 'events';
   fields: EventFields;
 };
 

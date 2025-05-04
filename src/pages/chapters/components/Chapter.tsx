@@ -1,13 +1,13 @@
-import { TeamFields } from "@/pages/landing/types";
-import { ChapterFields } from "../types";
-import { getContentfulImageUrl } from "@/utils/contentful";
-import { TeamMember } from "@/pages/landing/components/Team";
+import { TeamFields } from '@/pages/landing/types';
+import { ChapterFields } from '../types';
+import { getContentfulImageUrl } from '@/utils/contentful';
+import { TeamMember } from '@/pages/landing/components/Team';
 import {
   FacebookIcon,
   IconWrapper,
   InstagramIcon,
   WebsiteIcon,
-} from "@/pages/events/components/EventHeader";
+} from '@/pages/events/components/EventHeader';
 const ChapterHeader = (props: { chapter: ChapterFields }) => {
   return (
     <>
@@ -46,9 +46,9 @@ const ChapterHeader = (props: { chapter: ChapterFields }) => {
           <img
             src={getContentfulImageUrl(
               props.chapter.logo.fields.file?.url as string,
-              "webp",
+              'webp',
               600,
-              600
+              600,
             )}
             alt={props.chapter.logo.fields.title as string}
             className="aspect-square w-48 object-cover rounded-full"
@@ -59,10 +59,7 @@ const ChapterHeader = (props: { chapter: ChapterFields }) => {
   );
 };
 
-export const Chapter = (props: {
-  chpater: ChapterFields;
-  team: TeamFields[];
-}) => {
+export const Chapter = (props: { chpater: ChapterFields; team: TeamFields[] }) => {
   return (
     <div>
       <div className="dark:text-white">
@@ -72,7 +69,7 @@ export const Chapter = (props: {
         Executive Committee
       </div>
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-8 md:gap-12">
-        {props.team.map((teamMember) => (
+        {props.team.map(teamMember => (
           <TeamMember member={teamMember} />
         ))}
       </div>
