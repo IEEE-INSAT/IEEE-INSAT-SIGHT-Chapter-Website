@@ -55,4 +55,4 @@ console.log(
 );
 
 console.log('Email: addala.raed@gmail.com');
-console.log('%cLinkedIn profile', '', 'https://www.linkedin.com/in/raed-addala-498b69191/');
+console.log('%cLinkedIn profile', '', 'www.linkedin.com/in/addalaraed');

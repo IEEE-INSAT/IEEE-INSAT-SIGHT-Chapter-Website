@@ -1,4 +1,4 @@
-import { m } from 'framer-motion';
+import { m } from 'motion/react';
 import { PropsWithChildren } from 'react';
 import { useLocation } from 'react-router-dom';
 

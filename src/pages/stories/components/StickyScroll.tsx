@@ -1,6 +1,6 @@
 import { ReactNode, useEffect, useMemo, useRef, useState } from 'react';
-import { AnimatePresence } from 'framer-motion';
-import { m } from 'framer-motion';
+import { AnimatePresence } from 'motion/react';
+import { m } from 'motion/react';
 import { cn } from '@/utils/cn';
 
 export const StickyScroll = ({
@@ -143,7 +143,7 @@ export const StickyScroll = ({
               },
             }}
             transition={{
-              type: 'just',
+              type: 'tween',
               ease: 'linear',
               duration: 0.2,
             }}

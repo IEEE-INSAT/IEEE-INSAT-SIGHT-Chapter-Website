@@ -1,6 +1,6 @@
 'use client';
 import React, { useEffect, useRef, useState } from 'react';
-import { m, useTransform, useScroll, useSpring } from 'framer-motion';
+import { m, useTransform, useScroll, useSpring } from 'motion/react';
 import { cn } from '@/utils/cn';
 
 export const TracingBeam = ({
