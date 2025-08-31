@@ -87,11 +87,11 @@ export default function Masonry() {
               'Check out our activities and events. Stay tuned for more updates!',
               '/activities',
             ],
-            [
-              'Partnerships',
-              'Interested in partering with us? Check out our partners!',
-              '/partnerships',
-            ],
+            // [
+            //   'Partnerships',
+            //   'Interested in partering with us? Check out our partners!',
+            //   '/partnerships',
+            // ],
             [
               'Documentation',
               'Check out the various documents and manual to excell in your journey with us!',

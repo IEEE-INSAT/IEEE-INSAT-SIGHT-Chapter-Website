@@ -5,7 +5,7 @@ import { App } from './App';
 import { storiesRoutes } from './pages/stories';
 import { awardsRoute } from './pages/awards';
 import { activitiesRoutes } from './pages/activities';
-import { partnershipRoute } from './pages/Partnerships';
+// import { partnershipRoute } from './pages/Partnerships';
 import { docsRoute } from './pages/docs';
 import { whoAreWeRoute } from './pages/whoAreWe';
 import { subunits } from './pages/chapters';
@@ -34,7 +34,7 @@ export const routes: RouteObjectWithGroup[] = [
       activitiesRoutes,
       docsRoute,
 
-      partnershipRoute,
+      // partnershipRoute,
       toolsRoute,
 
       joinUsRoute,

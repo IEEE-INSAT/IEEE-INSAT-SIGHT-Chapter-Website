@@ -62,9 +62,9 @@ const Footer = () => {
                 <p>
                   <FooterLink to="/activities">Activities</FooterLink>
                 </p>
-                <p>
+                {/* <p>
                   <FooterLink to="/partnerships">Partner With Us</FooterLink>
-                </p>
+                </p> */}
               </div>
             </div>
             {/* End Col */}
@@ -75,6 +75,7 @@ const Footer = () => {
                   className="w-3/5 mb-3"
                 />
                 <AdvancedImage
+                
                   cldImg={cld.image('eplzy7dmh0c0y6n2tbzb')}
                   className="dark:mix-blend-overlay"
                 />
@@ -93,7 +94,7 @@ const Footer = () => {
                 >
                   Developed with 💖
                 </a>{' '}
-                | © IEEE INSAT SB | 2024 All rights reserved
+                | © IEEE INSAT SB | 2025 All rights reserved
               </p>
             </div>
             {/* End Col */}

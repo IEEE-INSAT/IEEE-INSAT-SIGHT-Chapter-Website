@@ -56,3 +56,11 @@ console.log(
 
 console.log('Email: addala.raed@gmail.com');
 console.log('%cLinkedIn profile', '', 'www.linkedin.com/in/addalaraed');
+
+console.log(
+  "%cMaintained with care by Tarek Gritli, IEEE INSAT SB's Webmaster 2025/2026",
+  'font-weight: bold; font-size: 18px;',
+);
+
+console.log('Email: tarek.gritli@ieee.org');
+console.log('%cLinkedIn profile', '', 'https://www.linkedin.com/in/tarek-gritli/');
