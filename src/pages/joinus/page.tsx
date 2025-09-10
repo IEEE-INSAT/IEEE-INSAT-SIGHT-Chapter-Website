@@ -3,7 +3,7 @@ import { isRouteErrorResponse, useRouteError } from 'react-router-dom';
 
 const JoinUsPage = () => {
   return (
-    <GoogleFormIframe formUrl="https://docs.google.com/forms/d/e/1FAIpQLSf9mLAC4Bmzg-Mt0hKCpOjWaYISc3-7Ewpq42CnKN0ay7PQMA/viewform"></GoogleFormIframe>
+    <GoogleFormIframe formUrl="https://docs.google.com/forms/u/3/d/e/1FAIpQLSfgR79iKGnFJZ60ePAcOsHa5gpydbphx6FN0UA3AaEfywikHg/viewform"></GoogleFormIframe>
   );
 };
 
