@@ -22,7 +22,7 @@ function NavItem({ href, text }: { href: string; text: string; className?: strin
         `
         ${
           p.isActive
-            ? 'font-semibold text-blue-600 dark:text-blue-500'
+            ? 'font-semibold text-active-purple'
             : 'font-medium text-gray-500 hover:text-gray-400 dark:text-gray-400 dark:hover:text-gray-500'
         }`
       }
@@ -49,7 +49,7 @@ const Header = () => {
                   cn(
                     'flex items-center gap-x-3.5 py-2 px-3 rounded-lg text-sm text-gray-800 hover:bg-gray-100 focus:ring-2 focus:ring-blue-500 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-gray-300',
                     p.isActive
-                      ? 'font-semibold text-blue-600 dark:text-blue-500'
+                      ? 'font-semibold text-active-purple'
                       : 'font-medium text-gray-500 hover:text-gray-400 dark:text-gray-400 dark:hover:text-gray-500',
                   )
                 }
@@ -248,7 +248,7 @@ const DropdownButton = ({ name, keys }: { name: string; keys: string[] }) => {
       type="button"
       className={`hs-dropdown-toggle inline-flex items-center font-medium ${
         isActive
-          ? 'font-semibold text-blue-600 dark:text-blue-500'
+          ? 'font-semibold text-active-purple'
           : 'font-medium text-gray-500 hover:text-gray-400 dark:text-gray-400 dark:hover:text-gray-500'
       }`}
     >

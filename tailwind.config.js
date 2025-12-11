@@ -16,8 +16,10 @@ export default {
       colors: {
         bg_secondary: '#00FFAA', // green accent
         bg_primary: '#7B00FF', // purple accent
-        'text-green': '#23FF95', // green text
-        'text-purple': '#D18EFF', // purple text
+        'active-green': '#23FF95', // green text
+        'active-green-dark': '#1DD17A', // darker green for hover
+        'active-purple': '#D18EFF', // purple text
+        'active-purple-dark': '#B76FE6', // darker purple for hover
       },
 
       fontOpticalSizing: 'auto',
