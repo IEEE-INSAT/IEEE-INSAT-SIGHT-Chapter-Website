@@ -2,12 +2,15 @@ import { PropsWithChildren } from 'react';
 import Header from '../header';
 import Footer from '../footer';
 import { ShootingStars } from '../ui/shooting-stars';
+
 import './Stars.css';
 
 export default function PageLayout(props: PropsWithChildren) {
   return (
     <div className="flex relative flex-col w-full min-h-screen justify-between bg-white dark:bg-gradient-to-br dark:from-[#0a1628] dark:via-[#16213e] dark:to-[#002614]">
-      <Header className="relative z-10" />
+      <div className="relative z-10">
+        <Header />
+      </div>
       <main
         id="content"
         role="main"
@@ -15,7 +18,9 @@ export default function PageLayout(props: PropsWithChildren) {
       >
         {props.children}
       </main>
-      <Footer className="relative z-10" />
+      <div className="relative z-10">
+        <Footer />
+      </div>
 
       {/* Old CSS Stars */}
       <div
