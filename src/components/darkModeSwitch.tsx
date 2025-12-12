@@ -11,6 +11,7 @@ export const DarkModeSwitch: FC = () => {
         type="button"
         data-hs-theme-click-value="dark"
         className="hs-dark-mode-active:hidden block hs-dark-mode font-medium text-gray-800 rounded-full hover:bg-gray-200 focus:outline-none focus:bg-gray-200 dark:text-neutral-200 dark:hover:bg-neutral-800 dark:focus:bg-neutral-800"
+        aria-label="Toggle dark mode"
       >
         <span className="group inline-flex shrink-0 justify-center items-center size-9">
           <svg
@@ -33,6 +34,7 @@ export const DarkModeSwitch: FC = () => {
         type="button"
         className="hs-dark-mode-active:block hidden hs-dark-mode font-medium text-gray-800 rounded-full hover:bg-gray-200 focus:outline-none focus:bg-gray-200 dark:text-neutral-200 dark:hover:bg-neutral-800 dark:focus:bg-neutral-800"
         data-hs-theme-click-value="light"
+        aria-label="Toggle light mode"
       >
         <span className="group inline-flex shrink-0 justify-center items-center size-9">
           <svg

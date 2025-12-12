@@ -86,6 +86,7 @@ const Footer = () => {
                 <a
                   href="https://www.linkedin.com/in/mahdi-chaari-5195421b9/"
                   target="_blank"
+                  rel="noopener noreferrer"
                   className="font-bold"
                 >
                   Developed with 💖
@@ -100,6 +101,8 @@ const Footer = () => {
                 className="size-10 inline-flex justify-center items-center gap-x-2 text-sm font-semibold rounded-lg border border-transparent text-white hover:bg-white/10 disabled:opacity-50 disabled:pointer-events-none focus:outline-none focus:ring-1 focus:ring-gray-600"
                 href="https://www.facebook.com/IeeeInsatStudentBranch"
                 target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit our Facebook page"
               >
                 <svg
                   className="flex-shrink-0 size-4"
@@ -116,6 +119,8 @@ const Footer = () => {
                 className="size-10 inline-flex justify-center items-center gap-x-2 text-sm font-semibold rounded-lg border border-transparent text-white hover:bg-white/10 disabled:opacity-50 disabled:pointer-events-none focus:outline-none focus:ring-1 focus:ring-gray-600"
                 href="https://www.instagram.com/ieee.insat.sb/"
                 target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit our Instagram page"
               >
                 <InstagramIcon />
               </a>
@@ -123,6 +128,8 @@ const Footer = () => {
                 className="size-10 inline-flex justify-center items-center gap-x-2 text-sm font-semibold rounded-lg border border-transparent text-white hover:bg-white/10 disabled:opacity-50 disabled:pointer-events-none focus:outline-none focus:ring-1 focus:ring-gray-600"
                 href="https://www.linkedin.com/company/ieee-insat-student-branch/mycompany/"
                 target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit our LinkedIn page"
               >
                 <LinkedInIcon />
               </a>
@@ -130,6 +137,8 @@ const Footer = () => {
                 className="size-10 inline-flex justify-center items-center gap-x-2 text-sm font-semibold rounded-lg border border-transparent text-white hover:bg-white/10 disabled:opacity-50 disabled:pointer-events-none focus:outline-none focus:ring-1 focus:ring-gray-600"
                 href="https://github.com/IEEE-INSAT"
                 target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit our GitHub page"
               >
                 <svg
                   className="flex-shrink-0 size-4"

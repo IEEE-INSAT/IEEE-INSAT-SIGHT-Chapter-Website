@@ -8,9 +8,7 @@ import './Stars.css';
 export default function PageLayout(props: PropsWithChildren) {
   return (
     <div className="flex relative flex-col w-full min-h-screen justify-between bg-white dark:bg-gradient-to-br dark:from-[#0a1628] dark:via-[#16213e] dark:to-[#002614]">
-      <div className="relative z-10">
-        <Header />
-      </div>
+      <Header />
       <main
         id="content"
         role="main"
@@ -18,9 +16,7 @@ export default function PageLayout(props: PropsWithChildren) {
       >
         {props.children}
       </main>
-      <div className="relative z-10">
-        <Footer />
-      </div>
+      <Footer />
 
       {/* Old CSS Stars */}
       <div
