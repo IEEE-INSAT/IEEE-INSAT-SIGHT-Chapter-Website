@@ -39,7 +39,7 @@ export default function Vision() {
             </p>
             <p className="mt-5">
               <a
-                className="inline-flex items-center gap-x-1 font-medium text-blue-600 dark:text-blue-500"
+                className="inline-flex items-center gap-x-1 font-medium text-active-purple hover:text-active-purple-dark dark:hover:text-active-purple-light"
                 href="https://www.ieee.org/membership"
               >
                 Learn membership benefits now!

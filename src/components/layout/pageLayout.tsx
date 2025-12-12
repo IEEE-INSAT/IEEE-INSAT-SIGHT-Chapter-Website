@@ -1,7 +1,8 @@
 import { PropsWithChildren } from 'react';
 import Header from '../header';
 import Footer from '../footer';
-import { StarsBackground } from '../ui/stars-background';
+import { ShootingStars } from '../ui/shooting-stars';
+import './Stars.css';
 
 export default function PageLayout(props: PropsWithChildren) {
   return (
@@ -15,8 +16,22 @@ export default function PageLayout(props: PropsWithChildren) {
         {props.children}
       </main>
       <Footer className="relative z-10" />
-      <div className="fixed inset-0 pointer-events-none z-0">
-        <StarsBackground starDensity={0.0002} className="opacity-50" />
+
+      {/* Old CSS Stars */}
+      <div
+        className={'h-full absolute top-0 w-full opacity-30 dark:opacity-100 overflow-hidden z-0'}
+      >
+        <div id="stars" className="will-change-transform"></div>
+        <div id="stars2" className="will-change-transform"></div>
+        <div id="stars3" className="will-change-transform"></div>
+      </div>
+
+      {/* Shooting Stars */}
+      <div className="fixed inset-0 pointer-events-none z-0 hidden dark:block">
+        <ShootingStars
+          starColor="#00FFAA" // green
+          trailColor="#7B00FF" // purple
+        />
       </div>
     </div>
   );

@@ -70,15 +70,11 @@ const Footer = () => {
             {/* End Col */}
             <div className="col-span-2 h-full">
               <div className="mt-4 gap-3 h-full mb-6">
-                <AdvancedImage
+                {/* <AdvancedImage
                   cldImg={cld.image('xnn2ciskjeya2vtez9ox').format('webp')}
                   className="w-3/5 mb-3"
-                />
-                <AdvancedImage
-                
-                  cldImg={cld.image('eplzy7dmh0c0y6n2tbzb')}
-                  className="dark:mix-blend-overlay"
-                />
+                /> */}
+                <AdvancedImage cldImg={cld.image('egvefgrt_ibguzg')} className="w-full -mt-40" />
               </div>
             </div>
             {/* End Col */}
