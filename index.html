@@ -68,6 +68,13 @@
     // Apply theme based on localStorage or system preference to prevent flashes
     (function () {
       const html = document.documentElement;
+      const storedTheme = localStorage.getItem("hs_theme");
+      
+      // Default to dark mode if no preference is stored
+      if (!storedTheme) {
+        localStorage.setItem("hs_theme", "dark");
+      }
+      
       const isLightOrAuto =
         localStorage.getItem("hs_theme") === "light" ||
         (localStorage.getItem("hs_theme") === "auto" &&

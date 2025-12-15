@@ -74,7 +74,16 @@ const Footer = () => {
                   cldImg={cld.image('xnn2ciskjeya2vtez9ox').format('webp')}
                   className="w-3/5 mb-3"
                 /> */}
-                <AdvancedImage cldImg={cld.image('egvefgrt_ibguzg')} className="w-full -mt-40" />
+                <AdvancedImage
+                  cldImg={cld.image('egvefgrt_ibguzg')}
+                  className="w-full -mt-16 invert dark:invert-0"
+                />
+                {/* <div className="w-full -mt-24">
+                  <AdvancedImage
+                    cldImg={cld.image('egvefgrt_ibguzg')}
+                    className="w-full [filter:brightness(0)_saturate(100%)_invert(52%)_sepia(96%)_saturate(2533%)_hue-rotate(246deg)_brightness(98%)_contrast(91%)] dark:[filter:none]"
+                  />
+                </div> */}
               </div>
             </div>
             {/* End Col */}

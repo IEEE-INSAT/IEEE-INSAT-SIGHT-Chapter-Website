@@ -16,7 +16,7 @@ const Numbers = () => {
               Members
             </h2>
             <p className="mt-2 sm:mt-3 text-4xl sm:text-6xl font-bold text-active-purple">700+</p>
-            <p className="mt-1 text-gray-500">as of November 2025</p>
+            <p className="mt-1 text-gray-500">as of December 2025</p>
           </div>
           {/* End Stats */}
           {/* Stats */}
