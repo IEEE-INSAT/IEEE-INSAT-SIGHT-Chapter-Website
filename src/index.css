@@ -2,6 +2,120 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    @apply bg-sand text-gray-900 dark:bg-ink dark:text-gray-100;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display tracking-tight;
+  }
+
+  ::selection {
+    @apply bg-sight-200 text-sight-950 dark:bg-sight-600 dark:text-white;
+  }
+}
+
+@layer components {
+  /* Small pill used above section titles */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-sight-600/20 bg-sight-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-sight-700 dark:border-sight-400/20 dark:bg-sight-400/10 dark:text-sight-300;
+  }
+
+  .btn-primary {
+    @apply relative isolate inline-flex cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-full bg-sight-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-sight-600/25 transition-[background-color,box-shadow,transform] duration-200 hover:bg-sight-700 hover:shadow-xl hover:shadow-sight-600/30 active:scale-[0.97] focus:outline-none focus-visible:ring-2 focus-visible:ring-sight-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-ink;
+  }
+
+  /* Light sweep across primary buttons on hover */
+  .btn-primary::before {
+    content: '';
+    @apply pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/40 to-transparent opacity-0;
+  }
+
+  .btn-primary:hover::before {
+    animation: btn-shine 0.8s ease-out;
+  }
+
+  .btn-secondary {
+    @apply relative inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-gray-300 bg-white/60 px-5 py-2.5 text-sm font-semibold text-gray-800 backdrop-blur transition-[border-color,color,background-color,transform] duration-200 hover:border-ieee-600 hover:bg-white hover:text-ieee-700 active:scale-[0.97] focus:outline-none focus-visible:ring-2 focus-visible:ring-ieee-400 dark:border-white/15 dark:bg-white/5 dark:text-gray-100 dark:hover:border-ieee-400 dark:hover:bg-white/10 dark:hover:text-ieee-200;
+  }
+
+  .btn-ghost {
+    @apply relative inline-flex cursor-pointer items-center gap-1.5 rounded-full px-1 py-1 text-sm font-semibold text-sight-600 transition-colors hover:text-sight-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-sight-400 dark:text-sight-400 dark:hover:text-sight-300;
+  }
+
+  /* Cursor-following highlight (position set by <SpotlightCard>) */
+  .spotlight-card {
+    @apply relative isolate;
+  }
+
+  .spotlight-card::after {
+    content: '';
+    @apply pointer-events-none absolute inset-0 -z-10 rounded-[inherit] opacity-0 transition-opacity duration-300;
+    background: radial-gradient(
+      380px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      rgb(238 106 18 / 0.1),
+      transparent 60%
+    );
+  }
+
+  .dark .spotlight-card::after {
+    background: radial-gradient(
+      380px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      rgb(249 133 56 / 0.12),
+      transparent 60%
+    );
+  }
+
+  .spotlight-card:hover::after {
+    @apply opacity-100;
+  }
+
+  /* Animated underline for text links */
+  .link-underline {
+    @apply relative;
+  }
+
+  .link-underline::after {
+    content: '';
+    @apply absolute -bottom-0.5 left-0 h-0.5 w-full origin-right scale-x-0 rounded-full bg-current transition-transform duration-300 ease-out;
+  }
+
+  .link-underline:hover::after {
+    @apply origin-left scale-x-100;
+  }
+
+  .card {
+    @apply rounded-2xl border border-black/5 bg-white shadow-sm dark:border-white/10 dark:bg-ink-800/70;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-sight-600 via-sight-500 to-ieee-600 bg-clip-text text-transparent dark:from-sight-400 dark:via-sight-300 dark:to-ieee-400;
+    background-size: 200% auto;
+    animation: gradient-pan 6s ease-in-out infinite alternate;
+  }
+
+  .bg-brand-grid {
+    background-image:
+      linear-gradient(to right, rgb(0 98 155 / 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(0 98 155 / 0.07) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+
+  .dark .bg-brand-grid {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+  }
+}
+
 @layer utilities {
   @keyframes shooting-star {
     0% {
@@ -13,8 +127,64 @@
       opacity: 0;
     }
   }
-  
+
   .animate-shooting-star {
     animation: shooting-star linear forwards;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-spin-slow {
+    animation: spin 18s linear infinite;
+  }
+}
+
+@keyframes btn-shine {
+  0% {
+    left: -50%;
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    left: 130%;
+    opacity: 0;
+  }
+}
+
+@keyframes gradient-pan {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Respect users who ask for less motion: show the final state, skip decoration. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

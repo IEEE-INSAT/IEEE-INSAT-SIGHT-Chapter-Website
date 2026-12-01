@@ -1,25 +1,30 @@
+import { SITE } from '@/config/site';
+import { Reveal } from '@/components/motion';
+
 export default function Contact() {
   return (
     <>
       {/* Contact Us */}
-      <div className="max-w-[85rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-14 mx-auto">
-        <div className="max-w-xl mx-auto">
+      <div className="max-w-[85rem] px-4 py-20 sm:px-6 lg:px-8 lg:py-28 mx-auto">
+        <Reveal className="max-w-3xl mx-auto">
           <div className="text-center">
-            <h1 className="text-3xl font-bold text-gray-800 sm:text-4xl dark:text-white">
-              Contact us
-            </h1>
-            <p className="mt-1 text-gray-600 dark:text-gray-400">
-              We'd love to talk about how we can help you.
+            <span className="eyebrow">Get in touch</span>
+            <h2 className="mt-5 text-4xl font-extrabold text-gray-900 md:text-5xl lg:text-6xl dark:text-white">
+              Have a problem worth solving?
+            </h2>
+            <p className="mt-5 text-lg text-gray-600 md:text-xl dark:text-gray-400">
+              Community organisations, partners and students: tell us about it and we'll get in
+              touch.
             </p>
           </div>
-        </div>
-        <div className="mt-12 max-w-lg mx-auto">
+        </Reveal>
+        <Reveal className="mt-14 max-w-2xl mx-auto">
           {/* Card */}
-          <div className="flex flex-col border rounded-xl p-4 sm:p-6 lg:p-8 dark:border-gray-700">
+          <div className="card flex flex-col p-6 sm:p-10 lg:p-12">
             <h2 className="mb-8 text-xl font-semibold text-gray-800 dark:text-gray-200">
               Fill in the form
             </h2>
-            <form action="mailto:sb.insat@ieee.org" method="get" encType="text/plain">
+            <form action={`mailto:${SITE.email}`} method="get" encType="text/plain">
               <div className="grid gap-4 lg:gap-6">
                 {/* Grid */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 lg:gap-6">
@@ -34,7 +39,7 @@ export default function Contact() {
                       type="text"
                       name="subject"
                       id="hs-lastname-contacts-1"
-                      className="py-3 px-4 block w-full border-gray-200 rounded-lg text-sm focus:border-blue-500 focus:ring-blue-500 disabled:opacity-50 disabled:pointer-events-none dark:bg-slate-900 dark:border-gray-700 dark:text-gray-400 dark:focus:ring-gray-600"
+                      className="py-3 px-4 block w-full border-gray-200 rounded-xl text-sm bg-white focus:border-sight-500 focus:ring-sight-500 disabled:opacity-50 disabled:pointer-events-none dark:bg-ink dark:border-white/10 dark:text-gray-200 dark:focus:border-sight-400 dark:focus:ring-sight-400"
                     />
                   </div>
                 </div>
@@ -53,7 +58,7 @@ export default function Contact() {
                       name="email"
                       id="hs-email-contacts-1"
                       autoComplete="email"
-                      className="py-3 px-4 block w-full border-gray-200 rounded-lg text-sm focus:border-blue-500 focus:ring-blue-500 disabled:opacity-50 disabled:pointer-events-none dark:bg-slate-900 dark:border-gray-700 dark:text-gray-400 dark:focus:ring-gray-600"
+                      className="py-3 px-4 block w-full border-gray-200 rounded-xl text-sm bg-white focus:border-sight-500 focus:ring-sight-500 disabled:opacity-50 disabled:pointer-events-none dark:bg-ink dark:border-white/10 dark:text-gray-200 dark:focus:border-sight-400 dark:focus:ring-sight-400"
                     />
                   </div>
                 </div>
@@ -69,18 +74,14 @@ export default function Contact() {
                     id="hs-about-contacts-1"
                     name="body"
                     rows={4}
-                    className="py-3 px-4 block w-full border-gray-200 rounded-lg text-sm focus:border-blue-500 focus:ring-blue-500 disabled:opacity-50 disabled:pointer-events-none dark:bg-slate-900 dark:border-gray-700 dark:text-gray-400 dark:focus:ring-gray-600"
+                    className="py-3 px-4 block w-full border-gray-200 rounded-xl text-sm bg-white focus:border-sight-500 focus:ring-sight-500 disabled:opacity-50 disabled:pointer-events-none dark:bg-ink dark:border-white/10 dark:text-gray-200 dark:focus:border-sight-400 dark:focus:ring-sight-400"
                     defaultValue={''}
                   />
                 </div>
               </div>
               {/* End Grid */}
               <div className="mt-6 grid">
-                <button
-                  type="submit"
-                  value={'Send'}
-                  className="w-full py-3 px-4 inline-flex justify-center items-center gap-x-2 text-sm font-semibold rounded-lg border border-transparent bg-active-green hover:bg-active-green-dark text-gray-800 dark:focus:ring-gray-600"
-                >
+                <button type="submit" value={'Send'} className="btn-primary w-full !py-3">
                   Send inquiry
                 </button>
               </div>
@@ -90,7 +91,7 @@ export default function Contact() {
             </form>
           </div>
           {/* End Card */}
-        </div>
+        </Reveal>
       </div>
       {/* End Contact Us */}
     </>

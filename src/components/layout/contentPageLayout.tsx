@@ -1,5 +1,8 @@
 import { AuroraBackground } from '@/components/AuroraBackground';
 import { PropsWithChildren } from 'react';
+import { m } from 'motion/react';
+import { SplitWords } from '@/components/motion';
+import { EASE_OUT } from '@/components/motion/easing';
 
 export const ContentPageLayout = (
   props: PropsWithChildren<{
@@ -13,10 +16,24 @@ export const ContentPageLayout = (
         <AuroraBackground className="absolute top-0 left-0 w-full -z-10">
           <div />
         </AuroraBackground>
-        <h2 className=" font-bold md:leading-tight dark:text-white text-3xl md:text-6xl  text-center">
-          {props.title}
-        </h2>
-        <p className="mt-1 text-gray-600 dark:text-gray-400">{props.description}</p>
+        <h1 className="font-extrabold md:leading-tight text-gray-900 dark:text-white text-4xl md:text-6xl text-center">
+          <SplitWords text={props.title} delay={0.05} />
+        </h1>
+        <m.div
+          aria-hidden="true"
+          className="mx-auto mt-5 h-1 w-16 origin-left rounded-full bg-gradient-to-r from-ieee-600 to-sight-500"
+          initial={{ scaleX: 0 }}
+          animate={{ scaleX: 1 }}
+          transition={{ duration: 0.7, delay: 0.35, ease: EASE_OUT }}
+        />
+        <m.p
+          className="mt-5 text-lg text-gray-600 dark:text-gray-400"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.4, ease: EASE_OUT }}
+        >
+          {props.description}
+        </m.p>
       </div>
       <div className="w-full">{props.children}</div>
     </div>

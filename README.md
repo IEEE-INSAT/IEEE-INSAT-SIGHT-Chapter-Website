@@ -1,4 +1,14 @@
-# IEEE INSAT Student Branch Website
+# IEEE SIGHT INSAT Website
+
+Website of the **IEEE Special Interest Group on Humanitarian Technology (SIGHT)** at the INSAT Student Branch. It is built on the IEEE INSAT Student Branch website's stack (Vite + React + Tailwind + Contentful + Cloudinary) and reads from the same Contentful space, filtered to the SIGHT chapter.
+
+- Site identity (name, email, socials, join form) lives in `src/config/site.ts`.
+- Brand colours are the `sight` (orange `#C25100`) and `ieee` (blue `#00629B`) scales in `tailwind.config.js`.
+- Team, activities and upcoming items are filtered by the SIGHT chapter entry id; events are matched on their `chapter` text.
+
+> ⚠️ `.github/workflows/main.yml` still deploys to the Student Branch FTP target (`/insat.ieee.tn/`). Point it at the SIGHT host before pushing to `main`.
+
+---
 
 Welcome to the new repository for the IEEE INSAT Student Branch Website! This repository has been created to address the issue of clutter in the previous repository, particularly caused by large video and photo assets. As such, we kindly ask all developers to refrain from uploading large assets directly to this GitHub repository.
 

@@ -7,10 +7,11 @@ export const GoogleFormIframe = (props: PropsWithChildren<{ formUrl: string }>) 
       <AuroraBackground className="absolute top-0 left-0 w-full -z-10">
         <div />
       </AuroraBackground>
-      <div className="w-full flex justify-center">
+      {props.children}
+      <div className="w-full flex justify-center card p-2">
         <iframe
           src={props.formUrl}
-          className="w-full max-w-full h-[80vh] border-none rounded-lg"
+          className="w-full max-w-full h-[80vh] border-none rounded-xl"
           allowFullScreen
         ></iframe>
       </div>

@@ -1,71 +1,35 @@
 import { ContentPageLayout } from '@/components/layout/contentPageLayout';
 import { isRouteErrorResponse, useRouteError } from 'react-router-dom';
 import { contentfulClient } from '@/utils/contentful';
-import { TEAM_CONTENT_TYPE_ID, TeamFields, TeamSkeleton } from '../landing/types';
 import { useQuery } from '@tanstack/react-query';
-import { ChapterFields } from './types';
+import { ChapterFields, ChaptersSkeleton } from './types';
 import { Chapter } from './components/Chapter';
-const fetchTeams = async () => {
-  const data = await contentfulClient.getEntries<TeamSkeleton>({
-    content_type: TEAM_CONTENT_TYPE_ID,
-    include: 1,
-    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-    // @ts-expect-error
-    order: 'fields.order',
-  });
+import { SIGHT_CHAPTER_ID } from '@/config/site';
+import { OFFICERS } from '@/data/officers';
+import { normaliseName, useOfficerPhotos } from '@/data/useOfficerPhotos';
 
-  const chapters =
-    (
-      data?.includes?.Entry &&
-      data.includes.Entry.map(
-        chapter =>
-          ({
-            id: chapter.sys.id,
-            ...chapter.fields,
-          }) as ChapterFields & { id: string },
-      )
-    )?.sort((a, b) => {
-      if (a.isSb) return -1;
-      return a.year.localeCompare(b.year);
-    }) || [];
-  const teamMap = data.items.reduce((prev, member) => {
-    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-    // @ts-expect-error
-    if (prev.has(member.fields.chapter.sys.id)) {
-      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-      // @ts-expect-error
-      prev.get(member.fields.chapter.sys.id)?.push(member.fields);
-    } else {
-      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-      // @ts-expect-error
-      prev.set(member.fields.chapter.sys.id, [member.fields]);
-    }
-    return prev;
-  }, new Map<string, TeamFields[]>());
-  return { chapters, map: teamMap };
-};
-
-const ChaptersPage = () => {
-  const { data } = useQuery({
-    queryKey: ['teams', 'all'],
-    queryFn: fetchTeams,
+const TeamPage = () => {
+  const { data: chapter } = useQuery({
+    queryKey: ['chapter', 'sight'],
+    queryFn: async () =>
+      (await contentfulClient.getEntry<ChaptersSkeleton>(SIGHT_CHAPTER_ID))
+        .fields as unknown as ChapterFields,
   });
+  const { data: photos } = useOfficerPhotos();
+
   return (
     <ContentPageLayout
-      title="Our Subunits"
-      description="Various Subunits Accomodating for the technical needs of every member"
+      title="Our Team"
+      description="The volunteers who keep IEEE SIGHT INSAT moving, from planning field projects to running workshops."
     >
-      <div className="relative max-w-5xl px-4 sm:px-6 lg:px-8 mx-auto space-y-9">
-        {data &&
-          data?.chapters.map(chapter => (
-            <Chapter chpater={chapter} team={data.map.get(chapter.id) || []} />
-          ))}
+      <div className="relative max-w-5xl px-4 sm:px-6 lg:px-8 mx-auto">
+        <Chapter chapter={chapter} officers={OFFICERS} photos={photos} photoKey={normaliseName} />
       </div>
     </ContentPageLayout>
   );
 };
 
-export { ChaptersPage as Component };
+export { TeamPage as Component };
 
 export function ErrorBoundary() {
   const error = useRouteError();

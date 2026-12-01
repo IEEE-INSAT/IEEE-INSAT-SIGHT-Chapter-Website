@@ -11,7 +11,7 @@ const ToolsPage = () => {
           subtitle="Use our official email templates"
           to="email"
           className={({ isActive }) => (isActive ? 'brightness-125' : '')}
-          icon={<Mail className="w-5 h-5 text-blue-500" />}
+          icon={<Mail className="size-5" />}
         />
       </div>
     </div>

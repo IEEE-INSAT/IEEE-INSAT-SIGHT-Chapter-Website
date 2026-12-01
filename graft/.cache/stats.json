@@ -1,0 +1,16 @@
+{
+  "nodeCount": 326,
+  "edgeCount": 649,
+  "languages": [
+    "javascript",
+    "tsx",
+    "typescript"
+  ],
+  "totalCount": 326,
+  "readyCount": 0,
+  "staleCount": 37,
+  "dirty": true,
+  "syncing": false,
+  "syncedAt": "2026-12-01T17:53:06.064Z",
+  "lastFile": "grand_edits.py"
+}

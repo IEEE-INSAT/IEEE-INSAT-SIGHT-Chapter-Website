@@ -1,47 +1,58 @@
+import { CalendarCheck2, Flag, Sparkles, UsersRound } from 'lucide-react';
+import { SITE } from '@/config/site';
+import { useActivities } from '@/data/useActivities';
+import { OFFICERS } from '@/data/officers';
+import { CountUp, Reveal, Stagger, StaggerItem } from '@/components/motion';
+
+/** Full-bleed brand band with big animated numbers. */
 const Numbers = () => {
+  const { past } = useActivities();
+  const firstYear = past.length ? past[past.length - 1].start.slice(0, 4) : SITE.founded;
+  const years = new Set(past.map(a => a.start.slice(0, 4))).size;
+  const categories = new Set(past.map(a => a.category)).size;
+
+  const stats = [
+    { icon: Flag, value: Number(SITE.founded), label: 'Year founded', note: 'at INSAT, Tunis' },
+    { icon: Sparkles, value: past.length, label: 'Activities', note: `since ${firstYear}` },
+    {
+      icon: CalendarCheck2,
+      value: years,
+      label: 'Active years',
+      note: `across ${categories} kinds of activity`,
+    },
+    { icon: UsersRound, value: OFFICERS.length, label: 'Officers', note: 'leading SIGHT today' },
+  ];
+
   return (
-    <>
-      {/* Features */}
-      <div className="max-w-[70rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-14 mx-auto">
-        {/* Grid */}
-        <div className="sm:w-1/2 xl:w-1/3 mx-auto text-center mb-6 md:mb-12 mt-3">
-          <h2 className="text-xl font-semibold md:text-2xl md:leading-tight text-gray-800 dark:text-gray-200">
-            Our Student Branch in numbers
+    <section className="relative isolate overflow-hidden bg-gradient-to-br from-sight-600 via-sight-700 to-ieee-800 py-20 text-white lg:py-28">
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-brand-grid opacity-30" />
+      <div
+        aria-hidden="true"
+        className="absolute -left-40 -top-40 -z-10 size-[36rem] bg-[radial-gradient(closest-side,rgb(255_255_255/0.18),transparent)]"
+      />
+      <div className="mx-auto max-w-[85rem] px-4 sm:px-6 lg:px-8">
+        <Reveal className="mb-14 max-w-2xl">
+          <span className="inline-flex rounded-full bg-white/15 px-3 py-1 text-xs font-semibold uppercase tracking-wider">
+            By the numbers
+          </span>
+          <h2 className="mt-5 text-4xl font-extrabold leading-tight md:text-5xl lg:text-6xl">
+            A young group with big plans
           </h2>
-        </div>
-        <div className="grid gap-6 grid-cols-2 sm:gap-12 lg:grid-cols-3 lg:gap-8">
-          {/* Stats */}
-          <div>
-            <h2 className="text-lg sm:text-xl font-semibold text-gray-800 dark:text-gray-200">
-              Members
-            </h2>
-            <p className="mt-2 sm:mt-3 text-4xl sm:text-6xl font-bold text-active-purple">700+</p>
-            <p className="mt-1 text-gray-500">as of December 2025</p>
-          </div>
-          {/* End Stats */}
-          {/* Stats */}
-          <div>
-            <h2 className="text-lg sm:text-xl font-semibold text-gray-800 dark:text-gray-200">
-              Technical Events
-            </h2>
-            <p className="mt-2 sm:mt-3 text-4xl sm:text-6xl font-bold text-active-purple">120+</p>
-            <p className="mt-1 text-gray-500">just this year</p>
-          </div>
-          {/* End Stats */}
-          {/* Stats */}
-          <div>
-            <h2 className="text-lg sm:text-xl font-semibold text-gray-800 dark:text-gray-200">
-              Non-Technical Events
-            </h2>
-            <p className="mt-2 sm:mt-3 text-4xl sm:text-6xl font-bold text-active-purple">15+</p>
-            <p className="mt-1 text-gray-500">this year alone</p>
-          </div>
-          {/* End Stats */}
-        </div>
-        {/* End Grid */}
+        </Reveal>
+        <Stagger className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-white/20">
+          {stats.map(({ icon: Icon, value, label, note }) => (
+            <StaggerItem key={label} className="lg:px-10 lg:first:pl-0">
+              <Icon className="size-8 text-white/70" />
+              <p className="mt-5 font-display text-7xl font-extrabold leading-none tracking-tight lg:text-8xl">
+                <CountUp value={value} />
+              </p>
+              <p className="mt-4 text-xl font-semibold">{label}</p>
+              <p className="mt-1 text-white/70">{note}</p>
+            </StaggerItem>
+          ))}
+        </Stagger>
       </div>
-      {/* End Features */}
-    </>
+    </section>
   );
 };
 

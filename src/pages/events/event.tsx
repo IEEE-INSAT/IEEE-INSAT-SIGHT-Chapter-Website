@@ -12,7 +12,7 @@ export const EventPage = () => {
   const { error, isLoading, data } = useQuery({
     enabled: !!id,
     queryFn: fetchEvents,
-    queryKey: ['events'],
+    queryKey: ['events', 'sight'],
   });
 
   const event = data?.items.find(item => item.sys.id === id);
@@ -22,7 +22,7 @@ export const EventPage = () => {
     <EventPageLayout>
       {isLoading && (
         <div
-          className=" mx-auto text-center animate-spin size-8 border-[3px] border-current border-t-transparent  rounded-full text-white"
+          className=" mx-auto text-center animate-spin size-8 border-[3px] border-current border-t-transparent  rounded-full text-sight-600 dark:text-sight-400"
           role="status"
           aria-label="loading"
         >

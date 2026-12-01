@@ -1,0 +1,16 @@
+{
+  "graftReads": 1,
+  "sourceReads": 10,
+  "savedTokens": 0,
+  "injectedPointers": [],
+  "nudges": 2,
+  "promptAsks": 3,
+  "turnUsedGraft": false,
+  "host": "claude-code",
+  "lastBillingUuid": "7d7af2f6-412a-4bce-8692-140329d1862a",
+  "inputCostMicros": 17402006,
+  "inputTokensBilled": 25828206,
+  "graftTurns": 1,
+  "reportedTurns": 1,
+  "lastTallyUuid": "62f305d3-479e-4b7f-aba1-bff10575987d"
+}

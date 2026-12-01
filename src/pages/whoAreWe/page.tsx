@@ -4,48 +4,51 @@ import { cn } from '@/utils/cn';
 import { AdvancedImage } from '@cloudinary/react';
 import { ReactNode } from 'react';
 import { isRouteErrorResponse, useRouteError } from 'react-router-dom';
+import sightLogo from '@/assets/sight.png';
+import { SITE } from '@/config/site';
 
 interface AboutEntity {
-  imgId: string;
   title: string;
   description: string;
   link: string;
-  logoId: string;
   id: string;
+  /** Cloudinary ids */
+  imgId?: string;
+  logoId?: string;
+  /** Local asset used instead of a Cloudinary image */
+  localImg?: string;
 }
 
 const aboutEntities: AboutEntity[] = [
   {
-    title: 'INSAT: National Institute of Applied Science and Technology',
+    title: 'IEEE SIGHT: Special Interest Group on Humanitarian Technology',
     description:
-      'The National Institute of Applied Science and Technology (INSAT) is a Tunisian engineering school located in Tunis. It is one of the most prestigious engineering schools in Tunisia. INSAT is a public institution of higher education and scientific research. It is a member of the University of Carthage.',
+      'IEEE SIGHT is a global network of IEEE members and volunteers who partner with underserved communities and local organizations to leverage technology for sustainable development. SIGHT groups identify local needs, apply their technical skills to address them, and work hand in hand with the people who will use the solutions so they last.',
+    link: SITE.links.sightGlobal,
+    localImg: sightLogo,
+    id: 'sight',
+  },
+  {
+    title: 'IEEE INSAT Student Branch',
+    description:
+      'Founded in 2013, the IEEE INSAT Student Branch brings together IEEE student members at INSAT. SIGHT INSAT was created within it in 2024 and works alongside its technical chapters (Computer Society, Robotics & Automation, EMBS, Power & Energy, Industry Applications) and its Women in Engineering affinity group.',
+    link: SITE.links.studentBranch,
     imgId: 'u4wsa5owfj1jvxllj7ln',
-    link: 'https://insat.rnu.tn/',
-    logoId: 'wjmsh0yp3fv1uf1b8hxh',
-    id: 'insat',
+    id: 'insat-sb',
   },
   {
     imgId: 'vnx6irqvqqvldpc83qgz',
     title: 'IEEE Tunisia Section',
     description:
-      'Founded in 2008, the IEEE Tunisia Section is dedicated to spreading IEEE initiatives throughout Tunisia. This is achieved through educational and technical programs, networking opportunities, and the advancement of technology and its applications to address humanitarian challenges. The section actively supports chapters, special interest groups, student activities, and student awards. IEEE has firmly established its presence in the Tunisian engineering community, with over 43 Student Branches located across various engineering schools, faculties, and universities.',
+      'Founded in 2008, the IEEE Tunisia Section is dedicated to spreading IEEE initiatives throughout Tunisia through educational and technical programs, networking opportunities, and the advancement of technology and its applications to address humanitarian challenges. The section supports chapters, special interest groups, student activities and awards across more than 43 Student Branches.',
     link: 'https://ieee.tn/',
     logoId: 'nnkdldlmt4fhfozuozbm',
     id: 'ieee-tunisia-section',
   },
   {
-    title: 'IEEE Region 8',
-    description:
-      'IEEE Region 8 is the third largest region in IEEE. It comprises Europe, Middle East, and Africa. The region has 56 sections, 220+ student branches, and 1000+ student branch chapters. Region 8 is a vibrant region with a rich history of IEEE activities. It is home to many IEEE members, volunteers, and student members.',
-    imgId: 'emld8invotzu36dlboyf',
-    link: 'https://ieeer8.org/',
-    logoId: 'ccyfd67bbh42eb3ivmmh',
-    id: 'ieee-region-8',
-  },
-  {
     title: 'IEEE: Institute of Electrical and Electronics Engineers',
     description:
-      "IEEE is the world's largest technical professional organization dedicated to advancing technology for the benefit of humanity. IEEE and its members inspire a global community to innovate for a better tomorrow through its highly cited publications, conferences, technology standards, and professional and educational activities. IEEE is the trusted “voice” for engineering, computing, and technology information around the globe.",
+      "IEEE is the world's largest technical professional organization dedicated to advancing technology for the benefit of humanity. Through its publications, conferences, standards, and professional and educational activities, IEEE and its members inspire a global community to innovate for a better tomorrow.",
     imgId: 'gzv0uooekp6uuhqivih7',
     link: 'https://ieee.org/',
     logoId: 'wwdoovscwdipofq0l4vp',
@@ -70,48 +73,47 @@ const WhoAreWePage = () => {
       </span>
     );
   };
+  const SightSpan = (
+    <BaseSpan id="sight" className="bg-sight-600 text-white">
+      IEEE SIGHT
+    </BaseSpan>
+  );
   const IEEESpan = (
-    <BaseSpan id="ieee" className="bg-blue-600 text-white">
+    <BaseSpan id="ieee" className="bg-ieee-600 text-white">
       IEEE
     </BaseSpan>
   );
-  const INSATSpan = (
-    <BaseSpan id="insat" className="bg-rose-700 text-white">
-      INSAT
+  const SBSpan = (
+    <BaseSpan id="insat-sb" className="bg-ieee-900 text-white dark:bg-ieee-800">
+      IEEE INSAT Student Branch
     </BaseSpan>
   );
   const TunisiaSection = (
-    <BaseSpan id="ieee-tunisia-section" className="bg-amber-600 text-white">
+    <BaseSpan id="ieee-tunisia-section" className="bg-sight-800 text-white">
       IEEE Tunisia Section
-    </BaseSpan>
-  );
-  const Region8 = (
-    <BaseSpan id="ieee-region-8" className="bg-cyan-600 text-white">
-      IEEE Region 8
     </BaseSpan>
   );
 
   return (
     <ContentPageLayout
-      title="Who Are We?"
-      description="What is IEEE INSAT Student Branch? Who are we? What do we do? Find out more about us!"
+      title="Who We Are"
+      description="What is IEEE SIGHT INSAT, what do we do, and where do we fit in the IEEE family?"
     >
-      <div className="flex flex-col gap-3 h-fit items-start p-4">
-        <div className="dark:text-slate-200 font-black text-xl sm:text-left">
+      <div className="card flex flex-col gap-3 h-fit items-start p-6 sm:p-8">
+        <div className="text-sight-700 dark:text-sight-400 font-semibold text-sm uppercase tracking-wider">
           Click on highlighted words to learn more
         </div>
-        <div className="dark:text-white font-normal text-justify leading-relaxed relative before:w-0.5 before:h-full before:absolute before:-left-2 before:top-0 before:bg-slate-500">
-          We are {IEEESpan} {INSATSpan} Student Branch, an energetic community devoted to
-          technological advancement. Rooted in the renowned {IEEESpan}, a global force for
-          innovation, we're part of {Region8}, linking us to a vast network across Europe, Africa,
-          and the Middle East. Locally, we're represented by the {TunisiaSection}, fostering
-          collaboration and knowledge exchange. {INSATSpan} provides the nurturing environment where
-          our ideas flourish into meaningful projects. Together, we push boundaries and inspire the
-          next generation of innovators.
+        <div className="text-gray-800 dark:text-gray-200 font-normal text-lg leading-loose">
+          We are the {SightSpan} group of the {SBSpan}: students who believe engineering should
+          serve people first. As part of {IEEESpan}, the world&apos;s largest technical professional
+          organization, we join a global network of humanitarian technology groups working on
+          health, energy, education, water and disaster resilience. Locally, we are supported by the{' '}
+          {TunisiaSection}, and we partner with schools, NGOs and communities around us to turn
+          ideas into projects that make a lasting difference.
         </div>
       </div>
       {aboutEntities.map((entity, index) => (
-        <Entity key={index} flip={index % 2 === 0} {...entity} />
+        <Entity key={entity.id} flip={index % 2 === 0} {...entity} />
       ))}
     </ContentPageLayout>
   );
@@ -135,63 +137,70 @@ const Entity = (
     flip?: boolean;
   } & AboutEntity,
 ) => (
-  <>
-    {/* Testimonials */}
-    <div className="relative " id={props.id}>
-      <div className="w-full px-4 py-12 sm:px-6 lg:px-8 lg:py-16 mx-auto">
-        <div className="lg:grid lg:grid-cols-7 lg:gap-8 lg:items-center">
-          {/* End Col */}
-          <div className="lg:col-span-4">
-            {/* Blockquote */}
-            <blockquote>
+  <div className="relative scroll-mt-32" id={props.id}>
+    <div className="w-full px-1 py-12 lg:py-16 mx-auto">
+      <div className="lg:grid lg:grid-cols-7 lg:gap-10 lg:items-center">
+        <div className="lg:col-span-4">
+          <blockquote>
+            {props.logoId && (
               <AdvancedImage
                 cldImg={cld.image(props.logoId)}
-                alt="IEEE Tunisia Section"
-                className="object-cover w-24 h-auto mb-4 brightness-0 invert"
+                alt={`${props.title} logo`}
+                className="object-cover w-24 h-auto mb-4 brightness-0 dark:invert"
               />
-              <h3 className="text-xl font-extrabold text-gray-800 lg:text-2xl lg:leading-normal dark:text-gray-200">
-                {props.title}
-              </h3>
-              <p className=" text-gray-800 lg:text-lg lg:leading-normal dark:text-gray-200">
-                {props.description}
-              </p>
-            </blockquote>
-            <a
-              href={props.link}
-              target="_blank"
-              className="inline-flex items-center gap-x-1 font-medium text-blue-600 dark:text-blue-500 my-2"
+            )}
+            <h3 className="text-xl font-extrabold text-gray-900 lg:text-2xl lg:leading-normal dark:text-gray-100">
+              {props.title}
+            </h3>
+            <p className="mt-2 text-gray-700 lg:text-lg lg:leading-relaxed dark:text-gray-300">
+              {props.description}
+            </p>
+          </blockquote>
+          <a
+            href={props.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-x-1 font-semibold text-sight-600 hover:text-sight-700 dark:text-sight-400 dark:hover:text-sight-300 my-3"
+          >
+            Learn More
+            <svg
+              className="flex-shrink-0 w-4 h-4 transition ease-in-out group-hover:translate-x-1"
+              xmlns="http://www.w3.org/2000/svg"
+              width={24}
+              height={24}
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2}
+              strokeLinecap="round"
+              strokeLinejoin="round"
             >
-              Learn More{' '}
-              <svg
-                className="flex-shrink-0 w-4 h-4 transition ease-in-out group-hover:translate-x-1"
-                xmlns="http://www.w3.org/2000/svg"
-                width={24}
-                height={24}
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={2}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="m9 18 6-6-6-6" />
-              </svg>
-            </a>
-            {/* End Blockquote */}
-          </div>
-          <AdvancedImage
-            cldImg={cld.image(props.imgId)}
-            alt="IEEE Tunisia Section"
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+          </a>
+        </div>
+        {props.localImg ? (
+          <div
             className={cn(
-              'rounded-xl object-cover col-span-3 h-full w-full min-h-60 max-lg:mb-4 ',
+              'col-span-3 max-lg:mb-6 flex items-center justify-center rounded-3xl bg-white p-8 min-h-60 ring-1 ring-black/5 shadow-xl shadow-sight-600/5',
               props.flip ? 'row-start-1' : '',
             )}
-          />
-          {/* End Col */}
-        </div>
-        {/* End Grid */}
+          >
+            <img src={props.localImg} alt={props.title} className="w-full h-40 object-cover" />
+          </div>
+        ) : (
+          props.imgId && (
+            <AdvancedImage
+              cldImg={cld.image(props.imgId)}
+              alt={props.title}
+              className={cn(
+                'rounded-3xl object-cover col-span-3 h-full w-full min-h-60 max-lg:mb-6 ring-1 ring-black/5 shadow-xl dark:ring-white/10',
+                props.flip ? 'row-start-1' : '',
+              )}
+            />
+          )
+        )}
       </div>
     </div>
-    {/* End Testimonials */}
-  </>
+  </div>
 );

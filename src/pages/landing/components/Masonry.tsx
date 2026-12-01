@@ -1,5 +1,7 @@
 import { ReactNode } from 'react';
 import { NavLink } from 'react-router-dom';
+import { BookOpen, CalendarDays, Info, Sparkles, UserPlus, Users } from 'lucide-react';
+import { Reveal, Stagger, StaggerItem } from '@/components/motion';
 
 type NavLinkRenderProps = {
   isActive: boolean;
@@ -17,7 +19,7 @@ interface ItemProps {
 
 export function Item({ className, icon, ...props }: ItemProps) {
   const DEFAULT_CLASSNAME =
-    'group flex flex-col bg-white border shadow-sm rounded-xl hover:shadow-md transition dark:bg-slate-900 dark:border-gray-800 dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600';
+    'card spotlight-card group flex h-full flex-col transition duration-300 hover:-translate-y-1 hover:border-sight-600/30 hover:shadow-lg hover:shadow-sight-600/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-sight-400 dark:hover:border-sight-400/30';
 
   const mergedClassName =
     typeof className === 'function'
@@ -25,19 +27,31 @@ export function Item({ className, icon, ...props }: ItemProps) {
       : `${DEFAULT_CLASSNAME} ${className || ''}`;
 
   return (
-    <NavLink className={mergedClassName} to={props.to}>
-      <div className="p-4 md:p-5">
+    <NavLink
+      className={mergedClassName}
+      to={props.to}
+      onPointerMove={e => {
+        const r = e.currentTarget.getBoundingClientRect();
+        e.currentTarget.style.setProperty('--spot-x', `${e.clientX - r.left}px`);
+        e.currentTarget.style.setProperty('--spot-y', `${e.clientY - r.top}px`);
+      }}
+    >
+      <div className="p-5">
         <div className="flex justify-between items-center">
-          <div className="flex items-center gap-x-3">
-            {icon}
+          <div className="flex items-center gap-x-4">
+            {icon && (
+              <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-ieee-600/10 text-ieee-700 transition-all duration-300 group-hover:-rotate-6 group-hover:scale-110 group-hover:bg-sight-600 group-hover:text-white dark:bg-ieee-400/10 dark:text-ieee-300">
+                {icon}
+              </span>
+            )}
             <div>
-              <h3 className="group-hover:text-blue-600 font-semibold text-gray-800 dark:group-hover:text-gray-400 dark:text-gray-200">
+              <h3 className="font-semibold text-gray-900 group-hover:text-sight-600 transition-colors dark:text-gray-100 dark:group-hover:text-sight-400">
                 {props.title}
               </h3>
-              <p className="text-sm text-gray-500">{props.subtitle}</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">{props.subtitle}</p>
             </div>
           </div>
-          <div className="ps-3 text-gray-500">
+          <div className="ps-3 text-gray-400 transition-transform duration-300 group-hover:translate-x-1 group-hover:text-sight-600 dark:group-hover:text-sight-400">
             <svg
               className="flex-shrink-0 w-5 h-5"
               xmlns="http://www.w3.org/2000/svg"
@@ -59,53 +73,61 @@ export function Item({ className, icon, ...props }: ItemProps) {
   );
 }
 
+const items = [
+  {
+    title: 'Who We Are',
+    subtitle: 'What SIGHT is and where we fit in IEEE',
+    to: '/who-are-we',
+    icon: <Info className="size-5" />,
+  },
+  {
+    title: 'Our Team',
+    subtitle: 'Meet the volunteers leading SIGHT INSAT',
+    to: '/team',
+    icon: <Users className="size-5" />,
+  },
+  {
+    title: 'Activities',
+    subtitle: 'Workshops, schools and field projects',
+    to: '/activities',
+    icon: <Sparkles className="size-5" />,
+  },
+  {
+    title: 'Events',
+    subtitle: 'Our flagship events and what they achieved',
+    to: '/events',
+    icon: <CalendarDays className="size-5" />,
+  },
+  {
+    title: 'Documentation',
+    subtitle: 'Guides and documents for our members',
+    to: '/docs',
+    icon: <BookOpen className="size-5" />,
+  },
+  {
+    title: 'Join SIGHT',
+    subtitle: 'Become a volunteer and start making an impact',
+    to: '/join-us',
+    icon: <UserPlus className="size-5" />,
+  },
+];
+
 export default function Masonry() {
   return (
-    <>
-      {/* Card Section */}
-
-      <div className="max-w-[70rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-14 mx-auto">
-        <div className="sm:w-1/2 xl:w-1/3 mx-auto text-center mb-3 md:mb-12 mt-3">
-          <h2 className="text-xl font-semibold md:text-2xl md:leading-tight text-gray-800 dark:text-gray-200">
-            Explore our Student Branch
-          </h2>
-        </div>
-        {/* Grid */}
-        <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-6">
-          {[
-            ['Who Are We', 'Learn more about our student branch and its history', '/who-are-we'],
-            ['Our Stories', 'Learn how this student branch evolved over the years', '/stories'],
-
-            ['Events', 'Check out yearly events organised by our various subunits', '/events'],
-            [
-              'Membership',
-              'Learn more about our membership benefits and how to join us!',
-              '/memberships',
-            ],
-            [
-              'Activities',
-              'Check out our activities and events. Stay tuned for more updates!',
-              '/activities',
-            ],
-            // [
-            //   'Partnerships',
-            //   'Interested in partering with us? Check out our partners!',
-            //   '/partnerships',
-            // ],
-            [
-              'Documentation',
-              'Check out the various documents and manual to excell in your journey with us!',
-              '/docs',
-            ],
-
-            ['Awards', 'A list of awards received since 2013', '/awards'],
-          ].map((item, index) => (
-            <Item key={index} to={item[2]} title={item[0]} subtitle={item[1]} />
-          ))}
-        </div>
-        {/* End Grid */}
-      </div>
-      {/* End Card Section */}
-    </>
+    <section className="max-w-[75rem] px-4 py-12 sm:px-6 lg:px-8 lg:py-16 mx-auto">
+      <Reveal className="mb-10 text-center">
+        <span className="eyebrow">Explore</span>
+        <h2 className="mt-4 text-2xl font-bold md:text-3xl text-gray-900 dark:text-white">
+          Find your way around
+        </h2>
+      </Reveal>
+      <Stagger className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {items.map(item => (
+          <StaggerItem key={item.to}>
+            <Item {...item} />
+          </StaggerItem>
+        ))}
+      </Stagger>
+    </section>
   );
 }

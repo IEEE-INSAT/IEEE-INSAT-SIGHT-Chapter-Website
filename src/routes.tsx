@@ -1,9 +1,10 @@
-import { RouteObject } from 'react-router-dom';
+import { Navigate, RouteObject } from 'react-router-dom';
 import { landingRoute } from './pages/landing/index';
 import { eventsRoutes } from './pages/events';
 import { App } from './App';
-import { storiesRoutes } from './pages/stories';
-import { awardsRoute } from './pages/awards';
+// Student Branch-only pages, kept in the codebase but not routed on the SIGHT site:
+// import { storiesRoutes } from './pages/stories';
+// import { awardsRoute } from './pages/awards';
 import { activitiesRoutes } from './pages/activities';
 // import { partnershipRoute } from './pages/Partnerships';
 import { docsRoute } from './pages/docs';
@@ -26,18 +27,19 @@ export const routes: RouteObjectWithGroup[] = [
     children: [
       landingRoute,
       whoAreWeRoute,
-      storiesRoutes,
       subunits,
-      awardsRoute,
-      eventsRoutes,
+      docsRoute,
 
       activitiesRoutes,
-      docsRoute,
+      eventsRoutes,
 
       // partnershipRoute,
       toolsRoute,
 
       joinUsRoute,
+
+      // Old Student Branch URL for the team page (no id, so it stays out of the navbar)
+      { path: 'units', element: <Navigate to="/team" replace /> },
     ],
   },
 ];

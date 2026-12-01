@@ -1,15 +1,21 @@
 {
-    "name": "IEEE INSAT Student Branch",
-    "short_name": "IEEE INSAT SB",
-    "description": "Join IEEE INSAT Student Branch to learn, achieve, and evolve in engineering and technology.",
+    "name": "IEEE SIGHT INSAT Student Branch",
+    "short_name": "IEEE SIGHT INSAT",
+    "description": "IEEE Special Interest Group on Humanitarian Technology at the INSAT Student Branch.",
     "lang": "en-US",
     "start_url": "/",
     "scope": "/",
     "display": "standalone",
-    "theme_color": "#003087",
-    "background_color": "#ffffff",
+    "theme_color": "#C25100",
+    "background_color": "#FBF8F4",
     "orientation": "portrait",
     "icons": [
+        {
+            "src": "/favicon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml",
+            "purpose": "any"
+        },
         {
             "src": "/favicon.ico",
             "sizes": "32x32",

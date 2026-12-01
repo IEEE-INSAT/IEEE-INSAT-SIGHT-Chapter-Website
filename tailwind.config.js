@@ -9,17 +9,45 @@ export default {
     extend: {
       fontFamily: {
         sans: ['"DM Sans"', 'sans-serif'],
+        display: ['"Plus Jakarta Sans"', '"DM Sans"', 'sans-serif'],
         serif: ['"Merriweather"', 'serif'],
         mono: ['"Fira Code"', 'monospace'],
       },
 
       colors: {
-        bg_secondary: '#00FFAA', // green accent
-        bg_primary: '#7B00FF', // purple accent
-        'active-green': '#23FF95', // green text
-        'active-green-dark': '#1DD17A', // darker green for hover
-        'active-purple': '#D18EFF', // purple text
-        'active-purple-dark': '#B76FE6', // darker purple for hover
+        // IEEE SIGHT brand palette (from the official SIGHT lockup)
+        sight: {
+          50: '#FFF6ED',
+          100: '#FFEAD4',
+          200: '#FFD1A8',
+          300: '#FDB071',
+          400: '#F98538',
+          500: '#EE6A12',
+          600: '#C25100', // SIGHT orange
+          700: '#9C3F06',
+          800: '#7D340C',
+          900: '#662C0D',
+          950: '#3A1403',
+        },
+        ieee: {
+          50: '#EEF8FF',
+          100: '#D8EEFF',
+          200: '#B9E2FF',
+          300: '#89D1FF',
+          400: '#4FB6FF',
+          500: '#1B8FD6',
+          600: '#00629B', // IEEE blue
+          700: '#00507F',
+          800: '#034469',
+          900: '#0A3957',
+          950: '#06243A',
+        },
+        ink: {
+          DEFAULT: '#06131F',
+          800: '#0D2133',
+          900: '#091A29',
+        },
+        sand: '#FBF8F4',
       },
 
       fontOpticalSizing: 'auto',

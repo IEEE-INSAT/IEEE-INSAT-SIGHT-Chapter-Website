@@ -1,8 +1,8 @@
 import { ABOUT_GROUP } from '../contants';
 
 export const subunits = {
-  id: 'Subunits',
-  path: '/units',
+  id: 'Our Team',
+  path: '/team',
   lazy: () => import('./page'),
   group: ABOUT_GROUP,
 };

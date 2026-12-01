@@ -7,7 +7,7 @@ import { getContentfulImageUrl } from '@/utils/contentful';
 export const EventCard = (props: { event: EventFields; id: string }) => {
   return (
     <Link
-      className="group w-full flex items-center rounded-xl dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600 bg-slate-100 dark:bg-slate-800 shadow-xl transition-all"
+      className="card group w-full flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-sight-400 hover:shadow-xl hover:shadow-sight-600/5 transition-all"
       to={props.id}
     >
       <style>
@@ -35,7 +35,7 @@ export const EventCard = (props: { event: EventFields; id: string }) => {
             {props.event.tags.slice(0, 5).map(tag => (
               <p
                 key={tag}
-                className="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-md text-xs font-medium bg-white text-gray-800 dark:bg-gray-800 dark:text-gray-200"
+                className="inline-flex items-center gap-1.5 py-1 px-2.5 rounded-full text-xs font-medium bg-ieee-50 text-ieee-800 ring-1 ring-ieee-600/10 dark:bg-ieee-400/10 dark:text-ieee-200 dark:ring-ieee-400/20"
               >
                 {tag}
               </p>

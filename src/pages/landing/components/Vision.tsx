@@ -1,119 +1,84 @@
-function Icon({ src }: { src: string }) {
-  return (
-    <span className="flex-shrink-0 inline-flex justify-center p-3 items-center w-[46px] h-[46px] rounded-full border border-gray-200 bg-white text-gray-800 shadow-sm mx-auto dark:bg-slate-900 dark:border-gray-700 dark:text-gray-200">
-      <img
-        src={src}
-        alt="icon"
-        className="w-full h-full object-contain inline saturate-0 brightness-125"
-      />
-    </span>
-  );
-}
+import { Accessibility, Droplets, GraduationCap, HeartPulse, LifeBuoy, Zap } from 'lucide-react';
+import { SITE } from '@/config/site';
+import { SpotlightCard, Stagger, StaggerItem } from '@/components/motion';
+import { ActionButton } from '@/components/ui/ActionButton';
+import { Section, SectionHeading } from '@/components/ui/SectionHeading';
 
-function Text(props: { text: string; title: string }) {
-  return (
-    <div className="ms-5 sm:ms-8">
-      <h3 className="text-base sm:text-lg font-semibold text-gray-800 dark:text-gray-200">
-        {props.title}
-      </h3>
-      <p className="mt-1 text-gray-600 dark:text-gray-400">{props.text}</p>
-    </div>
-  );
-}
+const focusAreas = [
+  {
+    icon: HeartPulse,
+    title: 'Health & Wellbeing',
+    text: 'Low-cost devices, monitoring tools and awareness campaigns that improve access to care for people who need it most.',
+  },
+  {
+    icon: Zap,
+    title: 'Clean Energy',
+    text: 'Solar kits, off-grid power and energy-saving projects for schools, associations and rural homes.',
+  },
+  {
+    icon: GraduationCap,
+    title: 'Education',
+    text: 'STEM workshops, coding clubs and digital literacy sessions that open doors for young learners.',
+  },
+  {
+    icon: Droplets,
+    title: 'Water & Environment',
+    text: 'Sensors, data and campaigns for cleaner water, smarter irrigation and less waste.',
+  },
+  {
+    icon: LifeBuoy,
+    title: 'Disaster Response',
+    text: 'Preparedness, early-warning and communication technology for when emergencies strike.',
+  },
+  {
+    icon: Accessibility,
+    title: 'Accessibility',
+    text: 'Assistive technology and inclusive design that make everyday life easier for everyone.',
+  },
+];
 
 export default function Vision() {
   return (
-    <>
-      {/* Icon Blocks */}
-      <div className="max-w-[70rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-14 mx-auto">
-        {/* Grid */}
-        <div className="grid md:grid-cols-2 gap-12">
-          <div className="lg:w-3/4">
-            <h2 className="text-3xl text-gray-800 font-bold lg:text-4xl dark:text-white">
-              Join a community of forward-thinking individuals
-            </h2>
-            <p className="mt-3 text-gray-800 dark:text-gray-400">
-              As an IEEE member, you'll be presented with new resources, valuable opportunities, and
-              many discounts that will help you advance your career. You can find colleagues who
-              share your vision and commitment—those who are moving technology forward today.
-            </p>
-            <p className="mt-5">
-              <a
-                className="inline-flex items-center gap-x-1 font-medium text-active-purple hover:text-active-purple-dark dark:hover:text-active-purple-light"
-                href="https://www.ieee.org/membership"
-              >
-                Learn membership benefits now!
-                <svg
-                  className="flex-shrink-0 w-4 h-4 transition ease-in-out group-hover:translate-x-1"
-                  xmlns="http://www.w3.org/2000/svg"
-                  width={24}
-                  height={24}
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth={2}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="m9 18 6-6-6-6" />
-                </svg>
-              </a>
-            </p>
-          </div>
-          {/* End Col */}
-          <div className="space-y-6 lg:space-y-10">
-            {/* Icon Block */}
+    <Section id="what-we-do">
+      <SectionHeading
+        eyebrow="What we do"
+        title={
+          <>
+            Six ways we put engineering <span className="text-gradient">to work</span>
+          </>
+        }
+        description="IEEE SIGHT groups around the world focus where technology can change daily life. These are the areas our members are building toward at INSAT."
+      />
 
-            {/* Icon Block */}
-            <div className="flex">
-              {/* Icon */}
-              <Icon
-                src={
-                  'https://res.cloudinary.com/dzgxf5tsm/image/upload/v1701464458/mtvotuw6znhjdjxpm7ha.png'
-                }
-              />
-              <Text
-                title={'Grow as a Leader'}
-                text={
-                  'Between IEEE INSAT and the global organization, there are countless opportunities to take leadership positions in events, units and committees'
-                }
-              />
-            </div>
-            <div className="flex">
-              {/* Icon */}
-              <Icon
-                src={
-                  'https://res.cloudinary.com/dzgxf5tsm/image/upload/v1701464458/bjeeqcefrhuspt5p4xod.png'
-                }
-              />
-              <Text
-                text={
-                  'Being part of a global organization, IEEE INSAT connects you with students and professionals from across the globe'
-                }
-                title={'Grow your Network'}
-              />
-            </div>
-            <div className="flex">
-              {/* Icon */}
-              <Icon
-                src={
-                  'https://res.cloudinary.com/dzgxf5tsm/image/upload/v1701464458/rw4hfm2ev8s5oecb8bc0.png'
-                }
-              />
-              <Text
-                text={
-                  'You’ll be in contact with various organizations and partners. You’ll receive unmatched exposure to the professional world'
-                }
-                title={'Grow Professionally'}
-              />
-            </div>
-            {/* End Icon Block */}
-          </div>
-          {/* End Col */}
-        </div>
-        {/* End Grid */}
+      <Stagger className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {focusAreas.map(({ icon: Icon, title, text }, i) => (
+          <StaggerItem key={title}>
+            <SpotlightCard className="card group relative h-full overflow-hidden p-8 transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1.5 hover:border-sight-600/20 hover:shadow-2xl hover:shadow-sight-600/10 lg:p-10 dark:hover:border-sight-400/20">
+              <span
+                aria-hidden="true"
+                className="absolute -right-4 -top-6 font-display text-[7rem] font-extrabold leading-none text-gray-100/80 transition-colors duration-500 group-hover:text-sight-100 dark:text-white/[0.03] dark:group-hover:text-sight-400/10"
+              >
+                0{i + 1}
+              </span>
+              <span className="relative inline-flex size-16 items-center justify-center rounded-2xl bg-sight-50 text-sight-600 ring-1 ring-sight-600/10 transition-all duration-300 group-hover:-rotate-6 group-hover:scale-110 group-hover:bg-sight-600 group-hover:text-white group-hover:shadow-xl group-hover:shadow-sight-600/30 dark:bg-sight-400/10 dark:text-sight-400 dark:ring-sight-400/20">
+                <Icon className="size-8" />
+              </span>
+              <h3 className="relative mt-8 text-2xl font-bold text-gray-900 dark:text-white">
+                {title}
+              </h3>
+              <p className="relative mt-3 text-lg leading-relaxed text-gray-600 dark:text-gray-400">
+                {text}
+              </p>
+            </SpotlightCard>
+          </StaggerItem>
+        ))}
+      </Stagger>
+
+      <div className="mt-14 flex justify-center">
+        <ActionButton href={SITE.links.sightGlobal} variant="secondary" size="lg">
+          Discover IEEE SIGHT worldwide
+        </ActionButton>
       </div>
-      {/* End Icon Blocks */}
-    </>
+    </Section>
   );
 }
