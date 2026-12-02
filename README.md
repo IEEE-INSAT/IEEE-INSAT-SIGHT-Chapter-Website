@@ -8,7 +8,7 @@ Website of the **IEEE Special Interest Group on Humanitarian Technology (SIGHT)*
 
 ### Deployment
 
-Every push to `sight-website` builds the site and uploads it over FTP to `ftp.smart-sfax.org`, folder `/sight-insat.ieee.tn/`, which serves **https://sight-insat.ieee.tn** (`.github/workflows/deploy.yml`). It can also be run by hand from the Actions tab.
+Every push to `main` builds the site and uploads it over FTP to `ftp.smart-sfax.org`, folder `/sight-insat.ieee.tn/`, which serves **https://sight-insat.ieee.tn** (`.github/workflows/deploy.yml`). It can also be run by hand from the Actions tab.
 
 The FTP login comes from the repository secrets `ftp_username` and `ftp_password`.
 

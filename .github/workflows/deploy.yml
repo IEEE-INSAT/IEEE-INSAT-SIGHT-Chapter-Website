@@ -3,7 +3,7 @@ name: Deploy SIGHT website (sight-insat.ieee.tn)
 on:
   push:
     branches:
-      - sight-website
+      - main
   workflow_dispatch:
 
 permissions:
