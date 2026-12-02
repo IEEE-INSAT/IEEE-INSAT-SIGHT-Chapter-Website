@@ -2,5 +2,5 @@ User-agent: *
 Allow: /
 Disallow: /tools/email
 Disallow: /admin/*
-Sitemap: https://insat.ieee.tn/sitemap.xml
-Host: insat.ieee.tn
+Sitemap: https://sight-insat.ieee.tn/sitemap.xml
+Host: sight-insat.ieee.tn

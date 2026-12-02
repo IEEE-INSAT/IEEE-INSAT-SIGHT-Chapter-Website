@@ -3,7 +3,7 @@ import type { TemplateProps } from '../types';
 export const MENASYP = (props: TemplateProps) => {
   const { sender, preview, title, preTitle } = props;
 
-  const headerImageUrl = '/MENASYPLogoHorizontal.png';
+  const headerImageUrl = `${import.meta.env.BASE_URL}MENASYPLogoHorizontal.png`;
 
   const primaryColor = '#2c1c37';
   const accentColor = '#fa215d';

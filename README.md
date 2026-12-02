@@ -6,7 +6,11 @@ Website of the **IEEE Special Interest Group on Humanitarian Technology (SIGHT)*
 - Brand colours are the `sight` (orange `#C25100`) and `ieee` (blue `#00629B`) scales in `tailwind.config.js`.
 - Team, activities and upcoming items are filtered by the SIGHT chapter entry id; events are matched on their `chapter` text.
 
-> ⚠️ `.github/workflows/main.yml` still deploys to the Student Branch FTP target (`/insat.ieee.tn/`). Point it at the SIGHT host before pushing to `main`.
+### Deployment
+
+Every push to `sight-website` builds the site and uploads it over FTP to `ftp.smart-sfax.org`, folder `/sight-insat.ieee.tn/`, which serves **https://sight-insat.ieee.tn** (`.github/workflows/deploy.yml`). It can also be run by hand from the Actions tab.
+
+The FTP login comes from the repository secrets `ftp_username` and `ftp_password`.
 
 ---
 
